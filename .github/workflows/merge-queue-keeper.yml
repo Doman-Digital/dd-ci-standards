@@ -1,0 +1,101 @@
+name: merge queue keeper
+
+# Reusable workflow (DOM-18597, DOM-18512). A repo with a merge queue calls it from a small workflow of
+# its own. Copy this caller, the same in every queue repo but for the limit:
+#
+#   name: merge queue keeper
+#
+#   on:
+#     merge_group:
+#     pull_request:
+#       types: [dequeued]
+#
+#   # Every run is a group of its own, so no keeper run ever cancels another (CI-004 asks for the block).
+#   concurrency:
+#     group: merge-queue-keeper-${{ github.run_id }}
+#     cancel-in-progress: true
+#
+#   permissions:
+#     actions: write
+#     contents: read
+#     pull-requests: write
+#
+#   jobs:
+#     keeper:
+#       uses: Doman-Digital/dd-ci-standards/.github/workflows/merge-queue-keeper.yml@v1
+#       with:
+#         # The merge queue's own limit for this branch, in minutes: 180 in the monorepo.
+#         limit-minutes: 60
+#
+# What the caller must carry.
+#
+# The three permissions. A called workflow cannot hold more than its caller grants, so a caller without
+# them does not start at all. actions: write cancels a run, pull-requests: write posts the notice,
+# contents: read reads the queue and the branch.
+#
+# limit-minutes. The merge queue's "status check timeout" for the branch, which the notice names when
+# the checks ran out of time: 60 in dd-relay, dd-repo-registry and dd-claude-kit, 180 in Doman-Digital.
+# It is not read from GitHub, so change it here when the queue's setting changes.
+#
+# The concurrency block as written. CI-004 asks every pull_request workflow for a group; keyed on the
+# run id it holds one run, so nothing is ever cancelled by it. Do not key it on the branch or the
+# repository: a cancelled notice is a pull request dropped in silence, and a cancelled sweep is a
+# cancelled check on a live merge group.
+#
+# A row in this repo's budget.yml under the calling repo (CI-035), added in step with the caller.
+#
+# REG-010 (lib/rules.mjs) warns a merge-queue repo that has no such caller, and fails it from 13
+# December 2026.
+#
+# Never make "keeper / keeper" a required check, and never run this file from a ruleset. A required
+# check that is cancelled on a live merge group drops that pull request from the queue, and the sweep
+# cancels the keeper runs of replaced groups like any other orphan. The keeper ends green whatever
+# happens (it warns when it cannot read or write), so requiring it would prove nothing. That is also why
+# this file starts on workflow_call alone.
+#
+# One job, for one runner slot (the slots are what is scarce):
+#
+# On a dropped pull request (pull_request, dequeued) it first posts one notice: what happened, why, and
+# what to do next. GitHub's reason decides the wording (lib/merge-queue.mjs has the table). A pull
+# request that merged, or that someone took out by hand, gets nothing. A fork's or Dependabot's pull
+# request runs with a read-only token: the comment is refused, the job warns and stays green, and the
+# reason is on the run.
+#
+# Then, and on every merge_group run, it sweeps: it cancels a merge_group run whose group is no longer
+# in the default branch's live queue. It cancels nothing unless the queue was read whole, and never a
+# run that is live, already merged, younger than two minutes at the time the queue was read, of another
+# branch's queue, not merge_group, finished, or its own.
+#
+# The keeper never re-queues the pull request. That is a hazard, not an omission. A run's GITHUB_TOKEN
+# cannot start workflow runs: GitHub starts none for anything that token does. A pull request queued
+# with it would get a merge group whose checks never start, and it would hang until the queue's limit.
+# Re-queueing belongs to the relay's App identity, which can start runs; that is a separate change.
+#
+# The job runs on the org's queue runner (CI_RUNNER_QUEUE), else the light runner (CI_RUNNER_LIGHT),
+# else GitHub-hosted: a called workflow reads its caller's variables. It takes seconds; the timeout is
+# three minutes. The script is fetched at the same release as this file (merge-queue-keeper@v1), as
+# policy.yml fetches the doctor.
+
+on:
+  workflow_call:
+    inputs:
+      limit-minutes:
+        description: The merge queue's check limit for the branch, in minutes. The notice names it when the checks ran out of time.
+        type: number
+        default: 60
+
+permissions: {}
+
+jobs:
+  keeper:
+    runs-on: ${{ vars.CI_RUNNER_QUEUE || vars.CI_RUNNER_LIGHT || 'ubuntu-latest' }}
+    timeout-minutes: 3
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: Doman-Digital/dd-ci-standards/merge-queue-keeper@v1
+        with:
+          mode: auto
+          limit-minutes: ${{ inputs.limit-minutes }}

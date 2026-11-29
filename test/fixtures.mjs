@@ -409,6 +409,12 @@ jobs:
     // A client repo: no ruleset, so the caller is its only scan.
     pass: { workflows: [{ path: ".github/workflows/ci-standards-policy.yml", text: "on:\n  pull_request:\njobs:\n  policy:\n    uses: Doman-Digital/dd-ci-standards/.github/workflows/policy.yml@v1\n" }], vercel: [], files: {}, orgPolicy: false },
   },
+  "REG-010": {
+    // A merge queue, and the keeper is not called: a dropped pull request says nothing and orphan runs pile up.
+    fail: { workflows: [{ path: ".github/workflows/ci.yml", text: "on:\n  pull_request:\n  merge_group:\njobs:\n  test:\n    steps:\n      - run: x\n" }], vercel: [], files: {}, mergeQueue: true },
+    // The keeper's caller runs on merge_group and on a dequeued pull request, and grants what the keeper needs.
+    pass: { workflows: [{ path: ".github/workflows/merge-queue-keeper.yml", text: "on:\n  merge_group:\n  pull_request:\n    types: [dequeued]\nconcurrency:\n  group: merge-queue-keeper-${{ github.run_id }}\n  cancel-in-progress: true\npermissions:\n  actions: write\n  contents: read\n  pull-requests: write\njobs:\n  keeper:\n    uses: Doman-Digital/dd-ci-standards/.github/workflows/merge-queue-keeper.yml@v1\n    with:\n      limit-minutes: 60\n" }], vercel: [], files: {}, mergeQueue: true },
+  },
   "LIN-001": {
     // The pull request, not files: the view is empty and the pull request comes in the context.
     fail: view({}),
