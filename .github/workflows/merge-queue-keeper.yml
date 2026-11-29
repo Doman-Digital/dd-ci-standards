@@ -1,0 +1,4 @@
+name: merge queue keeper
+# Stub for commit 1 (tests first). The real workflow follows in commit 2.
+on:
+  workflow_call:
