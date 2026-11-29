@@ -91,6 +91,13 @@ repos:
     over_ceiling_usd: 249.69
     over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry), due 12 December. The founder agreed to declare the honest price on 18 November 2026. Covers this repo at $249.69 a month and no more"
     workflows:
+      - workflow: access-probe-own.yml
+        events: "schedule, workflow_dispatch"
+        runner_class: box
+        per_run_usd: 0
+        runs_a_month: 31
+        owner: "Doman Digital / Ops"
+        reason: "daily signed-out curl of our own Access-gated pages (DOM-18507); its 6 scheduled runs 23 to 28 November 2026 each ran one job of 8 to 17 seconds on the dd-ci-light box runner, so no billed minutes; registered 29 November 2026, the day CI-035 became enforced"
       - workflow: ci-setup-benchmark.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
@@ -133,6 +140,13 @@ repos:
         runs_a_month: 346
         owner: "DD Framework"
         reason: "173 runs 1 to 15 November 2026 (346 a month at that rate), mean of 12 sampled November runs (range $0.006 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: dd-checks-aws-london.yml
+        events: "push, workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 20
+        owner: "Doman Digital / DD Checks"
+        reason: "deploys the DD Checks London Lambda on a push to main that touches services/checks (DOM-17617); 8 push runs 17 to 28 November 2026 (about 20 a month at that rate), each one job of 20 to 25 seconds on ubuntu-latest, one billed minute at $0.006, not scaled; every one of those runs failed, so the count is what pushes start, not successful deploys; registered 29 November 2026, the day CI-035 became enforced"
       - workflow: dd-checks-deploy.yml
         events: "push, workflow_dispatch"
         runner_class: hosted-linux
