@@ -1,0 +1,32 @@
+name: merge queue keeper
+description: |
+  Runs the merge queue keeper (scripts/merge-queue-keeper.mjs, logic in lib/merge-queue.mjs).
+  mode sweep cancels merge_group runs whose group the live queue no longer holds. mode dequeued
+  posts one notice on a pull request the queue dropped. Called by merge-queue-keeper.yml; the code
+  that runs is whatever ref `uses:` named, as for the doctor action (DOM-18597, DOM-18512).
+
+inputs:
+  mode:
+    description: sweep or dequeued
+    required: true
+  token:
+    description: Token that can cancel runs and comment on pull requests (actions write, pull-requests write)
+    default: ${{ github.token }}
+  queue-limit-minutes:
+    description: The merge queue's checks limit for this repo, named in a timeout notice
+    default: "60"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: "24"
+
+    - name: merge queue keeper
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        KEEPER_MODE: ${{ inputs.mode }}
+        MERGE_QUEUE_LIMIT_MINUTES: ${{ inputs.queue-limit-minutes }}
+      run: node "$GITHUB_ACTION_PATH/../scripts/merge-queue-keeper.mjs" "$KEEPER_MODE"

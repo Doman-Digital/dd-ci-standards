@@ -72,7 +72,7 @@ test("a merged pull request gives no notice", () => {
 test("a checks timeout gives a comment that names the queue's limit and says it was waiting for a runner", () => {
   const n = dequeueNotice({ reason: "CHECKS_TIMED_OUT", number: 7, limitMinutes: 180, merged: false });
   assert.ok(n, "a notice");
-  assert.match(n.comment, /its checks did not finish inside the queue's 180-minute limit/);
+  assert.match(n.comment, /[Ii]ts checks did not finish inside the queue's 180-minute limit/);
   assert.match(n.comment, /waiting for a runner/);
   assert.match(n.comment, /queue it again/i);
   assert.equal(n.alert.severity, "warning");
@@ -172,7 +172,7 @@ test("dequeued posts one notice naming the limit", async () => {
   const r = await cli("dequeued", fake, { MERGE_QUEUE_LIMIT_MINUTES: "180" });
   assert.equal(r.status, 0, r.out);
   assert.ok(r.calls.includes("POST /repos/o/r/issues/7/comments"), r.calls.join(", "));
-  assert.match(r.out, /::warning::/);
+  assert.match(r.out, /^::warning title=Pull request #7/m);
 });
 
 test("dequeued does not post a second notice for the same head sha", async () => {
@@ -202,7 +202,7 @@ test("the workflow has the triggers, permissions, runner expression and timeout 
   assert.match(WORKFLOW, /pull-requests: write/);
   assert.match(WORKFLOW, /runs-on: \$\{\{ vars\.CI_RUNNER_QUEUE \|\| vars\.CI_RUNNER_LIGHT \|\| 'ubuntu-latest' \}\}/);
   assert.match(WORKFLOW, /timeout-minutes: 3/);
-  assert.match(WORKFLOW, /cancel-in-progress: true/);
+  assert.match(WORKFLOW, /cancel-in-progress: \$\{\{ github\.event_name == 'merge_group' \}\}/, "a sweep cancels an older sweep; a notice is never cancelled");
 });
 
 test("the notice job has no concurrency group, so a later sweep cannot cancel it", () => {

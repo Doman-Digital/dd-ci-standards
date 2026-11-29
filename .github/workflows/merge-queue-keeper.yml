@@ -1,4 +1,88 @@
 name: merge queue keeper
-# Stub for commit 1 (tests first). The real workflow follows in commit 2.
+
+# Reusable workflow (DOM-18597, DOM-18512). A repo with a merge queue calls it from a small workflow of
+# its own. Copy this caller, the same in every queue repo:
+#
+#   name: merge queue keeper
+#
+#   on:
+#     merge_group:
+#     pull_request:
+#       types: [dequeued]
+#
+#   permissions:
+#     actions: write
+#     contents: read
+#     pull-requests: write
+#
+#   jobs:
+#     keeper:
+#       uses: Doman-Digital/dd-ci-standards/.github/workflows/merge-queue-keeper.yml@v1
+#       with:
+#         queue-limit-minutes: ${{ vars.MERGE_QUEUE_LIMIT_MINUTES || 60 }}
+#
+# The caller must grant the three permissions: a called workflow cannot ask for more than its caller.
+# REG-010 (lib/rules.mjs) fails a merge-queue repo that has no such caller.
+#
+# Two jobs, because they have different lives:
+#
+# sweep runs on every merge_group run and on every dequeued event (a dropped pull request leaves its
+# group's runs behind). It cancels a merge_group run whose group is no longer in the live queue. It
+# is grouped per repository and cancels an earlier sweep still running, which is harmless because a
+# sweep is idempotent. A sweep never cancels its own run, a run younger than two minutes, or a run
+# whose queue cannot be read.
+#
+# dequeued runs only on a dropped pull request. It posts one notice saying why it left the queue (a
+# checks timeout names the queue's limit). It has no concurrency group, so a later sweep cannot cancel
+# it. It posts the same notice once per head commit.
+#
+# The keeper never re-queues the pull request. Anything GITHUB_TOKEN does cannot start a new workflow
+# run. A pull request queued by GITHUB_TOKEN would get a merge group whose checks never start, so it
+# would hang until the queue's limit. Re-queueing is done by the relay's App identity, which can start
+# runs; that is a separate change.
+#
+# The job runs on the org's queue runner (CI_RUNNER_QUEUE), else the light runner (CI_RUNNER_LIGHT),
+# else GitHub-hosted. It takes seconds: timeout three minutes.
+
 on:
   workflow_call:
+    inputs:
+      queue-limit-minutes:
+        description: The merge queue's checks limit for this repo, named in a timeout notice
+        type: string
+        default: "60"
+  merge_group:
+  pull_request:
+    types: [dequeued]
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: write
+
+# A merge_group run sweeps per repository, and a newer sweep cancels an older one still running (harmless:
+# a sweep is idempotent). A dequeued run gets a group of its own, so no later event can cancel its notice.
+concurrency:
+  group: ${{ github.event_name == 'merge_group' && format('dd-merge-queue-keeper-sweep-{0}', github.repository) || format('dd-merge-queue-keeper-notice-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'merge_group' }}
+
+jobs:
+  sweep:
+    if: ${{ github.repository != 'Doman-Digital/dd-ci-standards' }}
+    runs-on: ${{ vars.CI_RUNNER_QUEUE || vars.CI_RUNNER_LIGHT || 'ubuntu-latest' }}
+    timeout-minutes: 3
+    steps:
+      - uses: Doman-Digital/dd-ci-standards/merge-queue-keeper@v1
+        with:
+          mode: sweep
+          queue-limit-minutes: ${{ inputs.queue-limit-minutes }}
+
+  dequeued:
+    if: ${{ github.repository != 'Doman-Digital/dd-ci-standards' && github.event_name == 'pull_request' && github.event.action == 'dequeued' }}
+    runs-on: ${{ vars.CI_RUNNER_QUEUE || vars.CI_RUNNER_LIGHT || 'ubuntu-latest' }}
+    timeout-minutes: 3
+    steps:
+      - uses: Doman-Digital/dd-ci-standards/merge-queue-keeper@v1
+        with:
+          mode: dequeued
+          queue-limit-minutes: ${{ inputs.queue-limit-minutes }}

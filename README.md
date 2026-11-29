@@ -782,6 +782,19 @@ every private org repo through the org ruleset, is covered at once.
 Outside a pull request (`dd doctor` on a machine, the estate sweep)
 there is no pull request to read, and the rule is not checked.
 
+## Merge queue keeper (DOM-18597, DOM-18512)
+
+A repo with a merge queue calls `.github/workflows/merge-queue-keeper.yml` from a small workflow of its own (the caller is in that file's header). Two jobs:
+
+- **sweep** runs on every `merge_group` run and every dropped pull request. It cancels a `merge_group` run whose group the live queue no longer holds: the runs of a group the queue rebuilt or dropped, which would otherwise wait for a runner for nothing (121 such jobs in 14 days to 29 November 2026). The live queue is read through GraphQL (`mergeQueue`); a run is cancelled only when its `head_sha` is not a live entry, it is older than two minutes, and it is not the sweep's own run. An unreadable queue, or one of 100 entries or more, cancels nothing.
+- **dequeued** runs when the queue drops a pull request. It posts one comment saying why (a checks timeout names the queue's limit, and says the checks were waiting for a runner) and what to do, with a marker so a second run for the same head commit does not post again. A pull request that merged gets nothing.
+
+It never cancels a run that is not `merge_group`, a completed run, or a run of a group that is still live.
+
+**It never re-queues the pull request.** A run's `GITHUB_TOKEN` cannot start new workflow runs, so a pull request queued with it would get a merge group whose checks never start, and would hang until the queue's limit. Re-queueing belongs to the relay's App identity, which can start runs. This is a separate change.
+
+The caller's permissions are `actions: write`, `contents: read` and `pull-requests: write`. The keeper's own job has `timeout-minutes: 3` and runs on `CI_RUNNER_QUEUE`, else `CI_RUNNER_LIGHT`, else GitHub-hosted. REG-010 warns from 29 November 2026 and fails from 13 December 2026 for a merge-queue repo without the caller.
+
 ## Repo description and tags
 
 Every repo must be identifiable from its GitHub page alone. `repo-topics.json` sets the rule:
@@ -899,6 +912,10 @@ them also runs daily over the whole estate in the estate sweep
   `merge_group`, so the queue waits for a check that never starts. Add
   `merge_group:` and keep anything live to push, schedule or a manual run. The
   caller `dd adopt` writes has the trigger (DOM-1262).
+- **REG-010** (warns from 29 November, fails from 13 December 2026): the default
+  branch has a merge queue and no workflow calls the merge queue keeper on
+  `merge_group` and a dequeued pull request. Add the caller in the header of
+  `merge-queue-keeper.yml` (DOM-18597, DOM-18512).
 
 The estate sweep in dd-repo-registry raises ids of its own (REG-001, REG-005,
 REG-006, DEL-, SEC-101 to SEC-105, EST-, JOB-, DEP-) into the same report. It
