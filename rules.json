@@ -570,7 +570,7 @@
     {
       "id": "REG-010",
       "title": "The repo has a merge queue and no workflow calls the merge queue keeper",
-      "why": "29 November 2026 (DOM-18597, DOM-18512): a replaced or dropped merge queue group leaves its merge_group runs queued, and 121 of them were cancelled by hand or by timeout in 14 days while waiting for a runner. A pull request the queue drops says nothing to its author. merge-queue-keeper.yml cancels the orphans and posts the notice, and it needs a caller on merge_group and on a dequeued pull request. Only a repo whose default branch has a merge queue is judged.",
+      "why": "29 November 2026 (DOM-18597, DOM-18512): a replaced or dropped merge queue group leaves its merge_group runs queued, and 121 of them were cancelled by hand or by timeout in 14 days while waiting for a runner. A pull request the queue drops says nothing to its author. merge-queue-keeper.yml cancels the orphans and posts the notice. It needs a caller on merge_group and on pull_request types [dequeued] that grants actions: write and pull-requests: write, because a called workflow cannot hold more than its caller grants. Only a repo whose default branch has a merge queue is judged, learned from the branch's rules as REG-008 learns it; when the rules cannot be read the rule says nothing. Warn from 29 November, enforced from 13 December 2026.",
       "applies": "all",
       "warn_from": "2026-11-29",
       "enforce_from": "2026-12-13"

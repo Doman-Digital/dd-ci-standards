@@ -784,16 +784,44 @@ there is no pull request to read, and the rule is not checked.
 
 ## Merge queue keeper (DOM-18597, DOM-18512)
 
-A repo with a merge queue calls `.github/workflows/merge-queue-keeper.yml` from a small workflow of its own (the caller is in that file's header). Two jobs:
+A repo with a merge queue calls `.github/workflows/merge-queue-keeper.yml` from a small workflow of its own. The caller is in that file's header; copy it whole. One job does two things.
 
-- **sweep** runs on every `merge_group` run and every dropped pull request. It cancels a `merge_group` run whose group the live queue no longer holds: the runs of a group the queue rebuilt or dropped, which would otherwise wait for a runner for nothing (121 such jobs in 14 days to 29 November 2026). The live queue is read through GraphQL (`mergeQueue`); a run is cancelled only when its `head_sha` is not a live entry, it is older than two minutes, and it is not the sweep's own run. An unreadable queue, or one of 100 entries or more, cancels nothing.
-- **dequeued** runs when the queue drops a pull request. It posts one comment saying why (a checks timeout names the queue's limit, and says the checks were waiting for a runner) and what to do, with a marker so a second run for the same head commit does not post again. A pull request that merged gets nothing.
+**The notice.** When the queue drops a pull request (`pull_request`, `dequeued`), the keeper posts one comment: what happened, why, and what to do next. GitHub's `reason` decides the wording, from the list in `lib/merge-queue.mjs`:
 
-It never cancels a run that is not `merge_group`, a completed run, or a run of a group that is still live.
+| GitHub's reason | What the author is told |
+| --- | --- |
+| `MERGE`, `ALREADY_MERGED` | nothing: it merged |
+| `MANUAL` | nothing: someone took it out by hand |
+| `CI_TIMEOUT` | the checks did not finish inside the queue's limit, most likely waiting for a runner; queue it again |
+| `CI_FAILURE` | a required check failed or was cancelled; fix the cause, queue it again |
+| `MERGE_CONFLICT`, `QUEUE_CLEARED`, `ROLL_BACK`, `BRANCH_PROTECTIONS`, `GIT_TREE_INVALID`, `INVALID_MERGE_COMMIT`, `UNKNOWN_REMOVAL_REASON` | one plain sentence each, and what to do |
+| a value GitHub adds later | treated as a failure, with the raw value shown |
 
-**It never re-queues the pull request.** A run's `GITHUB_TOKEN` cannot start new workflow runs, so a pull request queued with it would get a merge group whose checks never start, and would hang until the queue's limit. Re-queueing belongs to the relay's App identity, which can start runs. This is a separate change.
+The list is GitHub's own: the `reason` enum on `webhook-pull-request-dequeued` in github/rest-api-description, read on 29 November 2026. GitHub's prose docs and the octokit/webhooks schema say only "string". A pull request that has merged is never told it has not, whatever the reason says. Each drop gets its own comment; a re-run of the same workflow run does not post twice.
 
-The caller's permissions are `actions: write`, `contents: read` and `pull-requests: write`. The keeper's own job has `timeout-minutes: 3` and runs on `CI_RUNNER_QUEUE`, else `CI_RUNNER_LIGHT`, else GitHub-hosted. REG-010 warns from 29 November 2026 and fails from 13 December 2026 for a merge-queue repo without the caller.
+**The limit.** The timeout notice names the queue's limit, which the caller passes as `limit-minutes` (default 60). It is 60 in dd-relay, dd-repo-registry and dd-claude-kit, and **180 in the monorepo, Doman-Digital**, so that caller passes `limit-minutes: 180`. It is the merge queue's "status check timeout" on the branch; the keeper does not read it from GitHub, so change the caller when the setting changes.
+
+**The sweep.** On every `merge_group` run, and after every drop, the keeper cancels a `merge_group` run whose group the default branch's live queue no longer holds: the runs of a group the queue rebuilt or dropped, which would otherwise wait for a runner for nothing (121 such jobs in 14 days to 29 November 2026). A wrong cancel is worse than no cancel, because a cancelled required check on a live group drops that pull request. So the sweep cancels a run only when all of this is true:
+
+- the queue was read whole through GraphQL (`mergeQueue`): no failed call, no GraphQL error, no second page, and a count that matches the entries read. A branch with no merge queue is not an empty queue. With the queue unread it cancels nothing
+- the run's `head_sha` is not a live entry, and its pull request is not one a queue entry holds without a head commit yet
+- the run's commit is not among the default branch's last 100 commits: that group merged, and its runs are left to finish
+- the run is a `merge_group` run, still active, on a queue branch of the default branch (`gh-readonly-queue/<default branch>/...`), and is not the sweep's own run
+- the run was created more than two minutes before the queue was read.
+
+**It never re-queues the pull request.** A run's `GITHUB_TOKEN` cannot start workflow runs, so a pull request queued with it would get a merge group whose checks never start, and would hang until the queue's limit. Re-queueing belongs to the relay's App identity, which can start runs. That is a separate change.
+
+**Never make the keeper a required check, and never run it from a ruleset.** The sweep cancels the keeper runs of replaced groups like any other orphan, so as a required check it could be the thing that throws a pull request out. The keeper ends green whatever happens: when it cannot read or write (GitHub is down, or a fork's or Dependabot's pull request gave it a read-only token) it warns and stops.
+
+What a caller needs:
+
+- the triggers `merge_group` and `pull_request` with `types: [dequeued]`
+- the permissions `actions: write`, `contents: read` and `pull-requests: write`. A called workflow cannot hold more than its caller grants
+- the concurrency block from the header, keyed on the run id, so no keeper run can cancel another (CI-004 asks every `pull_request` workflow for a block)
+- `limit-minutes`
+- a row for the caller in this repo's `budget.yml`, under the calling repo (CI-035): `events: "merge_group, pull_request"`, `runner_class: box`, `per_run_usd: 0`, and the repo's own count of queue groups a month. Org-wide that was about 1,600 a month (2,323 `merge_group` runs, three workflows a group, in the 14.6 days from 15 to 29 November 2026). The row and the caller go in together: a row with no workflow fails CI-036, and a workflow with no row fails CI-035.
+
+The job has `timeout-minutes: 3` and runs on `CI_RUNNER_QUEUE`, else `CI_RUNNER_LIGHT`, else GitHub-hosted. REG-010 warns a merge-queue repo without a working caller from 29 November 2026 and fails it from 13 December 2026. It learns of the queue as REG-008 does, from the rules on the default branch, and says nothing when they could not be read.
 
 ## Repo description and tags
 
@@ -914,7 +942,8 @@ them also runs daily over the whole estate in the estate sweep
   caller `dd adopt` writes has the trigger (DOM-1262).
 - **REG-010** (warns from 29 November, fails from 13 December 2026): the default
   branch has a merge queue and no workflow calls the merge queue keeper on
-  `merge_group` and a dequeued pull request. Add the caller in the header of
+  `merge_group` and a dequeued pull request, with `actions: write` and
+  `pull-requests: write`. Add the caller in the header of
   `merge-queue-keeper.yml` (DOM-18597, DOM-18512).
 
 The estate sweep in dd-repo-registry raises ids of its own (REG-001, REG-005,

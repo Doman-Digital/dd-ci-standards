@@ -206,7 +206,7 @@ async function doctor(args) {
   const skip = list(opt(args, "--skip") || process.env.DD_SKIP) ?? [];
   const { dir, repo, ctx } = await context(args);
   const view = loadFsView(dir);
-  // The ruleset's required checks (REG-007) and merge queue (REG-008), when the repo and its rules can be read.
+  // The ruleset's required checks (REG-007) and merge queue (REG-008, REG-010), when the repo and its rules can be read.
   // Not for a run of named rules only (the issue-ref job): those read the pull request alone.
   if (!only && repo && ctx.meta?.default_branch) Object.assign(view, await branchRules(repo, ctx.meta.default_branch, apiGet));
   // The org ruleset's run of the policy check, where another org ruleset runs issue-ref.yml: LIN-001 and LIN-002 are that job's.

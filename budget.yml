@@ -562,13 +562,6 @@ repos:
     vercel_crons: []
     ceiling_usd: 2
     workflows:
-      - workflow: merge-queue-keeper.yml
-        events: "merge_group, pull_request"
-        runner_class: box
-        per_run_usd: 0
-        runs_a_month: 300
-        owner: "DD Framework"
-        reason: "new (DOM-18597, DOM-18512): one sweep per merge_group run and one notice per dropped pull request, on the queue runner (CI_RUNNER_QUEUE, else dd-ci-light), so no billed minutes. runs_a_month is an estimate from the queue's entries in November 2026 (about 120 a fortnight with a group rebuilt or dropped), not yet measured; re-measure after its first month"
       - workflow: ci-standards-policy.yml
         events: "pull_request"
         runner_class: hosted-linux
