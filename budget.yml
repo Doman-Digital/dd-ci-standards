@@ -721,44 +721,7 @@ repos:
         cron: "30 5 * * *"
         owner: "Barber client / Booking QA"
         reason: "nightly booking e2e on Square Sandbox (wrangler dev -e staging, real Square, canary email with DKIM), plus a probe that staging answers through its Access token; catches Square or Sandbox drift before a deploy needs it; 25min cap, one run at a time (DOM-930)"
-    ceiling_usd: 5
     vercel_crons: []
-    workflows:
-      - workflow: ci.yml
-        events: "pull_request, workflow_dispatch"
-        runner_class: hosted-linux
-        per_run_usd: 0.0204
-        runs_a_month: 131
-        owner: "DD Framework"
-        reason: "20 completed runs, mean 3.39 minutes at $0.006 a Linux minute (range 2.57 to 7.85 minutes; runner ubuntu-latest per vars.CI_RUNNER); 131 runs in the 30 days to 29 November 2026, all pull_request; measured with gh run list (startedAt to updatedAt), not scaled to the billed run-rate, so it is a slight over-estimate of cancelled runs"
-      - workflow: deploy-astro.yml
-        events: "push, repository_dispatch, workflow_dispatch"
-        runner_class: hosted-linux
-        per_run_usd: 0.0185
-        runs_a_month: 50
-        owner: "DD Framework"
-        reason: "20 completed runs, mean 3.08 minutes at $0.006 a Linux minute (range 0.90 to 7.60 minutes); 50 runs in the 30 days to 29 November 2026 (19 push, 31 repository_dispatch from the Worker's reviews-refresh and Sanity publish); builds and deploys the production Worker"
-      - workflow: ci-standards-policy.yml
-        events: "pull_request"
-        runner_class: hosted-linux
-        per_run_usd: 0.0016
-        runs_a_month: 137
-        owner: "DD Framework"
-        reason: "20 completed runs, mean 0.27 minutes at $0.006 a Linux minute (range 0.20 to 0.38 minutes); 137 runs in the 30 days to 29 November 2026, all pull_request; the policy gate itself"
-      - workflow: booking-e2e.yml
-        events: "schedule, workflow_dispatch, pull_request"
-        runner_class: hosted-linux
-        per_run_usd: 0.0054
-        runs_a_month: 28
-        owner: "Barber client / Booking QA"
-        reason: "20 completed runs, mean 0.91 minutes at $0.006 a Linux minute (range 0.20 to 7.53 minutes, the sample mixes short pull request failures with nightly runs); 28 runs in the 30 days to 29 November 2026 (11 schedule, 16 pull_request, 1 workflow_dispatch); the nightly Square Sandbox suite is the one that costs real minutes, so re-price from a nightly-only sample when it is next read"
-      - workflow: booking-live-check.yml
-        events: "workflow_dispatch"
-        runner_class: hosted-linux
-        per_run_usd: 0.06
-        runs_a_month: 0
-        owner: "Barber client / Booking QA"
-        reason: "by hand only (confirm input, one real booking in the client's diary and its removal in the same run); no completed run exists in the GitHub history yet, so the price is a provisional 10-minute cap at $0.006 a Linux minute, with 0 runs a month until it is first used; re-price from its first real run"
 
   Tardi-Group:
     github_actions_crons: []
