@@ -665,6 +665,13 @@ repos:
         runs_a_month: 126
         owner: "DD Framework"
         reason: "30 runs a month added on 18 November 2026 for the daily capsule-guard schedule (DOM-438), priced like the other client jobs until measured; before that: 48 runs 1 to 15 November 2026 (96 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.090), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: client-metrics-backfill.yml
+        events: "workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.036
+        runs_a_month: 3
+        owner: "DD Framework"
+        reason: "manual, resumable Search Console and GA4 backfill (DOM-18004), no schedule; its 3 runs to date were all on 18 November 2026, each one job on ubuntu-latest, of 1, 16 and 1 billed minutes ($0.006, $0.096 and $0.006 at $0.006 a Linux minute), mean $0.036; 3 a month is that month's count and a month with no backfill has none; registered 30 November 2026, the day after CI-035 became enforced and turned the repo's policy check red on every pull request"
       - workflow: import-briefing-configs.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
