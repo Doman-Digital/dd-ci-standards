@@ -93,3 +93,8 @@ test("the failure message and the docs tell the author to push: a ruleset run ig
   const rules = readFileSync(new URL("../lib/rules.mjs", import.meta.url), "utf8");
   assert.match(rules, /Then push a commit .*editing the description or labels does not start this check again/);
 });
+
+test("the policy check reads the merge queue's lane first on a merge_group run, and the light pool otherwise (DOM-18936)", () => {
+  const check = policy.split("\n  check:\n")[1].split("\n    steps:")[0];
+  assert.match(check, /runs-on: \$\{\{ github\.event_name == 'merge_group' && vars\.CI_RUNNER_QUEUE \|\| vars\.CI_RUNNER_LIGHT \|\| inputs\.runner \|\| 'ubuntu-latest' \}\}\n/);
+});
