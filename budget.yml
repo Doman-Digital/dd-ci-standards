@@ -451,6 +451,10 @@ repos:
         cron: "40 9 * * *"
         owner: "Doman Digital / Ops"
         reason: "nightly ops contract check: the cockpit's counts against direct Linear, GitHub, jobs.yaml and alert queries, and every feed's canary (DOM-1029); API reads and one SELECT, 10min cap"
+      - workflow: suite-alert-probe.yml
+        cron: "40 4 * * 1"
+        owner: "Doman Digital / Ops"
+        reason: "weekly self-test of relay.suiteWatch, the hourly watch on client nightly suites (DOM-18904): one step that passes, so its own alert: runs row stays inside its 8-day window; dispatched by hand with fail to prove the #alerts card; light runner, 2min cap"
     vercel_crons: []
     ceiling_usd: 2
     workflows:
@@ -475,6 +479,13 @@ repos:
         runs_a_month: 4
         owner: "DD Framework"
         reason: "the cloud queue judge's self-test (relay.ciQueue, DOM-17983), run by hand: open starts a job that asks for a label no runner has and is never billed; close is one job of under a minute on a GitHub-hosted runner (one billed Linux minute at $0.006) that cancels it; about two probes a month, four runs"
+      - workflow: suite-alert-probe.yml
+        events: "schedule, workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 6
+        owner: "Doman Digital / Ops"
+        reason: "relay.suiteWatch's self-test (DOM-18904): one echo step under a minute on the light runner (at most one billed Linux minute at $0.006); about 4 scheduled runs a month plus a fail and pass pair dispatched by hand when the watch changes"
       - workflow: deploy.yml
         events: "workflow_run, workflow_dispatch"
         runner_class: hosted-linux
