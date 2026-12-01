@@ -1,7 +1,7 @@
 // Versioned registers (DOM-18910): the parts the fixtures do not show.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -121,4 +121,28 @@ test("a prefix keeps a file's own schema version apart from its register version
   assert.equal(JSON.parse(json).version, 1);
   assert.equal(JSON.parse(json).register_version, "0.2");
   assert.equal(doc001({ manifest: { registers: [{ ...r, prefix: "x.*" }] }, files: { "costs.yaml": head } })[0].file, "docs/registers.json");
+});
+
+// DOM-18910: the policy check clones without file contents (filter blob:none) and drops its
+// credentials, so a base blob could not be fetched and DOC-002 took the register for a new one.
+test("DOC-002 fails, not skips, when the base copy of a touched register cannot be read", () => {
+  const src = mkdtempSync(join(tmpdir(), "dd-reg-src-"));
+  const g = (d, ...a) => execFileSync("git", ["-C", d, ...a], { stdio: "ignore" });
+  g(src, "init", "-q", "-b", "main"); g(src, "config", "user.email", "t@example.com"); g(src, "config", "user.name", "t");
+  g(src, "config", "uploadpack.allowFilter", "true");
+  mkdirSync(join(src, "docs"));
+  writeFileSync(join(src, "docs/registers.json"), JSON.stringify({ registers: [{ path: "docs/a.md", title: "A" }, { path: "docs/b.md", title: "B" }], watch: ["docs/*.md"] }));
+  writeFileSync(join(src, "docs/a.md"), md("0.1", "2026-12-01", ["0.1 2026-12-01: first"]));
+  writeFileSync(join(src, "docs/b.md"), md("0.1", "2026-12-01", ["0.1 2026-12-01: b, so its blob is not a.md's"]));
+  g(src, "add", "."); g(src, "commit", "-qm", "base");
+  const base = execFileSync("git", ["-C", src, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  writeFileSync(join(src, "docs/a.md"), readFileSync(join(src, "docs/a.md"), "utf8") + "\nchanged\n");
+  g(src, "commit", "-qam", "head");
+  const dir = mkdtempSync(join(tmpdir(), "dd-reg-blobless-"));
+  execFileSync("git", ["clone", "-q", "--filter=blob:none", `file://${src}`, dir], { stdio: "ignore" });
+  rmSync(src, { recursive: true, force: true }); // the lazy fetch of base blobs now fails, as without credentials
+  const found = doc002(loadRegisters(dir, { DD_BASE_SHA: base }));
+  assert.equal(found.length, 1, "the unreadable base must not pass as a new register");
+  assert.equal(found[0].file, "docs/a.md");
+  assert.match(found[0].message, /could not read docs\/a\.md at the base/);
 });
