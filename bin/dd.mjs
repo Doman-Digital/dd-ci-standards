@@ -37,6 +37,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, join, resolve, basename } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadFsView } from "../lib/view.mjs";
+import { loadRegisters, renderIndex, bumpText, headerPath, doc001, MANIFEST, DEFAULT_INDEX } from "../lib/registers.mjs";
 import { branchRules } from "../lib/view-github.mjs";
 import { budgetForRepo } from "../lib/budget.mjs";
 import { readCfJobs } from "../lib/cf-jobs.mjs";
@@ -486,6 +487,50 @@ function rules(args) {
   return 0;
 }
 
+// dd registers [dir] [--write]                    print (or write) the register index (DOM-18910)
+// dd registers bump <path> "<what changed>" [--dir d] [--version X.Y] [--date YYYY-MM-DD]
+//                                                  raise a register's version, add the change, rewrite the index
+async function registers(argv) {
+  const args = [...argv];
+  const opt = (name) => { const i = args.indexOf(name); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
+  const dirOpt = opt("--dir");
+  const version = opt("--version");
+  const date = opt("--date") || new Date().toISOString().slice(0, 10);
+  const write = args.includes("--write");
+  const pos = args.filter((a) => a !== "--write");
+  if (pos[0] === "bump") {
+    const [, path, summary] = pos;
+    if (!path || !summary) { console.error('usage: dd registers bump <path> "<what changed (DOM-n)>" [--dir d] [--version X.Y] [--date YYYY-MM-DD]'); return 2; }
+    const root = resolve(dirOpt || ".");
+    const reg = loadRegisters(root);
+    if (!reg?.manifest) { console.error(`${MANIFEST} not found or unreadable in ${root}`); return 2; }
+    const r = reg.manifest.registers.find((x) => x.path === path || x.path === `${path}/` || x.header === path);
+    if (!r) { console.error(`${path} is not a register in ${MANIFEST}`); return 2; }
+    const hp = headerPath(r);
+    const next = bumpText(hp, readFileSync(join(root, hp), "utf8"), summary, date, version, r.prefix);
+    writeFileSync(join(root, hp), next);
+    const after = loadRegisters(root);
+    writeFileSync(join(root, after.manifest.index || DEFAULT_INDEX), renderIndex(after));
+    console.log(`${hp}: raised; index rewritten.`);
+    return 0;
+  }
+  const root = resolve(pos[0] || dirOpt || ".");
+  const reg = loadRegisters(root);
+  if (!reg?.manifest) { console.error(`${MANIFEST} not found or unreadable in ${root}${reg?.manifestError ? `: ${reg.manifestError}` : ""}`); return 2; }
+  const problems = doc001(reg);
+  for (const p of problems) console.error(`${p.rule} ${p.file}: ${p.message}`);
+  const text = renderIndex(reg);
+  if (write) {
+    const out = join(root, reg.manifest.index || DEFAULT_INDEX);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, text);
+    console.log(`wrote ${reg.manifest.index || DEFAULT_INDEX} (${reg.manifest.registers.length} registers)`);
+  } else {
+    process.stdout.write(text);
+  }
+  return problems.length ? 1 : 0;
+}
+
 export async function main(argv) {
   const [cmd, ...args] = argv;
   if (cmd === "doctor") return doctor(args);
@@ -493,6 +538,7 @@ export async function main(argv) {
   if (cmd === "adopt") return adopt(args);
   if (cmd === "new") return newRepo(args);
   if (cmd === "client") return clientCommand(args);
+  if (cmd === "registers") return registers(args);
   console.error(`usage: dd doctor [dir] [--kind k] [--visibility private|public] [--today YYYY-MM-DD] [--format text|github|json]
        dd adopt [dir] [--kind k] [--only RULE,...] [--dry-run]
        dd new --kind <kind> <name> --description "<text>" [--visibility private|public] [--framework next|astro]
@@ -500,6 +546,8 @@ export async function main(argv) {
               [--programme DOM-123 --owner <account>]   (client-site and client-app: local folder only; the owner makes the repo, the founder pushes it)
               [--create-site <create-site cli.js>] [--local [--no-gate]] [--dry-run]
        dd client new <slug> [--intake <file>] [--dry-run] [--checklist]   (onboard a client; see dd client)
+       dd registers [dir] [--write]   (print or write docs/registers.md from docs/registers.json)
+       dd registers bump <path> "<what changed (DOM-n)>" [--dir d] [--version X.Y] [--date YYYY-MM-DD]
        dd rules`);
   return 2;
 }

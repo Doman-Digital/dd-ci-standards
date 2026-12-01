@@ -782,6 +782,26 @@ every private org repo through the org ruleset, is covered at once.
 Outside a pull request (`dd doctor` on a machine, the estate sweep)
 there is no pull request to read, and the rule is not checked.
 
+## Versioned registers (DOC-001 to DOC-004, DOM-18910)
+
+The founder asked on 30 November 2026 for every process and register to carry a version number (v0.1, v0.2 and so on), so anyone can see which version is in force and what changed. The standard is Doman-Digital `docs/ops/register-standard.md`; the checks are `lib/registers.mjs`.
+
+A repo joins by adding `docs/registers.json`, which names its registers (`path`, `title`, `group`, and `rows` for a data register or `header` for a folder of fragments, and `prefix` such as `"register_"` where the file's own `version` is already a schema number), the folders it `watch`es and the `records` that are not registers, each with why. Nothing changes for a repo without one.
+
+| Rule | Fails when |
+| --- | --- |
+| DOC-001 | a register's header is missing or malformed: `version` ("major.minor", quoted), `updated`, `owner`, `changes` (newest first, the newest naming the current version and date) |
+| DOC-002 | a register changed against the pull request's base and its version did not rise. A data register only when something outside its rows changed |
+| DOC-003 | a file in a watched folder is neither a register nor a record (a file named for its date is a record) |
+| DOC-004 | `docs/registers.md` is not what `dd registers --write` makes |
+
+```sh
+node bin/dd.mjs registers <repo> --write                       # rewrite the index
+node bin/dd.mjs registers bump <path> "what changed (DOM-n)" --dir <repo>   # raise a version, add the change, rewrite the index
+```
+
+DOC-002 reads the base from the Actions event, from `DD_BASE_SHA`, or locally from where HEAD left origin's default branch; with none, `dd doctor` says it was not checked. The estate sweep reads repos through the API, with no checkout, so it runs none of them.
+
 ## Merge queue keeper (DOM-18597, DOM-18512)
 
 A repo with a merge queue calls `.github/workflows/merge-queue-keeper.yml` from a small workflow of its own. The caller is in that file's header; copy it whole. One job does two things.
