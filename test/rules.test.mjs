@@ -365,6 +365,16 @@ test("CI-022 puts a job on a pool from its own timeout, and names the expression
   }
   // An expression the rulebook did not write is left alone.
   assert.equal(ci022(job("${{ matrix.os }}")).length, 0);
+  // The merge queue's lane in front of the light line (DOM-18837) is the light line: a merge_group run reads
+  // CI_RUNNER_QUEUE, every other event the light pool. Another variable in front of it is not.
+  const QUEUE = "${{ github.event_name == 'merge_group' && vars.CI_RUNNER_QUEUE || vars.CI_RUNNER_LIGHT || vars.CI_RUNNER || 'ubuntu-latest' }}";
+  assert.equal(ci022(job(QUEUE)).length, 0);
+  assert.equal(ci022(job(QUEUE.replace("CI_RUNNER_QUEUE ", "CI_RUNNER_QUEUE_HEAVY "))).length, 1);
+  assert.equal(ci022(job(QUEUE.replace("'merge_group'", "'pull_request'"))).length, 1);
+  // A job over the light cap that asks for it, prefix or not, is still sent to the standard pool.
+  const longQueue = ci022(job(QUEUE, "    timeout-minutes: 6\n"));
+  assert.equal(longQueue.length, 1);
+  assert.equal(longQueue[0].runsOn, STANDARD);
   // Not the organisation's runners: another owner's repo, or a reusable workflow's jobs.
   assert.equal(ci022(job(STANDARD), { meta: { owner: { login: "Client-Owner" } } }).length, 0);
   const reusable = job(STANDARD);
