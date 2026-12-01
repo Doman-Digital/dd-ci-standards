@@ -34,4 +34,16 @@ runs:
         DD_PATH: ${{ inputs.path }}
         DD_ONLY: ${{ inputs.only }}
         DD_LIVE_PR: ${{ inputs.live-pr }}
-      run: node "$GITHUB_ACTION_PATH/../bin/dd.mjs" doctor "$DD_PATH" --format github
+      # A blobless checkout fetches old file contents (DOC-002 reads a register at the
+      # pull request's base) lazily, and checkout drops its credentials. Lend the token
+      # to this step's Git children only, as the gitleaks step does; never persist it or
+      # put it in a process argument (DOM-18910: without it DOC-002 could not compare).
+      run: |
+        set +x
+        unset GIT_TRACE GIT_TRACE_CURL GIT_TRACE_PACKET GIT_CURL_VERBOSE
+        if [ -n "$GH_TOKEN" ]; then
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL%/}/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+        fi
+        node "$GITHUB_ACTION_PATH/../bin/dd.mjs" doctor "$DD_PATH" --format github
