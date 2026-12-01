@@ -42,6 +42,18 @@ on:
         required: true
         default: true
         type: boolean
+      # A real hand run must name one account (the scope job refuses one that doesn't), so a
+      # sweep can rebase its own repos' PRs without starting every other account's CI.
+      owner:
+        description: "Only this account (blank = every account; a real run needs one)"
+        required: false
+        default: ""
+        type: string
+      repos:
+        description: "Renovate autodiscover filter inside that account, comma-separated globs; ! excludes (e.g. Doman-Digital/*,!Doman-Digital/Doman-Digital)"
+        required: false
+        default: ""
+        type: string
 
 # Renovate acts through the App token minted per owner below, not
 # GITHUB_TOKEN, so the workflow token needs nothing beyond reading this repo.
@@ -49,7 +61,25 @@ permissions:
   contents: read
 
 jobs:
+  # Refuses a real hand run with no owner, an owner the matrix lacks, or a repos filter with no
+  # owner (scripts/check-renovate-hand-scope.mjs, tested in test/renovate-hand-scope.test.mjs).
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the hand run's scope
+        env:
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dryRun }}
+          OWNER: ${{ inputs.owner }}
+          REPOS: ${{ inputs.repos }}
+        run: node scripts/check-renovate-hand-scope.mjs
+
   renovate:
+    needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -86,6 +116,7 @@ jobs:
       # every other owner, from 28 Sep to 19 Oct 2026. default.json turns those
       # statuses off (statusCheckNames); they gate nothing (DOM-1043, DOM-454).
       - name: Mint token for ${{ matrix.owner }}
+        if: github.event_name != 'workflow_dispatch' || inputs.owner == '' || inputs.owner == matrix.owner
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0 # zizmor: ignore[github-app]
         with:
@@ -111,10 +142,12 @@ jobs:
       # `npx renovate` quietly installed 42.99.0, the last release that still
       # accepted it, and npm warned it was unsupported (19 Oct 2026).
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: github.event_name != 'workflow_dispatch' || inputs.owner == '' || inputs.owner == matrix.owner
         with:
           node-version: "24"
 
       - name: Enable Corepack (pnpm via each repo's own packageManager field)
+        if: github.event_name != 'workflow_dispatch' || inputs.owner == '' || inputs.owner == matrix.owner
         run: corepack enable
 
       # The same reasoning for Python repos: dd-photo-pack locks with uv, and
@@ -122,17 +155,19 @@ jobs:
       # branch. Without uv the branch fails with `spawn uv ENOENT` and the run
       # goes red every Monday (19 Oct 2026, DOM-847).
       - name: Install uv (Python lockfile updates)
+        if: github.event_name != 'workflow_dispatch' || inputs.owner == '' || inputs.owner == matrix.owner
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       # Autodiscover is safe now where it was not on 2026-08-17: with
       # requireConfig "required" and onboarding off, a repo with no Renovate
       # config is skipped, not onboarded or failed at initRepo.
       - name: Run Renovate
+        if: github.event_name != 'workflow_dispatch' || inputs.owner == '' || inputs.owner == matrix.owner
         env:
           RENOVATE_TOKEN: ${{ steps.app-token.outputs.token }}
           RENOVATE_PLATFORM: github
           RENOVATE_AUTODISCOVER: "true"
-          RENOVATE_AUTODISCOVER_FILTER: ${{ matrix.owner }}/*
+          RENOVATE_AUTODISCOVER_FILTER: ${{ (github.event_name == 'workflow_dispatch' && inputs.repos != '') && inputs.repos || format('{0}/*', matrix.owner) }}
           RENOVATE_REQUIRE_CONFIG: required
           RENOVATE_ONBOARDING: "false"
           RENOVATE_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dryRun) && 'full' || 'null' }}
