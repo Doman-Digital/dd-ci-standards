@@ -150,6 +150,15 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.owner == '' || inputs.owner == matrix.owner
         run: corepack enable
 
+      # A folder with no packageManager field got Corepack's latest pnpm (12.25.1 on 1 December
+      # 2026, meridian deploy/cloudflare). pnpm 11 and later no longer read "pnpm.overrides" in
+      # package.json, so Renovate rewrote the lockfile without the security overrides and CI's frozen
+      # install failed with ERR_PNPM_LOCKFILE_CONFIG_MISMATCH. The global default follows default.json's
+      # pnpm cap (<11); a repo's own packageManager still wins (test/renovate-pnpm-default.test.mjs).
+      - name: Default pnpm for folders that name none (the fleet's pnpm major)
+        if: github.event_name != 'workflow_dispatch' || inputs.owner == '' || inputs.owner == matrix.owner
+        run: corepack install -g pnpm@10
+
       # The same reasoning for Python repos: dd-photo-pack locks with uv, and
       # Renovate shells out to `uv lock --upgrade-package` for its update
       # branch. Without uv the branch fails with `spawn uv ENOENT` and the run
