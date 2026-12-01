@@ -324,6 +324,8 @@ repos:
         reason: "3 runs 1 to 15 November 2026 (6 a month at that rate), mean of 3 sampled November runs (range $0.006 to $0.012), scaled by 1.00 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
         pr_exempt_jobs: "base"
         pr_exempt_reason: "ordinary pull request checks; timeout-minutes is a cap, not a run time (base 15), and per_run_usd is the average billed cost of a whole run. A new job over 10 minutes needs its own entry here (DOM-17682)"
+        job_minutes: "base=6"
+        job_minutes_basis: "Median minutes of the base job in its 5 successful pull-request runs from 26 to 30 November 2026 (4, 4, 6, 7, 10), from the jobs API. Added 1 December 2026 when CI-041 failed the policy check on every dd-library pull request that runs dd-base (Part of DOM-19061). Raise it on purpose, in the same change as the job."
       - workflow: design-observations.yml
         events: "pull_request, schedule, workflow_dispatch"
         runner_class: hosted-linux
