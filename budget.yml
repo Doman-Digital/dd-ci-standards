@@ -513,13 +513,6 @@ repos:
         runs_a_month: 18
         owner: "Doman Digital"
         reason: "9 runs 1 to 15 November 2026 (18 a month at that rate), mean of 9 sampled November runs (range $0.006 to $0.006), scaled by 0.23 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
-      - workflow: ci-standards-policy.yml
-        events: "pull_request"
-        runner_class: hosted-linux
-        per_run_usd: 0.0013
-        runs_a_month: 96
-        owner: "Doman Digital"
-        reason: "48 runs 1 to 15 November 2026 (96 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.23 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
       - workflow: ci.yml
         events: "push, pull_request"
         runner_class: hosted-linux
@@ -894,13 +887,6 @@ repos:
     vercel_crons: []
     ceiling_usd: 1
     workflows:
-      - workflow: public-customer-task.yml
-        events: "check_run, workflow_dispatch"
-        runner_class: box
-        per_run_usd: 0
-        runs_a_month: 150
-        owner: "Doman Digital"
-        reason: "117 main commits were recorded in the 30 days to 22 November. Allow up to 33 additional manual portal releases for the first month and compare with actual successful release requests after 30 days. The production repository uses the dd-client runner."
       - workflow: ci.yml
         events: "pull_request, push, workflow_dispatch"
         runner_class: hosted-linux
@@ -994,10 +980,6 @@ repos:
 
   verqan-api:
     github_actions_crons:
-      - workflow: live-drift.yml
-        cron: "23 7 * * *"
-        owner: "Doman Digital"
-        reason: "daily check that the live Worker matches main (DOM-458): cron triggers against src/jobs.ts, the live image against the tag in the config, and apps/api changes over a day old against the image; one checkout and a few read-only API calls, no install, 5min cap on the light pool, off the hour"
     vercel_crons: []
     ceiling_usd: 2
     workflows:
@@ -1124,13 +1106,6 @@ repos:
     vercel_crons: []
     ceiling_usd: 1
     workflows:
-      - workflow: public-customer-task.yml
-        events: "check_run"
-        runner_class: box
-        per_run_usd: 0
-        runs_a_month: 13
-        owner: "Doman Digital"
-        reason: "Thirteen public release observations from the production PageSpeed workflow in the 30 days to 22 November. Its recorded runner is dd-ci-ephemeral. Only an eligible confirmed public Workers Builds release is admitted."
       - workflow: build.yml
         events: "pull_request, workflow_dispatch"
         runner_class: box
