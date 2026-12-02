@@ -174,6 +174,11 @@ test("CI-001 (DOM-19112): an expression runs-on may name a hosted label only as 
   assert.equal(flagged(PR, "${{ github.event_name == 'merge_group' && vars.CI_RUNNER_QUEUE || vars.CI_RUNNER_LIGHT || vars.CI_RUNNER || 'ubuntu-latest' }}"), false, "merge_group lane");
   assert.equal(flagged(CALL, "${{ inputs.runner || vars.CI_RUNNER_DEPLOY || vars.CI_RUNNER || 'ubuntu-latest' }}"), false, "workflow_call-only reusable workflow");
   assert.equal(flagged(CALL, "${{ inputs.runner || 'ubuntu-latest' }}"), false, "inputs.runner as the fallback's reader in a workflow_call-only workflow");
+  // DOM-19153's split lane (dd-repo-registry#601): pull requests on a CI pool, the schedule on the cloud_only lane
+  const SPLIT = "  pull_request:\n  merge_group:\n  schedule:\n    - cron: '17 4 * * *'";
+  assert.equal(flagged(SPLIT, "${{ (github.event.pull_request || github.event.merge_group) && vars.CI_RUNNER_LIGHT || vars.CI_RUNNER_SCHEDULED || vars.CI_RUNNER || 'ubuntu-latest' }}"), false, "split lane, light first (creds-check)");
+  assert.equal(flagged(SPLIT, "${{ (github.event.pull_request || github.event.merge_group) && vars.CI_RUNNER || vars.CI_RUNNER_SCHEDULED || vars.CI_RUNNER || 'ubuntu-latest' }}"), false, "split lane, CI_RUNNER first (repo-settings)");
+  assert.equal(flagged(SPLIT, "${{ vars.CI_RUNNER_SCHEDULED || 'ubuntu-latest' }}"), false, "the scheduled lane alone");
   // flagged: the benchmark form, a hosted label that is not the fallback, or no valve variable before it
   assert.equal(flagged(DISPATCH, "${{ inputs.runner == 'dd-ci-ephemeral' && 'dd-ci-ephemeral' || 'ubuntu-latest' }}"), true, "inputs.runner outside workflow_call");
   assert.equal(flagged(DISPATCH, "${{ inputs.runner || 'ubuntu-latest' }}"), true, "inputs.runner in a dispatch-only workflow");
