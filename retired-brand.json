@@ -168,6 +168,11 @@
   ],
   "allow": [
     {
+      "repo": "dd-ci-standards",
+      "path": "retired-brand.json",
+      "reason": "the list of retired values itself"
+    },
+    {
       "repo": "Doman-Digital",
       "path": "apps/site/art-direction.json",
       "reason": "the canonical direction itself: its sources[] record what the direction was argued from (the check-in email as it was on 9 October 2026), which is evidence, not a value in use"

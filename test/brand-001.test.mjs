@@ -23,6 +23,11 @@ test("no retired colour is also a canonical one, and every retired colour names 
   }
 });
 
+test("the rulebook passes its own rule: the list does not flag itself", () => {
+  const root = new URL("..", import.meta.url).pathname;
+  assert.deepEqual(CHECKS["BRAND-001"](loadFsView(root), { repoName: "dd-ci-standards" }).map((f) => `${f.file}:${f.line}`), []);
+});
+
 test("every allow row has a reason", () => {
   for (const a of cfg.allow) assert.ok(a.reason && a.reason.length > 20, `${a.repo} ${a.path} has a reason`);
 });
