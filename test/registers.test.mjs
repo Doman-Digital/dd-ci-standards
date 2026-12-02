@@ -64,6 +64,16 @@ test("watch globs, records and dated names", () => {
   assert.equal(doc003({ manifest: m }, ["docs/ops/new.md"]).length, 1);
 });
 
+test("an external version list is read from its newest entry, so adding one moves the index", () => {
+  const manifest = { registers: [{ path: "std.json", title: "Standard", external: { version: "versions.-1.version", updated: "versions.-1.warn_from", owner: "Dmitri Doman" } }] };
+  const files = (list) => ({ "std.json": JSON.stringify({ versions: list }) });
+  const one = [{ version: "0.1", warn_from: "2026-11-19" }];
+  const two = [...one, { version: "0.2", warn_from: "2026-12-01" }];
+  assert.match(renderIndex({ manifest, files: files(one) }), /\| 0\.1 \| 2026-11-19 \|/);
+  assert.match(renderIndex({ manifest, files: files(two) }), /\| 0\.2 \| 2026-12-01 \|/);
+  assert.equal(doc004({ manifest, files: files(two), index: renderIndex({ manifest, files: files(one) }) }).length, 1);
+});
+
 test("external registers show their own version and are not checked", () => {
   const manifest = { registers: [{ path: "docs/brand-facts.json", title: "Brand facts", external: { version: "version", updated: "verifiedAt", owner: "Dmitri Doman", note: "integer revision" } }] };
   const reg = { manifest, files: { "docs/brand-facts.json": '{"version": 86, "verifiedAt": "2026-11-08"}' }, index: null };
