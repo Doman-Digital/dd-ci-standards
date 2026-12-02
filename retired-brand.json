@@ -160,6 +160,40 @@
       "use": "https://www.domandigital.co.uk/signature/"
     }
   ],
+  "own_brand_repos": {
+    "_": "Repos of a house kind that carry another brand. Names are salted hashes (this repo is public, DOM-1643); hash the lower-case repo name with the salt.",
+    "salt": "9fdff5f56a23da8c2e0b970e6e540344",
+    "repos": [
+      {
+        "sha256": "a130daf67363f787759812a7c290e98e6a12ca8f739909d48a18c9460eb35458",
+        "reason": "a separate product with its own brand"
+      },
+      {
+        "sha256": "fb48861e495960eecd24e1ba668637bf75ab4f435931c7a7268568887cda05fb",
+        "reason": "a separate product with its own brand"
+      },
+      {
+        "sha256": "ab5c23931eb8ed8e11831563dc430fd1139a0006fd1080b3c244edbf569a2133",
+        "reason": "a separate product with its own brand"
+      },
+      {
+        "sha256": "bd10da95b80ef7a6e2aa11b600513291fee2c23ec82e2e7bd4a2cc0715df1ac0",
+        "reason": "a separate product with its own brand"
+      },
+      {
+        "sha256": "ad46a5132c113fe627aa76e921bc2cc60b0bf0ffb160099bc9cc6dc18717509d",
+        "reason": "a separate product with its own brand"
+      },
+      {
+        "sha256": "47d37556889f835b91455d97f5b08e38b7a82dd9ced5d6e4a3eabe44eb6f967a",
+        "reason": "a separate product with its own brand"
+      },
+      {
+        "sha256": "010535b74f2ba067b2d9d61b8c91de1885b6d6e050903d30fd9bdf2e2d56c9f1",
+        "reason": "prospect demos, each built in the prospect’s own brand"
+      }
+    ]
+  },
   "history": [
     "docs/archive/",
     "docs/trackers/",

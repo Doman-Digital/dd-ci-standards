@@ -5,7 +5,7 @@ import { readFileSync, mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
-import { CHECKS, brandMatchers, brandGrepTerms, brandAllowed, brandHistoryPath } from "../lib/rules.mjs";
+import { CHECKS, brandMatchers, brandGrepTerms, brandAllowed, brandHistoryPath, nameHash } from "../lib/rules.mjs";
 import { loadFsView } from "../lib/view.mjs";
 
 const cfg = JSON.parse(readFileSync(new URL("../retired-brand.json", import.meta.url), "utf8"));
@@ -26,6 +26,19 @@ test("no retired colour is also a canonical one, and every retired colour names 
 test("the rulebook passes its own rule: the list does not flag itself", () => {
   const root = new URL("..", import.meta.url).pathname;
   assert.deepEqual(CHECKS["BRAND-001"](loadFsView(root), { repoName: "dd-ci-standards" }).map((f) => `${f.file}:${f.line}`), []);
+});
+
+test("a house-kind repo with its own brand is not read; ours is (names kept as salted hashes)", () => {
+  const own = { salt: "0123456789abcdef", repos: [{ sha256: nameHash("0123456789abcdef", "acme-product"), reason: "a made-up product with its own brand" }] };
+  const ctx = (repoName) => ({ repoName, retiredBrand: { ...cfg, own_brand_repos: own } });
+  const view = { brand: [{ path: "src/theme.css", text: "a { color: #7050f5; font-family: 'Inter'; }\n" }], paths: [] };
+  assert.deepEqual(CHECKS["BRAND-001"](view, ctx("Acme-Product")), []);
+  assert.equal(CHECKS["BRAND-001"](view, ctx("dd-relay")).length, 2);
+  assert.ok(cfg.own_brand_repos.salt && cfg.own_brand_repos.repos.length > 0);
+  for (const r of cfg.own_brand_repos.repos) {
+    assert.match(r.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(r.reason && r.reason.length > 20, "each own-brand row has a reason");
+  }
 });
 
 test("every allow row has a reason", () => {
