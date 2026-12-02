@@ -1,0 +1,178 @@
+{
+  "_": "BRAND-001. The Doman Digital house-brand values that are retired. The one brand is the sheet: Doman-Digital apps/site/art-direction.json (ground, ink, magenta, the three faces, 2px corners, the d mark), with the portal's surfaces and status colours in apps/portal/art-direction.sheets.json. The founder's rule of 2 December 2026 is 'white ink and magenta EVERYWHERE' (DOM-19122). A house repo (kinds dd-site, dd-product, dd-tooling) fails when a line that is not a comment carries one of these colours or addresses, when it tracks one of these files, or when a code, style or data file (not prose: .md, .mdx, .txt) names one of these faces. Client brands are never listed here. `allow` is the only exception list: one row per file or folder, with its reason, in the same change that adds it. Tests and fixtures are exempt by path (EXEMPT_PATH in lib/rules.mjs), and so are the history folders in `history`.",
+  "canonical": {
+    "source": "Doman-Digital apps/site/art-direction.json, generated to apps/site/src/styles/tokens.css; portal steps in apps/portal/art-direction.sheets.json; email copy in packages/shared/email/tokens.ts",
+    "day": { "ground": "#ffffff", "surface": "#f6f5f8", "ink": "#15141c", "ink-2": "#4b4a52", "ink-3": "#6f6e76", "rule": "#d6d5d9", "accent": "#b5176b", "accent-soft": "#f8e2ee", "ok": "#1d6b45", "warn": "#8a5300", "danger": "#b3261e", "info": "#1f5a96" },
+    "night": { "ground": "#121117", "surface": "#1b1a22", "ink": "#f3f1f6", "ink-2": "#c4c0cc", "ink-3": "#9a95a4", "rule": "#2c2a35", "accent": "#f0509f", "accent-soft": "#311826", "ok": "#7ad6a5", "warn": "#ebb463", "danger": "#ff9d94", "info": "#a1c8f2" },
+    "faces": { "display": "Saira Semi Condensed", "body": "Public Sans", "mono": "Martian Mono", "email fallback": "Arial" },
+    "mark": "tools/brand-3d/dd-mark-clean.svg; served at https://www.domandigital.co.uk/signature/"
+  },
+  "generations": [
+    {
+      "id": "violet",
+      "name": "the violet and navy brand",
+      "retired": "2026-09-29",
+      "evidence": "Ink and Rule replaced it on 29 September 2026 (Doman-Digital docs/email/standard.md section 1: 'Anything violet is old'); the portal stopped showing the navy and violet on 29 October 2026 (S0b-2, DOM-1560, decisions.md); the clinic signing-ink blue was retired on 9 October 2026 (DOM-398).",
+      "colours": {
+        "#7050f5": "accent #b5176b (marks what is DD's) or ink #15141c (a button)",
+        "#6e4ce8": "accent #b5176b",
+        "#7c5dff": "accent #b5176b",
+        "#3d2ca3": "ink #15141c",
+        "#7c5cff": "accent #b5176b",
+        "#a78bfa": "night accent #f0509f",
+        "#233d8c": "accent #b5176b",
+        "#04060e": "night ground #121117",
+        "#050914": "night ground #121117",
+        "#060b19": "night ground #121117",
+        "#080e1f": "night ground #121117",
+        "#091125": "night ground #121117",
+        "#0b132b": "night surface #1b1a22",
+        "#0c1631": "night surface #1b1a22",
+        "#3fb98a": "ok #1d6b45 (day) or #7ad6a5 (night)",
+        "#d6a14a": "warn #8a5300 (day) or #ebb463 (night)",
+        "#e26d6d": "danger #b3261e (day) or #ff9d94 (night)",
+        "#5aa7e8": "info #1f5a96 (day) or #a1c8f2 (night)"
+      },
+      "faces": {
+        "Inter": { "pattern": "[\"']Inter[\"']|@fontsource(-variable)?/inter([\"'/]|$)|family=Inter([:&+]|$)", "use": "Public Sans" },
+        "Clash Display": { "pattern": "Clash ?Display|clash-display", "use": "Saira Semi Condensed" }
+      },
+      "files": ["ClashDisplay-"]
+    },
+    {
+      "id": "ink-and-rule",
+      "name": "Ink and Rule (paper, graphite and warm ink, with a serif)",
+      "retired": "2026-12-02",
+      "evidence": "Founder, 2 December 2026: 'white ink and magenta EVERYWHERE' (DOM-19122). The email standard already said Ink and Rule changes when the redesign launches (docs/email/standard.md section 1); the redesign is the live site and portal.",
+      "colours": {
+        "#f5f5f2": "ground #ffffff",
+        "#efefea": "surface #f6f5f8",
+        "#e2e2dc": "rule #d6d5d9",
+        "#cfcfc7": "rule #d6d5d9",
+        "#15171a": "ink #15141c",
+        "#31070d": "ink #15141c",
+        "#4c5157": "ink-2 #4b4a52",
+        "#676b73": "ink-3 #6f6e76",
+        "#181b1e": "night surface #1b1a22",
+        "#101215": "night ground #121117",
+        "#08090c": "night ground #121117",
+        "#101214": "night ground #121117",
+        "#181a1d": "night surface #1b1a22",
+        "#202327": "night surface #1b1a22",
+        "#ebebe8": "night ink #f3f1f6",
+        "#f2f2ee": "night ink #f3f1f6",
+        "#cececa": "night ink-2 #c4c0cc",
+        "#c9ccd1": "night ink-2 #c4c0cc",
+        "#b4b4b0": "night ink-3 #9a95a4",
+        "#a3a7ad": "night ink-3 #9a95a4",
+        "#24272a": "night rule #2c2a35",
+        "#3a3d42": "night rule #2c2a35",
+        "#2e3136": "night rule #2c2a35",
+        "#1a6b4c": "ok #1d6b45",
+        "#7a5c14": "warn #8a5300",
+        "#a52f22": "danger #b3261e",
+        "#8f2a1e": "danger #b3261e",
+        "#22599a": "info #1f5a96",
+        "#dde9e4": "ok soft #e3f1e9",
+        "#e4efe9": "ok soft #e3f1e9",
+        "#ebe7dc": "warn soft #fbefdc",
+        "#f6efdc": "warn soft #fbefdc",
+        "#f2e0de": "danger soft #fbe6e4",
+        "#f6e4e1": "danger soft #fbe6e4",
+        "#dee6f0": "info soft #e9eff5",
+        "#7fcaa6": "night ok #7ad6a5",
+        "#d8b775": "night warn #ebb463",
+        "#fea495": "night danger #ff9d94",
+        "#8bbefe": "night info #a1c8f2"
+      },
+      "faces": {
+        "Fraunces": { "pattern": "Fraunces([^a-z]|$)", "use": "Saira Semi Condensed" },
+        "Inter Tight": { "pattern": "Inter ?Tight|inter-tight", "use": "Public Sans" },
+        "Georgia": { "pattern": "Georgia([^a-z]|$)", "use": "Saira Semi Condensed, with 'Arial Narrow', Arial in email" },
+        "Arimo": { "pattern": "Arimo([^a-z]|$)", "use": "Public Sans (embed its TTF where a renderer needs one)" }
+      },
+      "files": ["Fraunces-", "InterTight-", "Arimo-"]
+    }
+  ],
+  "addresses": [
+    {
+      "pattern": "https?://domandigital\\.co\\.uk/(signature|images|logo)",
+      "why": "the bare domain redirects, so Gmail drops an image loaded from it (DOM-765)",
+      "use": "https://www.domandigital.co.uk/signature/"
+    }
+  ],
+  "history": ["docs/archive/", "docs/trackers/", "CHANGELOG.md", "research/"],
+  "allow": [
+    {
+      "repo": "Doman-Digital",
+      "path": "apps/site/art-direction.json",
+      "reason": "the canonical direction itself: its sources[] record what the direction was argued from (the check-in email as it was on 9 October 2026), which is evidence, not a value in use"
+    },
+    {
+      "repo": "Doman-Digital",
+      "path": "apps/portal/scripts/migrations/",
+      "reason": "applied migrations are immutable history; a value a migration seeded is changed by a new migration, never by editing an old one"
+    },
+    {
+      "repo": "Doman-Digital",
+      "path": "docs/audit/",
+      "reason": "the audit register and its evidence record what each audit found on its date"
+    },
+    {
+      "repo": "Doman-Digital",
+      "path": "apps/portal/docs/qa/",
+      "reason": "dated QA and audit reports, recorded as found"
+    },
+    {
+      "repo": "dd-packages",
+      "path": "packages/craft/",
+      "reason": "craft detects the generic AI look, and names violet and indigo hexes, Inter and Georgia as the tells it scores; they are what it looks for, not Doman Digital's brand"
+    },
+    {
+      "repo": "dd-library",
+      "path": "dd-base/",
+      "reason": "the base every client site starts from: its type library offers faces to client brands, which are out of this rule's scope"
+    },
+    {
+      "repo": "dd-library",
+      "path": "dd-library-register/",
+      "reason": "observations of client sites, recorded as found"
+    },
+    {
+      "repo": "dd-content-hq",
+      "path": "brands/",
+      "except": ["brands/doman-digital/"],
+      "reason": "each folder under brands/ is a client's own brand, out of this rule's scope; brands/doman-digital is ours and is checked"
+    },
+    {
+      "repo": "dd-content-hq",
+      "path": "engine/scripts/site-test.mjs",
+      "reason": "tests that a page whose web font is missing falls back to a named serif; Georgia is the fixture, not a brand value"
+    },
+    {
+      "repo": "dd-craft-corpus",
+      "path": "calibration/",
+      "reason": "captured snapshots of other sites (and of ours as it was on the capture date), kept unchanged as craft's calibration evidence"
+    },
+    {
+      "repo": "dd-craft-corpus",
+      "path": "estate/",
+      "reason": "captured snapshots of the estate as they were on the capture date, kept unchanged as evidence"
+    },
+    {
+      "repo": "dd-agent-kit",
+      "path": "skills/craft-standard/SKILL.md",
+      "reason": "the worked example of WCAG and APCA disagreeing is a measured colour pair (7.21:1, Lc -49.1); it teaches the contrast rule, it is not a brand value"
+    },
+    {
+      "repo": "dd-agent-kit",
+      "path": "skills/craft-standard/references/standard.md",
+      "reason": "the same measured contrast example as skills/craft-standard/SKILL.md"
+    },
+    {
+      "repo": "dd-agent-kit",
+      "path": "skills/new-client-build/SKILL.md",
+      "reason": "the same measured contrast example as skills/craft-standard/SKILL.md"
+    }
+  ]
+}

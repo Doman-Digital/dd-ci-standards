@@ -202,6 +202,31 @@ jobs:
       ],
     }),
   },
+  "BRAND-001": {
+    // The email tokens as they were on 1 December 2026 (Ink and Rule), the portal's violet default, and the contract brander's serif.
+    fail: view({
+      paths: ["packages/shared/email/tokens.ts", "tools/brand-contracts/assets/Fraunces-Variable.ttf"],
+      brand: [
+        { path: "packages/shared/email/tokens.ts", text: 'export const EMAIL_COLORS = {\n  paper: "#F5F5F2",\n  ink: "#15171a",\n  heading: "#31070d",\n};\nexport const EMAIL_FONTS = { heading: "Georgia,\'Times New Roman\',serif" };\n' },
+        { path: "apps/portal/lib/branding/types.ts", text: 'export const DD_DEFAULT_ACCENT_HEX = "#7050f5";\n' },
+        { path: "apps/reels/src/theme.css", text: ":root { --glow: rgba(124, 93, 255, 0.4); }\n" },
+        { path: "docs/email/standard.md", text: "| paper | `#f5f5f2` | outer background |\n" },
+      ],
+    }),
+    // The same files on the sheet; the old values survive only in a comment, a test, the trackers, prose naming a face, and a client's brand on the allow list.
+    pass: view({
+      paths: ["packages/shared/email/tokens.ts", "tools/brand-contracts/assets/PublicSans-Variable.ttf"],
+      brand: [
+        { path: "packages/shared/email/tokens.ts", text: '// Was Ink and Rule (#f5f5f2) until 2 December 2026.\nexport const EMAIL_COLORS = {\n  surface: "#f6f5f8",\n  ink: "#15141c",\n  accent: "#b5176b",\n};\nexport const EMAIL_FONTS = { heading: "\'Saira Semi Condensed\',\'Arial Narrow\',Arial,sans-serif" };\n' },
+        { path: "packages/shared/email/__tests__/hex-guard.test.ts", text: 'assert.doesNotMatch(html, /#7050f5/i);\n' },
+        { path: "docs/trackers/decisions/2026-12-02-one-house-brand.md", text: "Ink and Rule (#f5f5f2, Fraunces) is retired.\n" },
+        { path: "skills/character/SKILL.md", text: "The review found two sites similar, with Georgia headings on both.\n" },
+        { path: "brands/acme-bakery/brand.ts", text: 'export const accent = "#7050f5";\n' },
+      ],
+    }),
+    // dd-content-hq, whose brands/ folder holds clients' brands (allow row) and ours (brands/doman-digital, checked).
+    ctx: { repo: "Doman-Digital/dd-content-hq", repoName: "dd-content-hq" },
+  },
   "CI-045": {
     // The nightly job as it was before the resolver: the bucket spelt out in a script, and a Mac folder in a workflow step.
     fail: view({ scripts: [{ path: "scripts/sync.sh", text: "#!/bin/bash\nrclone copy \"$HOME/dd-client-metrics\" r2:dd-client-capsule/_state\n" }] }),
