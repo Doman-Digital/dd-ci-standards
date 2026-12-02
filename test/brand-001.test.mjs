@@ -76,8 +76,8 @@ test("the allow list is per repo, and an except row keeps our own folder checked
 });
 
 test("a retired font file is caught by name, wherever it sits", () => {
-  const f = run([], ["tools/brand-contracts/assets/InterTight-Variable.ttf", "apps/reels/public/fonts/ClashDisplay-Bold.woff2", "tools/brand-contracts/assets/PublicSans-Variable.ttf"]);
-  assert.deepEqual(f.map((x) => x.file).sort(), ["apps/reels/public/fonts/ClashDisplay-Bold.woff2", "tools/brand-contracts/assets/InterTight-Variable.ttf"]);
+  const f = run([], ["assets/fonts/InterTight-Variable.ttf", "apps/reels/public/fonts/ClashDisplay-Bold.woff2", "assets/fonts/PublicSans-Variable.ttf"]);
+  assert.deepEqual(f.map((x) => x.file).sort(), ["apps/reels/public/fonts/ClashDisplay-Bold.woff2", "assets/fonts/InterTight-Variable.ttf"]);
 });
 
 test("the bare-domain logo address is caught; www is fine", () => {
