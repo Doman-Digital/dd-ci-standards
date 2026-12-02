@@ -17,7 +17,7 @@
     {
       "id": "CI-001",
       "title": "A job in a private Doman-Digital repo names a GitHub-hosted runner directly",
-      "why": "2 October 2026: twelve jobs hard-coded to ubuntu-latest used the organisation's hosted minutes and could not move to the self-hosted VM. Use runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}. Only repos owned by Doman-Digital are checked: the runners are registered to the organisation, so a repo in a client's or a personal account cannot use them. A job that hosted-jobs.json pins to a hosted label (runs_on, with a why) is exempt: the runner valve watches the self-hosted runners and must not run on them (DOM-1079).",
+      "why": "2 October 2026: twelve jobs hard-coded to ubuntu-latest used the organisation's hosted minutes and could not move to the self-hosted VM. Use runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}. Only repos owned by Doman-Digital are checked: the runners are registered to the organisation, so a repo in a client's or a personal account cannot use them. A job that hosted-jobs.json pins to a hosted label (runs_on, with a why) is exempt: the runner valve watches the self-hosted runners and must not run on them (DOM-1079). An expression may name a hosted label only as its final || fallback, after a valve variable (vars.CI_RUNNER or vars.CI_RUNNER_*), or inputs.runner in a workflow_call-only workflow: the founder's rule of 2 December 2026, 'move everything to dd-ci-01 and i mean absolutely everything', so no expression lands a job on GitHub-hosted by accident (DOM-19112).",
       "applies": "full",
       "visibility": "private",
       "warn_from": "2026-10-03",
