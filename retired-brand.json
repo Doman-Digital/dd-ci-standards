@@ -2,9 +2,40 @@
   "_": "BRAND-001. The Doman Digital house-brand values that are retired. The one brand is the sheet: Doman-Digital apps/site/art-direction.json (ground, ink, magenta, the three faces, 2px corners, the d mark), with the portal's surfaces and status colours in apps/portal/art-direction.sheets.json. The founder's rule of 2 December 2026 is 'white ink and magenta EVERYWHERE' (DOM-19122). A house repo (kinds dd-site, dd-product, dd-tooling) fails when a line that is not a comment carries one of these colours or addresses, when it tracks one of these files, or when a code, style or data file (not prose: .md, .mdx, .txt) names one of these faces. Client brands are never listed here. `allow` is the only exception list: one row per file or folder, with its reason, in the same change that adds it. Tests and fixtures are exempt by path (EXEMPT_PATH in lib/rules.mjs), and so are the history folders in `history`.",
   "canonical": {
     "source": "Doman-Digital apps/site/art-direction.json, generated to apps/site/src/styles/tokens.css; portal steps in apps/portal/art-direction.sheets.json; email copy in packages/shared/email/tokens.ts",
-    "day": { "ground": "#ffffff", "surface": "#f6f5f8", "ink": "#15141c", "ink-2": "#4b4a52", "ink-3": "#6f6e76", "rule": "#d6d5d9", "accent": "#b5176b", "accent-soft": "#f8e2ee", "ok": "#1d6b45", "warn": "#8a5300", "danger": "#b3261e", "info": "#1f5a96" },
-    "night": { "ground": "#121117", "surface": "#1b1a22", "ink": "#f3f1f6", "ink-2": "#c4c0cc", "ink-3": "#9a95a4", "rule": "#2c2a35", "accent": "#f0509f", "accent-soft": "#311826", "ok": "#7ad6a5", "warn": "#ebb463", "danger": "#ff9d94", "info": "#a1c8f2" },
-    "faces": { "display": "Saira Semi Condensed", "body": "Public Sans", "mono": "Martian Mono", "email fallback": "Arial" },
+    "day": {
+      "ground": "#ffffff",
+      "surface": "#f6f5f8",
+      "ink": "#15141c",
+      "ink-2": "#4b4a52",
+      "ink-3": "#6f6e76",
+      "rule": "#d6d5d9",
+      "accent": "#b5176b",
+      "accent-soft": "#f8e2ee",
+      "ok": "#1d6b45",
+      "warn": "#8a5300",
+      "danger": "#b3261e",
+      "info": "#1f5a96"
+    },
+    "night": {
+      "ground": "#121117",
+      "surface": "#1b1a22",
+      "ink": "#f3f1f6",
+      "ink-2": "#c4c0cc",
+      "ink-3": "#9a95a4",
+      "rule": "#2c2a35",
+      "accent": "#f0509f",
+      "accent-soft": "#311826",
+      "ok": "#7ad6a5",
+      "warn": "#ebb463",
+      "danger": "#ff9d94",
+      "info": "#a1c8f2"
+    },
+    "faces": {
+      "display": "Saira Semi Condensed",
+      "body": "Public Sans",
+      "mono": "Martian Mono",
+      "email fallback": "Arial"
+    },
     "mark": "tools/brand-3d/dd-mark-clean.svg; served at https://www.domandigital.co.uk/signature/"
   },
   "generations": [
@@ -31,13 +62,25 @@
         "#3fb98a": "ok #1d6b45 (day) or #7ad6a5 (night)",
         "#d6a14a": "warn #8a5300 (day) or #ebb463 (night)",
         "#e26d6d": "danger #b3261e (day) or #ff9d94 (night)",
-        "#5aa7e8": "info #1f5a96 (day) or #a1c8f2 (night)"
+        "#5aa7e8": "info #1f5a96 (day) or #a1c8f2 (night)",
+        "#5b3fd6": "accent #b5176b",
+        "#0b0f1e": "night ground #121117",
+        "#131a2e": "night surface #1b1a22",
+        "#27304a": "night rule #2c2a35"
       },
       "faces": {
-        "Inter": { "pattern": "[\"']Inter[\"']|@fontsource(-variable)?/inter([\"'/]|$)|family=Inter([:&+]|$)", "use": "Public Sans" },
-        "Clash Display": { "pattern": "Clash ?Display|clash-display", "use": "Saira Semi Condensed" }
+        "Inter": {
+          "pattern": "[\"']Inter[\"']|@fontsource(-variable)?/inter([\"'/]|$)|family=Inter([:&+]|$)",
+          "use": "Public Sans"
+        },
+        "Clash Display": {
+          "pattern": "Clash ?Display|clash-display",
+          "use": "Saira Semi Condensed"
+        }
       },
-      "files": ["ClashDisplay-"]
+      "files": [
+        "ClashDisplay-"
+      ]
     },
     {
       "id": "ink-and-rule",
@@ -86,12 +129,28 @@
         "#8bbefe": "night info #a1c8f2"
       },
       "faces": {
-        "Fraunces": { "pattern": "Fraunces([^a-z]|$)", "use": "Saira Semi Condensed" },
-        "Inter Tight": { "pattern": "Inter ?Tight|inter-tight", "use": "Public Sans" },
-        "Georgia": { "pattern": "Georgia([^a-z]|$)", "use": "Saira Semi Condensed, with 'Arial Narrow', Arial in email" },
-        "Arimo": { "pattern": "Arimo([^a-z]|$)", "use": "Public Sans (embed its TTF where a renderer needs one)" }
+        "Fraunces": {
+          "pattern": "Fraunces([^a-z]|$)",
+          "use": "Saira Semi Condensed"
+        },
+        "Inter Tight": {
+          "pattern": "Inter ?Tight|inter-tight",
+          "use": "Public Sans"
+        },
+        "Georgia": {
+          "pattern": "Georgia([^a-z]|$)",
+          "use": "Saira Semi Condensed, with 'Arial Narrow', Arial in email"
+        },
+        "Arimo": {
+          "pattern": "Arimo([^a-z]|$)",
+          "use": "Public Sans (embed its TTF where a renderer needs one)"
+        }
       },
-      "files": ["Fraunces-", "InterTight-", "Arimo-"]
+      "files": [
+        "Fraunces-",
+        "InterTight-",
+        "Arimo-"
+      ]
     }
   ],
   "addresses": [
@@ -101,7 +160,12 @@
       "use": "https://www.domandigital.co.uk/signature/"
     }
   ],
-  "history": ["docs/archive/", "docs/trackers/", "CHANGELOG.md", "research/"],
+  "history": [
+    "docs/archive/",
+    "docs/trackers/",
+    "CHANGELOG.md",
+    "research/"
+  ],
   "allow": [
     {
       "repo": "Doman-Digital",
@@ -141,7 +205,9 @@
     {
       "repo": "dd-content-hq",
       "path": "brands/",
-      "except": ["brands/doman-digital/"],
+      "except": [
+        "brands/doman-digital/"
+      ],
       "reason": "each folder under brands/ is a client's own brand, out of this rule's scope; brands/doman-digital is ours and is checked"
     },
     {
@@ -173,6 +239,26 @@
       "repo": "dd-agent-kit",
       "path": "skills/new-client-build/SKILL.md",
       "reason": "the same measured contrast example as skills/craft-standard/SKILL.md"
+    },
+    {
+      "repo": "Doman-Digital",
+      "path": "tools/brand-contracts/",
+      "reason": "bound to the approved Terms release shared-terms-3.0-2026-11-08-r16, whose sourceDigest covers the brander's source; restyling it needs the founder to approve a new release (Doman-Digital docs/trackers/blocked/2026-12-02-contract-brander-on-the-retired-brand.md). Remove this row in that change"
+    },
+    {
+      "repo": "Doman-Digital",
+      "path": "services/contracts/",
+      "reason": "builds the contract image around tools/brand-contracts and names its faces; follows that row"
+    },
+    {
+      "repo": "Doman-Digital",
+      "path": "apps/site/scripts/clinic-accent-test.mjs",
+      "reason": "the measurement that retired the signing-ink blue on 9 October 2026 (DOM-398); it names the blue as the candidate it measured"
+    },
+    {
+      "repo": "Doman-Digital",
+      "path": "docs/site-redesign/clinic-accent-test.md",
+      "reason": "the recorded result of that measurement, cited by apps/site/art-direction.json and the decisions tracker"
     }
   ]
 }
