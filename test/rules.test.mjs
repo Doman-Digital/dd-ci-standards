@@ -159,6 +159,37 @@ test("CI-001 checks only repos the organisation owns, since only they can use it
   assert.ok(!ids(runDoctor(fail, rulebook, { ...owned("dmitridoman"), kind: "dd-site" })).includes("CI-001"), "personal account");
 });
 
+test("CI-001 (DOM-19112): an expression runs-on may name a hosted label only as the final fallback after a valve variable", () => {
+  const ctx = { ...base, meta: { owner: { login: "Doman-Digital" } } };
+  const flagged = (on, runsOn) => {
+    const text = `on:\n${on}\njobs:\n  build:\n    runs-on: ${runsOn}\n    timeout-minutes: 5\n    steps:\n      - run: x\n`;
+    return ids(runDoctor({ workflows: [{ path: ".github/workflows/ci.yml", text }], vercel: [], files: {} }, rulebook, ctx)).includes("CI-001");
+  };
+  const PR = "  pull_request:";
+  const DISPATCH = "  workflow_dispatch:";
+  const CALL = "  workflow_call:";
+  // allowed: a valve variable, then the hosted label as the final fallback
+  assert.equal(flagged(PR, "${{ vars.CI_RUNNER || 'ubuntu-latest' }}"), false);
+  assert.equal(flagged(PR, "${{ vars.CI_RUNNER_LIGHT || vars.CI_RUNNER || 'ubuntu-latest' }}"), false);
+  assert.equal(flagged(PR, "${{ github.event_name == 'merge_group' && vars.CI_RUNNER_QUEUE || vars.CI_RUNNER_LIGHT || vars.CI_RUNNER || 'ubuntu-latest' }}"), false, "merge_group lane");
+  assert.equal(flagged(CALL, "${{ inputs.runner || vars.CI_RUNNER_DEPLOY || vars.CI_RUNNER || 'ubuntu-latest' }}"), false, "workflow_call-only reusable workflow");
+  assert.equal(flagged(CALL, "${{ inputs.runner || 'ubuntu-latest' }}"), false, "inputs.runner as the fallback's reader in a workflow_call-only workflow");
+  // DOM-19153's split lane (dd-repo-registry#601): pull requests on a CI pool, the schedule on the cloud_only lane
+  const SPLIT = "  pull_request:\n  merge_group:\n  schedule:\n    - cron: '17 4 * * *'";
+  assert.equal(flagged(SPLIT, "${{ (github.event.pull_request || github.event.merge_group) && vars.CI_RUNNER_LIGHT || vars.CI_RUNNER_SCHEDULED || vars.CI_RUNNER || 'ubuntu-latest' }}"), false, "split lane, light first (creds-check)");
+  assert.equal(flagged(SPLIT, "${{ (github.event.pull_request || github.event.merge_group) && vars.CI_RUNNER || vars.CI_RUNNER_SCHEDULED || vars.CI_RUNNER || 'ubuntu-latest' }}"), false, "split lane, CI_RUNNER first (repo-settings)");
+  assert.equal(flagged(SPLIT, "${{ vars.CI_RUNNER_SCHEDULED || 'ubuntu-latest' }}"), false, "the scheduled lane alone");
+  // flagged: the benchmark form, a hosted label that is not the fallback, or no valve variable before it
+  assert.equal(flagged(DISPATCH, "${{ inputs.runner == 'dd-ci-ephemeral' && 'dd-ci-ephemeral' || 'ubuntu-latest' }}"), true, "inputs.runner outside workflow_call");
+  assert.equal(flagged(DISPATCH, "${{ inputs.runner || 'ubuntu-latest' }}"), true, "inputs.runner in a dispatch-only workflow");
+  assert.equal(flagged("  workflow_call:\n  push:", "${{ inputs.runner || 'ubuntu-latest' }}"), true, "a workflow that also runs on push is not workflow_call-only");
+  assert.equal(flagged(PR, "${{ vars.CI_RUNNER && 'ubuntu-latest' || vars.CI_RUNNER_LIGHT }}"), true, "hosted label not the final fallback");
+  assert.equal(flagged(PR, "${{ github.event_name == 'push' && 'ubuntu-latest' || vars.CI_RUNNER }}"), true, "hosted label chosen by event");
+  assert.equal(flagged(PR, "${{ vars.REPO_RUNNER || 'ubuntu-latest' }}"), true, "no valve variable before the fallback");
+  assert.equal(flagged(PR, "${{ vars.CI_RUNNER || 'ubuntu-latest' || 'windows-latest' }}"), true, "two hosted labels");
+  assert.equal(flagged(PR, "${{ 'ubuntu-latest' }}"), true, "no fallback at all");
+});
+
 test("SEC-007 catches the shapes in the estate and leaves non-deploys alone", () => {
   const run = (text) => ids(runDoctor({ workflows: [{ path: ".github/workflows/deploy-astro.yml", text }], vercel: [], files: {} }, rulebook, base)).filter((id) => id === "SEC-007");
   // A client site: the token set in the workflow env, the deploy further down.
@@ -489,7 +520,8 @@ test("a hosted-jobs.json row with runs_on pins one watcher job to a hosted label
 test("every pinned row in hosted-jobs.json names a hosted label, why, and its measured minutes", () => {
   const rows = JSON.parse(readFileSync(new URL("../hosted-jobs.json", import.meta.url), "utf8")).jobs.filter((e) => e.runs_on);
   for (const e of rows) {
-    assert.match(e.runs_on, /^(ubuntu|windows|macos)-[\w.]+$/, `${e.repo} ${e.job}`);
+    // a label, or an expression whose only hosted label is its final fallback (the benchmark's explicit runner choice, DOM-17634)
+    assert.match(e.runs_on, /^(ubuntu|windows|macos)-[\w.]+$|^\$\{\{ .*\|\| '(ubuntu|windows|macos)-[\w.]+' \}\}$/, `${e.repo} ${e.job}`);
     assert.ok(e.why && e.why.length > 20, `${e.repo} ${e.job} has no why`);
     assert.ok(Number.isFinite(e.minutes_a_month), `${e.repo} ${e.job} has no minutes_a_month`);
   }
