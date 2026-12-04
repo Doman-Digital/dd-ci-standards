@@ -238,6 +238,13 @@ repos:
         runs_a_month: 6
         owner: "DD Framework"
         reason: "3 runs 1 to 15 November 2026 (6 a month at that rate), mean of 3 sampled November runs (range $0.006 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: merge-queue-keeper.yml
+        events: "merge_group, pull_request"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 1184
+        owner: "DD Framework"
+        reason: "the merge queue keeper's caller (DOM-18597, DOM-18512): one job of a few seconds on ubuntu-latest, where the runner valve pins CI_RUNNER_QUEUE (dd-repo-registry ci-runner-valve.yaml), billed as one Linux minute, $0.006; it runs once for each merge queue group and once for each pull request that leaves the queue: 326 ci.yml merge_group runs and 266 merged pull requests 15 to 29 November 2026, the first 15 days of this queue (592, so 1,184 a month at that rate); pull requests the queue dropped are not counted; an estimate until its first month of runs is measured, the keeper had not run when this was written on 30 November 2026"
       - workflow: portal-journeys-isolated.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
@@ -456,6 +463,13 @@ repos:
         runs_a_month: 676
         owner: "DD Framework"
         reason: "338 runs 1 to 15 November 2026 (676 a month at that rate), mean of 12 sampled November runs (range $0.006 to $0.006), scaled by 0.29 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: merge-queue-keeper.yml
+        events: "merge_group, pull_request"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 684
+        owner: "DD Framework"
+        reason: "the merge queue keeper's caller (DOM-18597, DOM-18512): one job of a few seconds on ubuntu-latest, where the runner valve pins CI_RUNNER_QUEUE (dd-repo-registry ci-runner-valve.yaml), billed as one Linux minute, $0.006; it runs once for each merge queue group and once for each pull request that leaves the queue: 344 sweep.yml merge_group runs and 340 merged pull requests 31 October to 30 November 2026 (684 in 30 days); pull requests the queue dropped are not counted; an estimate until its first month of runs is measured, the keeper had not run when this was written on 30 November 2026"
 
   dd-relay:
     github_actions_crons:
@@ -523,6 +537,13 @@ repos:
         runs_a_month: 30
         owner: "Doman Digital"
         reason: "15 runs 1 to 15 November 2026 (30 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.13 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: merge-queue-keeper.yml
+        events: "merge_group, pull_request"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 264
+        owner: "DD Framework"
+        reason: "the merge queue keeper's caller (DOM-18597, DOM-18512): one job of a few seconds on ubuntu-latest, where the runner valve pins CI_RUNNER_QUEUE (dd-repo-registry ci-runner-valve.yaml), billed as one Linux minute, $0.006; it runs once for each merge queue group and once for each pull request that leaves the queue: 146 ci.yml merge_group runs and 118 merged pull requests 31 October to 30 November 2026 (264 in 30 days); pull requests the queue dropped are not counted; an estimate until its first month of runs is measured, the keeper had not run when this was written on 30 November 2026"
 
   meridian:
     github_actions_crons:
