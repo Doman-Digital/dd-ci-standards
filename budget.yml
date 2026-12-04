@@ -1091,8 +1091,8 @@ repos:
         owner: "DD Framework"
         reason: "40 runs 1 to 15 November 2026 (80 a month at that rate), mean of 12 sampled November runs (range $0.030 to $0.114), scaled by 0.53 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
         pr_exempt_jobs: "test, kit-contract"
-        pr_exempt_reason: "ordinary pull request checks; timeout-minutes is a cap, not a run time (test 20, kit-contract 30), and per_run_usd is the average billed cost of a whole run. A new job over 10 minutes needs its own entry here (DOM-17682)"
-        job_minutes: "test=1.4"
+        pr_exempt_reason: "ordinary pull request checks; timeout-minutes is a cap, not a run time (test 20, kit-contract 90; kit-contract is the median of 15 successful runs, 23 November to 1 December 2026), and per_run_usd is the average billed cost of a whole run. A new job over 10 minutes needs its own entry here (DOM-17682)"
+        job_minutes: "test=1.4, kit-contract=65.8"
         job_minutes_basis: "Median minutes of its successful pull-request and merge-queue runs in the 14 days to 17 November 2026 (3 or more runs each), from the runs and jobs APIs, no logs (DOM-17629). Raise a figure on purpose, in the same change as the job."
 
   dd-photo-pack:
