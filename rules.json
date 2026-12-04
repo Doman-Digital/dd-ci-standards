@@ -655,6 +655,14 @@
       "applies": "all",
       "warn_from": "2026-12-01",
       "enforce_from": "2026-12-01"
+    },
+    {
+      "id": "BRAND-001",
+      "title": "A house repo carries a retired Doman Digital brand colour, face, file or address",
+      "why": "Founder, 2 December 2026 (DOM-19122): 'white ink and magenta EVERYWHERE'. Research for the briefing standard (DOM-19095) found our own brand split four ways across email, site, portal and the briefing card: the violet and navy brand, retired on 29 September, lived on in the portal default and the reels; Ink and Rule, which replaced it, was meant to change when the redesign launched and was still in every email, the briefing card and the contracts. Nothing failed when a retired value stayed. The one brand is the sheet (Doman-Digital apps/site/art-direction.json, the portal's steps in apps/portal/art-direction.sheets.json). retired-brand.json lists every retired colour (as #hex in any case and as rgb()), face (read in code, style and data files, not prose, where a face name is usually a client's or an AI tell), font or asset file and address, each with its replacement. A line that is only a comment is not read; tests and fixtures, docs/archive, docs/trackers, changelogs and research folders are exempt by path. Anything else that must keep a retired value (a client's brand, a detector that looks for it) goes on retired-brand.json's allow list with its reason. Applies to house repos only, never to client sites or apps. Files are read from a checkout; the estate sweep, which reads through the API, checks file names only. Warn from 2 December, enforced from 9 December, so the sweep's pull requests have a week.",
+      "applies": ["dd-site", "dd-product", "dd-tooling"],
+      "warn_from": "2026-12-02",
+      "enforce_from": "2026-12-09"
     }
   ]
 }
