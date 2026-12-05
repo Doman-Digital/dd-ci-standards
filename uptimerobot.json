@@ -1,0 +1,89 @@
+{
+  "$comment": "CI-048 (DOM-19435, part of DOM-521): uptime and incidents come from DD Checks; UptimeRobot is retired. reads are what CI-048 calls a read of UptimeRobot: its API host and an environment name of its key. permanent names the detectors that must spell those out to refuse them. exceptions are the readers that existed on 5 December 2026, each ending on 31 December 2026, when DOM-521 has switched them to DD Checks; the list only shrinks (test/ci-048.test.mjs holds the ceiling and the end date). Repos are salted sha256 hashes of the lower-cased name because this repo is public (DOM-1643): sha256(salt + ':' + name).",
+  "route": "Uptime and incidents come from DD Checks (https://checks.domandigital.co.uk: the incident feed GET /admin/feed/incidents and one client's status GET /admin/client-status?client=<id>). Each client's checks are in Doman-Digital config/clients.registry.json and recorded as dd-repo-registry clients[].services.monitoring.checks.",
+  "reads": [
+    {
+      "kind": "host",
+      "pattern": "api\\.uptimerobot\\.com",
+      "flags": "i",
+      "grep": "api\\.uptimerobot\\.com"
+    },
+    {
+      "kind": "key",
+      "pattern": "\\bUPTIME_?ROBOT_[A-Z0-9_]+",
+      "flags": "",
+      "grep": "UPTIME_?ROBOT_"
+    }
+  ],
+  "salt": "ad97fc2c23e15a0dda50d5bf2d79005a",
+  "permanent": [
+    {
+      "repo": "327711cca27675cff148cc27325f12107153bfcea85a5977f17c72d5712768bf",
+      "path": "config/tools.json",
+      "reason": "detector: the probe of dd-uptimerobot-guard, the session hook that refuses a read, spells one out to see it refused"
+    },
+    {
+      "repo": "327711cca27675cff148cc27325f12107153bfcea85a5977f17c72d5712768bf",
+      "path": "tools/cloud/setup.sh",
+      "reason": "detector: carries config/tools.json, and with it the same probe, for cloud sessions"
+    }
+  ],
+  "exceptions": [
+    {
+      "repo": "71ff06c17df156ef58c74a391fc4bd78a6ae43f4a1c78806d5241a72a19a9b0d",
+      "path": "apps/portal/cloudflare/secret-names.txt",
+      "until": "2026-12-31",
+      "issue": "DOM-521",
+      "reason": "the portal Worker's secret list still pushes the key; it goes with the site-health card's switch"
+    },
+    {
+      "repo": "71ff06c17df156ef58c74a391fc4bd78a6ae43f4a1c78806d5241a72a19a9b0d",
+      "path": "apps/portal/lib/env.ts",
+      "until": "2026-12-31",
+      "issue": "DOM-521",
+      "reason": "the portal's key reader for the site-health card; the card's switch to DD Checks is Doman-Digital#1889"
+    },
+    {
+      "repo": "71ff06c17df156ef58c74a391fc4bd78a6ae43f4a1c78806d5241a72a19a9b0d",
+      "path": "apps/portal/lib/uptimerobot/client.ts",
+      "until": "2026-12-31",
+      "issue": "DOM-521",
+      "reason": "the portal's API client for the site-health card; goes with the card's switch (Doman-Digital#1889)"
+    },
+    {
+      "repo": "71ff06c17df156ef58c74a391fc4bd78a6ae43f4a1c78806d5241a72a19a9b0d",
+      "path": "scripts/register-uptime-monitor.mjs",
+      "until": "2026-12-31",
+      "issue": "DOM-521",
+      "reason": "the script that made monitors on the closed account; a DD Checks check replaces it"
+    },
+    {
+      "repo": "71ff06c17df156ef58c74a391fc4bd78a6ae43f4a1c78806d5241a72a19a9b0d",
+      "path": "turbo.json",
+      "until": "2026-12-31",
+      "issue": "DOM-521",
+      "reason": "passes the key to the portal build; goes with the site-health card's switch"
+    },
+    {
+      "repo": "679acf1553cb1833bd092103c3f7a72bd5ba94a9d39b9236bf2b294d70d4002a",
+      "path": "alerts/uptime-poll.py",
+      "until": "2026-12-31",
+      "issue": "DOM-521",
+      "reason": "the box poller that posted state changes to #alerts; its host is deleted and DD Checks alerts directly"
+    },
+    {
+      "repo": "679acf1553cb1833bd092103c3f7a72bd5ba94a9d39b9236bf2b294d70d4002a",
+      "path": "client-metrics/collect.py",
+      "until": "2026-12-31",
+      "issue": "DOM-521",
+      "reason": "the metrics collector's old uptime source, a clean skip since the vendor was retired; ddchecks() is the source"
+    },
+    {
+      "repo": "679acf1553cb1833bd092103c3f7a72bd5ba94a9d39b9236bf2b294d70d4002a",
+      "path": "scripts/dd-work-01-guardrails/install.sh",
+      "until": "2026-12-31",
+      "issue": "DOM-521",
+      "reason": "installs the poller's timer with the key; goes with alerts/uptime-poll.py"
+    }
+  ]
+}
