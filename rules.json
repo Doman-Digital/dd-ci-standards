@@ -663,6 +663,14 @@
       "applies": ["dd-site", "dd-product", "dd-tooling"],
       "warn_from": "2026-12-02",
       "enforce_from": "2026-12-09"
+    },
+    {
+      "id": "DOC-005",
+      "title": "A new client list, client fact file, ADR folder or decision log outside its one home",
+      "why": "Founder, 5 December 2026 (DOM-19387): one place to capture client facts and decisions, other sources merged into it, new ones banned. Decisions go one file each in Doman-Digital docs/trackers/decisions/, with the client named. Current client facts go in dd-repo-registry registry.yaml clients[]. The check reads tracked paths only: a document or data file (md, mdx, markdown, txt, adoc, json, yaml, yml) under an adr or decisions folder, a decisions markdown file, and a client json, yaml or yml file. Code is not read (a route called decisions is a page). Tests, fixtures, .github and node_modules are not read. Handoffs, boards, WORKER-STATE, site-programme and how-to docs do not match these names. one-home.json names the generated handover allowed for good (docs/client-facts.entry.json, written by @domandigital/create-site) and the files that existed on 5 December 2026, each with an end date. The exception list only shrinks. Part of DOM-19404. Moving the existing files is DOM-19406.",
+      "applies": "all",
+      "warn_from": "2026-12-05",
+      "enforce_from": "2026-12-12"
     }
   ]
 }
