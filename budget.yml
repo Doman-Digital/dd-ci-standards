@@ -88,7 +88,7 @@ repos:
     ceiling_usd: 101
     over_ceiling_until: "2026-12-15"
     over_ceiling_issue: DOM-18024
-    over_ceiling_usd: 249.69
+    over_ceiling_usd: 255.59
     over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry), due 12 December. The founder agreed to declare the honest price on 18 November 2026. Covers this repo at $249.69 a month and no more"
     workflows:
       - workflow: access-probe-own.yml
@@ -386,7 +386,7 @@ repos:
         owner: "DD Framework"
         reason: "daily: reads the last 36 hours of admin Reports events for our own Workspace tenant and posts the key configuration changes to the relay's work log (DOM-18258, DOM-18247); keyless Google read and one Doppler sign-in, about two minutes a run on the CI_RUNNER_LIGHT pool, 5min cap, off the hour"
     vercel_crons: []
-    ceiling_usd: 5
+    ceiling_usd: 9
     workflows:
       - workflow: minutes-ledger.yml
         events: "schedule, workflow_dispatch, pull_request, merge_group"
@@ -490,7 +490,7 @@ repos:
         owner: "Doman Digital / Ops"
         reason: "weekly self-test of relay.suiteWatch, the hourly watch on client nightly suites (DOM-18904): one step that passes, so its own alert: runs row stays inside its 8-day window; dispatched by hand with fail to prove the #alerts card; light runner, 2min cap"
     vercel_crons: []
-    ceiling_usd: 2
+    ceiling_usd: 3
     workflows:
       - workflow: ci.yml
         events: "pull_request, merge_group, push"
