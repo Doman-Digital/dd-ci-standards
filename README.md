@@ -802,6 +802,14 @@ node bin/dd.mjs registers bump <path> "what changed (DOM-n)" --dir <repo>   # ra
 
 DOC-002 reads the base from the Actions event, from `DD_BASE_SHA`, or locally from where HEAD left origin's default branch; with none, `dd doctor` says it was not checked. The estate sweep reads repos through the API, with no checkout, so it runs none of them.
 
+## One home for client facts and decisions (DOC-005, DOM-19404)
+
+The founder asked on 5 December 2026 for one place to capture client facts and decisions, and for a new list or log to be refused. Decisions are one file each in Doman-Digital `docs/trackers/decisions/`, naming the client. Current client facts live in dd-repo-registry `registry.yaml` under `clients[]`.
+
+DOC-005 fails a new client list or fact file (`client*.json`, `client*.yaml`, `client*.yml`), a decision log (`decisions.md`, `decisions*.md`, including `.mdx`) or a document under `adr/` or `decisions/`, when it sits outside that decisions folder. Code, tests, fixtures and workflow files are not read. `@domandigital/create-site` writes `docs/client-facts.entry.json` into every new site as the handover into the register, and that file stays allowed.
+
+Files that already existed on 5 December 2026 are named in `one-home.json`, each with an end date of 5 March 2027 and the move that retires it (DOM-19406). Repo names are salted hashes, because this repo is public. The list only shrinks: `test/doc-005.test.mjs` holds the ceiling. A file that has gone is reported, so its row comes off the list. Warns from 5 December 2026 and fails from 12 December 2026.
+
 ## Merge queue keeper (DOM-18597, DOM-18512)
 
 A repo with a merge queue calls `.github/workflows/merge-queue-keeper.yml` from a small workflow of its own. The caller is in that file's header; copy it whole. One job does two things.

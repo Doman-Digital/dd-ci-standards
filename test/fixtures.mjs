@@ -202,6 +202,13 @@ jobs:
       ],
     }),
   },
+  "DOC-005": {
+    // One of each banned source, in a repo with no exception rows.
+    fail: view({ paths: ["docs/adr/0005-queue.md", "docs/decisions.md", "docs/decisions/2026-12-05-host.md", "config/clients.yaml"] }),
+    // What stays allowed: handoffs, boards, how-to docs, a page called decisions, fixtures, workflows and create-site's handover.
+    pass: view({ paths: ["HANDOFF.md", "WORKER-STATE.md", "docs/board.md", "docs/site-programme.md", "docs/how-to-record-decisions.md", "app/admin/decisions/page.tsx", "tests/fixtures/clients.json", ".github/workflows/client-ci.yml", "astro/docs/client-facts.entry.json", "src/client.ts"] }),
+    ctx: { repoName: "acme-site" },
+  },
   "BRAND-001": {
     // The email tokens as they were on 1 December 2026 (Ink and Rule), the portal's violet default, and the contract brander's serif.
     fail: view({
