@@ -1,0 +1,124 @@
+{
+  "$comment": "DOC-005 (DOM-19404, part of DOM-19387): one home for client facts and for decisions. permanent names generated files that are allowed for good. exceptions are the files that existed on 5 December 2026; the list only shrinks (test/doc-005.test.mjs holds the ceiling). Repos are salted sha256 hashes of the lower-cased name because this repo is public (DOM-1643): sha256(salt + ':' + name).",
+  "homes": {
+    "decisions": {
+      "repo": "Doman-Digital",
+      "folder": "docs/trackers/decisions/"
+    },
+    "client_facts": "dd-repo-registry registry.yaml clients[]"
+  },
+  "permanent": [
+    {
+      "path": "(^|/)docs/client-facts\\.entry\\.json$",
+      "reason": "written by @domandigital/create-site into every new site: the handover into the client register"
+    }
+  ],
+  "salt": "e6f7bfc3897fe5612a59abc3b27d9bb5",
+  "exceptions": [
+    {
+      "repo": "0563954cc7d03daa85f492f7a1df418ef441eed587355966f3bb32434e2bdf61",
+      "path": "config/clients.registry.json",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "routing map the deploys and checks read; moving it is a production change"
+    },
+    {
+      "repo": "0563954cc7d03daa85f492f7a1df418ef441eed587355966f3bb32434e2bdf61",
+      "path": "config/clients.registry.schema.json",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "the schema of the routing map; goes when the map moves"
+    },
+    {
+      "repo": "0563954cc7d03daa85f492f7a1df418ef441eed587355966f3bb32434e2bdf61",
+      "path": "docs/client-agreed-prices.json",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "agreed prices; moving them needs the founder's separate yes"
+    },
+    {
+      "repo": "0563954cc7d03daa85f492f7a1df418ef441eed587355966f3bb32434e2bdf61",
+      "path": "docs/client-entities.json",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "client legal identities, to move into the registry's clients[]"
+    },
+    {
+      "repo": "0563954cc7d03daa85f492f7a1df418ef441eed587355966f3bb32434e2bdf61",
+      "path": "docs/client-facts.json",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "client facts the site states, to move into the registry's clients[]"
+    },
+    {
+      "repo": "0563954cc7d03daa85f492f7a1df418ef441eed587355966f3bb32434e2bdf61",
+      "path": "docs/trackers/decisions.md",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "the decision register from before one file per decision"
+    },
+    {
+      "repo": "0563954cc7d03daa85f492f7a1df418ef441eed587355966f3bb32434e2bdf61",
+      "path": "docs/trackers/decisions-2026-10-17-launch-offer.md",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "a decision written beside the folder, not in it"
+    },
+    {
+      "repo": "0563954cc7d03daa85f492f7a1df418ef441eed587355966f3bb32434e2bdf61",
+      "path": "services/checks/docs/spike-evidence/clients.json",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "captured evidence from a DD Checks spike"
+    },
+    {
+      "repo": "8190a1a334cbe8876e7091a3d1dd9daf7acfba991356204e078be7d6f7637051",
+      "path": "docs/decisions.md",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "a product decision log from before decisions had one home"
+    },
+    {
+      "repo": "9435f2b02a814ec5ea997b3fa7d34d1d665e8f6b7af8ed41c228e7090acbcd59",
+      "path": "docs/adr/0001-app-router.md",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "an ADR written before decisions had one home"
+    },
+    {
+      "repo": "9435f2b02a814ec5ea997b3fa7d34d1d665e8f6b7af8ed41c228e7090acbcd59",
+      "path": "docs/adr/0002-pnpm-not-npm.md",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "an ADR written before decisions had one home"
+    },
+    {
+      "repo": "9435f2b02a814ec5ea997b3fa7d34d1d665e8f6b7af8ed41c228e7090acbcd59",
+      "path": "docs/adr/0003-stay-single-package.md",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "an ADR written before decisions had one home"
+    },
+    {
+      "repo": "9435f2b02a814ec5ea997b3fa7d34d1d665e8f6b7af8ed41c228e7090acbcd59",
+      "path": "docs/adr/0004-zod-env-validation.md",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "an ADR written before decisions had one home"
+    },
+    {
+      "repo": "fa29a4314605c04198501c5465d1f154590c903fcc9239e23a62cbc1e3a54b61",
+      "path": "skills/sentry-checkup/register/clients.json",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "a second client list: Sentry project slugs per client"
+    },
+    {
+      "repo": "74e308d2417e114c3c0508fa6d7cc04b7756594bff6bed192a9605153c402e7b",
+      "path": "packages/paperclip-runner/docs/adr/0001-runner-testing-eval-package-boundaries.md",
+      "until": "2027-03-05",
+      "issue": "DOM-19406",
+      "reason": "an ADR in a personal repository, written before decisions had one home"
+    }
+  ]
+}

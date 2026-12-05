@@ -782,6 +782,42 @@ every private org repo through the org ruleset, is covered at once.
 Outside a pull request (`dd doctor` on a machine, the estate sweep)
 there is no pull request to read, and the rule is not checked.
 
+## Versioned registers (DOC-001 to DOC-004, DOM-18910)
+
+The founder asked on 30 November 2026 for every process and register to carry a version number (v0.1, v0.2 and so on), so anyone can see which version is in force and what changed. The standard is Doman-Digital `docs/ops/register-standard.md`; the checks are `lib/registers.mjs`.
+
+A repo joins by adding `docs/registers.json`, which names its registers (`path`, `title`, `group`, and `rows` for a data register or `header` for a folder of fragments, and `prefix` such as `"register_"` where the file's own `version` is already a schema number), the folders it `watch`es and the `records` that are not registers, each with why. Nothing changes for a repo without one.
+
+| Rule | Fails when |
+| --- | --- |
+| DOC-001 | a register's header is missing or malformed: `version` ("major.minor", quoted), `updated`, `owner`, `changes` (newest first, the newest naming the current version and date) |
+| DOC-002 | a register changed against the pull request's base and its version did not rise. A data register only when something outside its rows changed |
+| DOC-003 | a file in a watched folder is neither a register nor a record (a file named for its date is a record) |
+| DOC-004 | `docs/registers.md` is not what `dd registers --write` makes |
+
+```sh
+node bin/dd.mjs registers <repo> --write                       # rewrite the index
+node bin/dd.mjs registers bump <path> "what changed (DOM-n)" --dir <repo>   # raise a version, add the change, rewrite the index
+```
+
+DOC-002 reads the base from the Actions event, from `DD_BASE_SHA`, or locally from where HEAD left origin's default branch; with none, `dd doctor` says it was not checked. The estate sweep reads repos through the API, with no checkout, so it runs none of them.
+
+## One home for client facts and decisions (DOC-005, DOM-19404)
+
+The founder asked on 5 December 2026 for one place to capture client facts and decisions, and for a new list or log to be refused. Decisions are one file each in Doman-Digital `docs/trackers/decisions/`, naming the client. Current client facts live in dd-repo-registry `registry.yaml` under `clients[]`.
+
+DOC-005 fails a new client list or fact file (`client*.json`, `client*.yaml`, `client*.yml`), a decision log (`decisions.md`, `decisions*.md`, including `.mdx`) or a document under `adr/` or `decisions/`, when it sits outside that decisions folder. Code, tests, fixtures and workflow files are not read. `@domandigital/create-site` writes `docs/client-facts.entry.json` into every new site as the handover into the register, and that file stays allowed.
+
+Files that already existed on 5 December 2026 are named in `one-home.json`, each with an end date of 5 March 2027 and the move that retires it (DOM-19406). Repo names are salted hashes, because this repo is public. The list only shrinks: `test/doc-005.test.mjs` holds the ceiling. A file that has gone is reported, so its row comes off the list. Warns from 5 December 2026 and fails from 12 December 2026.
+
+## Uptime and incidents come from DD Checks (CI-048, DOM-19435)
+
+The founder said on 5 December 2026 that DD Checks is the authority for uptime and incidents, and that this is law. UptimeRobot was closed on 18 November 2026 (DOM-521, DOM-18532). DD Checks is `https://checks.domandigital.co.uk`: the incident feed is `GET /admin/feed/incidents` and one client's status is `GET /admin/client-status?client=<id>`. Each client's checks are in Doman-Digital `config/clients.registry.json`, recorded as dd-repo-registry `clients[].services.monitoring.checks`.
+
+CI-048 fails a tracked file when a line that is not only a comment calls UptimeRobot's API host or names an environment variable of its key. What counts as a read is in `uptimerobot.json`. Prose (md, mdx, rst, adoc, csv), tests and fixtures are not read, and nor is a user agent string that names the vendor. In a checkout every tracked file is read; the estate sweep reads workflows and actions only.
+
+The eight readers that existed on 5 December 2026 are named in `uptimerobot.json`, each ending on 31 December 2026, the date DOM-521 switches them to DD Checks. Repo names are salted hashes, because this repo is public. The list only shrinks: `test/ci-048.test.mjs` holds the ceiling and the last day. A reader that has switched is reported, so its row comes off the list. The permanent list holds detectors only (the session hook's probe in dd-agent-kit). The session hook `dd-uptimerobot-guard` in dd-agent-kit refuses the same reads before they are written, and dd-repo-registry `bin/uptimerobot-frozen.mjs` refuses a new job, credential, secret or monitoring value. Warns from 5 December 2026 and fails from 12 December 2026.
+
 ## Merge queue keeper (DOM-18597, DOM-18512)
 
 A repo with a merge queue calls `.github/workflows/merge-queue-keeper.yml` from a small workflow of its own. The caller is in that file's header; copy it whole. One job does two things.
