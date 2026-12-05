@@ -671,6 +671,14 @@
       "applies": "all",
       "warn_from": "2026-12-05",
       "enforce_from": "2026-12-12"
+    },
+    {
+      "id": "CI-048",
+      "title": "A workflow or code reads UptimeRobot",
+      "why": "Founder, 5 December 2026 (DOM-19435): 'uptime robot is superseded, dd-checks is authoratative and we need to ensure that is law'. The founder closed the UptimeRobot account on 18 November 2026 (DOM-521, DOM-18532) and its key answers HTTP 401, but its readers lived on: the box poller, the metrics collector, the portal's site-health card and its monitor script. A reader of a closed account fails quietly or shows an old number. Uptime and incidents come from DD Checks (checks.domandigital.co.uk, the incident feed and one client's status), with each client's checks in Doman-Digital config/clients.registry.json. A tracked file fails this rule when a line that is not only a comment calls UptimeRobot's API host or names an environment variable of its key (uptimerobot.json reads). Prose (md, mdx, rst, adoc, csv), tests and fixtures are not read. The readers that existed on 5 December 2026 are named in uptimerobot.json, each ending on 31 December 2026, the date DOM-521 switches them to DD Checks; the list only shrinks. Files are read from a checkout; the estate sweep, which reads through the API, checks workflows and actions only. Warn from 5 December, enforced from 12 December, so a reader nobody listed shows as a warning for a week first.",
+      "applies": "all",
+      "warn_from": "2026-12-05",
+      "enforce_from": "2026-12-12"
     }
   ]
 }

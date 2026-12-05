@@ -810,6 +810,14 @@ DOC-005 fails a new client list or fact file (`client*.json`, `client*.yaml`, `c
 
 Files that already existed on 5 December 2026 are named in `one-home.json`, each with an end date of 5 March 2027 and the move that retires it (DOM-19406). Repo names are salted hashes, because this repo is public. The list only shrinks: `test/doc-005.test.mjs` holds the ceiling. A file that has gone is reported, so its row comes off the list. Warns from 5 December 2026 and fails from 12 December 2026.
 
+## Uptime and incidents come from DD Checks (CI-048, DOM-19435)
+
+The founder said on 5 December 2026 that DD Checks is the authority for uptime and incidents, and that this is law. UptimeRobot was closed on 18 November 2026 (DOM-521, DOM-18532). DD Checks is `https://checks.domandigital.co.uk`: the incident feed is `GET /admin/feed/incidents` and one client's status is `GET /admin/client-status?client=<id>`. Each client's checks are in Doman-Digital `config/clients.registry.json`, recorded as dd-repo-registry `clients[].services.monitoring.checks`.
+
+CI-048 fails a tracked file when a line that is not only a comment calls UptimeRobot's API host or names an environment variable of its key. What counts as a read is in `uptimerobot.json`. Prose (md, mdx, rst, adoc, csv), tests and fixtures are not read, and nor is a user agent string that names the vendor. In a checkout every tracked file is read; the estate sweep reads workflows and actions only.
+
+The eight readers that existed on 5 December 2026 are named in `uptimerobot.json`, each ending on 31 December 2026, the date DOM-521 switches them to DD Checks. Repo names are salted hashes, because this repo is public. The list only shrinks: `test/ci-048.test.mjs` holds the ceiling and the last day. A reader that has switched is reported, so its row comes off the list. The permanent list holds detectors only (the session hook's probe in dd-agent-kit). The session hook `dd-uptimerobot-guard` in dd-agent-kit refuses the same reads before they are written, and dd-repo-registry `bin/uptimerobot-frozen.mjs` refuses a new job, credential, secret or monitoring value. Warns from 5 December 2026 and fails from 12 December 2026.
+
 ## Merge queue keeper (DOM-18597, DOM-18512)
 
 A repo with a merge queue calls `.github/workflows/merge-queue-keeper.yml` from a small workflow of its own. The caller is in that file's header; copy it whole. One job does two things.

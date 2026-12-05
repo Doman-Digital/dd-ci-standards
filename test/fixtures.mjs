@@ -202,6 +202,25 @@ jobs:
       ],
     }),
   },
+  "CI-048": {
+    // The box poller as it was on 5 December 2026, in a repo with no exception rows: the API host and the key in a workflow step.
+    fail: view({
+      uptime: [
+        { path: "alerts/uptime-poll.py", text: 'API_HOST = "https://api.uptimerobot.com"\nkey = os.environ["UPTIMEROBOT_API_KEY"]\n' },
+        { path: ".github/workflows/uptime.yml", text: "jobs:\n  poll:\n    env:\n      UPTIMEROBOT_API_KEY: ${{ secrets.UPTIMEROBOT_API_KEY }}\n" },
+      ],
+    }),
+    // DD Checks read instead; the vendor survives only in a comment, a document, a test and a user agent string.
+    pass: view({
+      uptime: [
+        { path: "alerts/uptime.py", text: '# Was api.uptimerobot.com with UPTIMEROBOT_API_KEY until 18 November 2026 (DOM-521).\nFEED = "https://checks.domandigital.co.uk/admin/feed/incidents"\n' },
+        { path: "docs/ops/uptime.md", text: "UptimeRobot (api.uptimerobot.com, UPTIMEROBOT_API_KEY) is retired.\n" },
+        { path: "client-metrics/test_retired_sources.py", text: 'env = {"UPTIMEROBOT_API_KEY": "test-key"}\n' },
+        { path: "client-metrics/edge.py", text: 'BOTS = ["UptimeRobot/2.0; http://www.uptimerobot.com/"]\n' },
+      ],
+    }),
+    ctx: { repoName: "acme-ops" },
+  },
   "DOC-005": {
     // One of each banned source, in a repo with no exception rows.
     fail: view({ paths: ["docs/adr/0005-queue.md", "docs/decisions.md", "docs/decisions/2026-12-05-host.md", "config/clients.yaml"] }),
