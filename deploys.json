@@ -7,6 +7,16 @@
       "path": "workers-builds"
     },
     {
+      "repo": "04e7a87ff0af0ab3cd8bfc19fc50636bc09a6c031b71167a6d76952f7b27a535",
+      "worker": "b2ac7ddd437168b1b6f690f881f3ab59887963d8e761d146767f560dfd10bb64",
+      "path": "manual"
+    },
+    {
+      "repo": "0a4905d5426de29bfcd5588b3af27ed42fe89b001d64ed8a80c3f863d01a8704",
+      "worker": "00b0feccf637bcf1d7f3af4bede3d6dcf5a902f3e35d31ad07665a0f492d35ad",
+      "path": "manual"
+    },
+    {
       "repo": "0a4905d5426de29bfcd5588b3af27ed42fe89b001d64ed8a80c3f863d01a8704",
       "worker": "fd4cb81b8d7d31b8fc2df5abbc989527d56e15b0352ae81e087af96342e97c9e",
       "path": "actions"
@@ -95,6 +105,11 @@
       "repo": "6267df3f8bd7b84d536a313977c74d88af024b4de487fb8df2577f3c27e38750",
       "worker": "81b86cfa4e9aacd1654a94c7aa5bd11eced608d44c92fc28ec560d197cba21eb",
       "path": "not-deployed"
+    },
+    {
+      "repo": "65368fb88378418da0df415c12ce2b0fb712f3735b5fa56b8cd702e94cbef6a2",
+      "worker": "178c1c7b99bc8adae9cf353e25e0e612bfe6f790fac87fe80a4db769838035c8",
+      "path": "manual"
     },
     {
       "repo": "66688d9224307f64eb3ac95833bb03e34863edaffdb06199c22dc6db55fdcb9c",
@@ -273,6 +288,11 @@
     },
     {
       "repo": "723888ca4e13abadd4ca8d91858d870a34f408f1d8965399ab2f2f0f7736807b",
+      "worker": "cbd09179fa23afb031dc98b915dc834f90f3398e82406da65da04a99ed6f187f",
+      "path": "manual"
+    },
+    {
+      "repo": "723888ca4e13abadd4ca8d91858d870a34f408f1d8965399ab2f2f0f7736807b",
       "worker": "eee27d7c2daf6cbfa47f645d73ac7b0cc93043927ed23000d3894a33709a4edf",
       "path": "manual"
     },
@@ -370,13 +390,28 @@
     },
     {
       "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
+      "worker": "306168f528a271366dad435068a7f0e1207c54be8525408cefa9c48fcca5117e",
+      "path": "manual"
+    },
+    {
+      "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
       "worker": "3ddf56e50016f4ab391912cd152ed0e4985e32da4bcb202a4c8278f62cb2c78a",
+      "path": "manual"
+    },
+    {
+      "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
+      "worker": "5699d920bc8e5570495567617d587fc021098c65f3ab759c32ceab0bc9c1e5a6",
       "path": "manual"
     },
     {
       "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
       "worker": "5c600261c39e4d93cd6d12b62c88c5c119f88779f79ff8370cdf9b7904c1d321",
       "path": "actions"
+    },
+    {
+      "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
+      "worker": "6d23011b3467adf4f0ba8e506554f1ba10eb71655ab1076fcf2b3c8e2ee07bd8",
+      "path": "manual"
     },
     {
       "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
