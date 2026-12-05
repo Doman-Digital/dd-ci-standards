@@ -7,6 +7,7 @@
     "dd-ci-standards": "every merge moves @v1 for the whole estate, so a person picks a quiet moment",
     "dd-client-ci": "runs every client repo's CI from main with no release tag, so a merge changes every client run at once; a person merges and watches a client run",
     "dd-content-hq": "no build or test check yet, so green means only the policy scan passed; join once it has one (DOM-1048)",
+    "dd-client-ci": "runs every client repo's CI and has no build or test check of its own yet, so green means only the policy scan passed, and a broken update would stall every client's checks; join once it has one (DOM-1048)",
     "dd-device-lab": "no build or test check yet, so green means only the policy scan passed; join once it has one (DOM-1048)",
     "dd-legal-library": "no build or test check yet, so green means only the policy scan passed; join once it has one (DOM-1048)",
     "dd-postcard-campaign": "no build or test check yet, so green means only the policy scan passed; join once it has one (DOM-1048)",
