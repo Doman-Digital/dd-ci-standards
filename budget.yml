@@ -88,8 +88,8 @@ repos:
     ceiling_usd: 101
     over_ceiling_until: "2026-12-15"
     over_ceiling_issue: DOM-18024
-    over_ceiling_usd: 249.69
-    over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry), due 12 December. The founder agreed to declare the honest price on 18 November 2026. Covers this repo at $249.69 a month and no more"
+    over_ceiling_usd: 256.38
+    over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry), due 12 December. The founder agreed to declare the honest price on 18 November 2026. The merge queue keeper caller (DOM-18597, about $7.10 a month) was approved by the founder on 5 December 2026. Covers this repo at $256.38 a month and no more"
     workflows:
       - workflow: access-probe-own.yml
         events: "schedule, workflow_dispatch"
@@ -238,6 +238,13 @@ repos:
         runs_a_month: 6
         owner: "DD Framework"
         reason: "3 runs 1 to 15 November 2026 (6 a month at that rate), mean of 3 sampled November runs (range $0.006 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: merge-queue-keeper.yml
+        events: "merge_group, pull_request"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 1184
+        owner: "DD Framework"
+        reason: "the merge queue keeper's caller (DOM-18597, DOM-18512): one job of a few seconds on ubuntu-latest, where the runner valve pins CI_RUNNER_QUEUE (dd-repo-registry ci-runner-valve.yaml), billed as one Linux minute, $0.006; it runs once for each merge queue group and once for each pull request that leaves the queue: 326 ci.yml merge_group runs and 266 merged pull requests 15 to 29 November 2026, the first 15 days of this queue (592, so 1,184 a month at that rate); pull requests the queue dropped are not counted; an estimate until its first month of runs is measured, the keeper had not run when this was written on 30 November 2026"
       - workflow: portal-journeys-isolated.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
@@ -379,7 +386,7 @@ repos:
         owner: "DD Framework"
         reason: "daily: reads the last 36 hours of admin Reports events for our own Workspace tenant and posts the key configuration changes to the relay's work log (DOM-18258, DOM-18247); keyless Google read and one Doppler sign-in, about two minutes a run on the CI_RUNNER_LIGHT pool, 5min cap, off the hour"
     vercel_crons: []
-    ceiling_usd: 5
+    ceiling_usd: 9
     workflows:
       - workflow: minutes-ledger.yml
         events: "schedule, workflow_dispatch, pull_request, merge_group"
@@ -456,6 +463,13 @@ repos:
         runs_a_month: 676
         owner: "DD Framework"
         reason: "338 runs 1 to 15 November 2026 (676 a month at that rate), mean of 12 sampled November runs (range $0.006 to $0.006), scaled by 0.29 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: merge-queue-keeper.yml
+        events: "merge_group, pull_request"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 684
+        owner: "DD Framework"
+        reason: "the merge queue keeper's caller (DOM-18597, DOM-18512): one job of a few seconds on ubuntu-latest, where the runner valve pins CI_RUNNER_QUEUE (dd-repo-registry ci-runner-valve.yaml), billed as one Linux minute, $0.006; it runs once for each merge queue group and once for each pull request that leaves the queue: 344 sweep.yml merge_group runs and 340 merged pull requests 31 October to 30 November 2026 (684 in 30 days); pull requests the queue dropped are not counted; an estimate until its first month of runs is measured, the keeper had not run when this was written on 30 November 2026"
 
   dd-relay:
     github_actions_crons:
@@ -476,7 +490,7 @@ repos:
         owner: "Doman Digital / Ops"
         reason: "weekly self-test of relay.suiteWatch, the hourly watch on client nightly suites (DOM-18904): one step that passes, so its own alert: runs row stays inside its 8-day window; dispatched by hand with fail to prove the #alerts card; light runner, 2min cap"
     vercel_crons: []
-    ceiling_usd: 2
+    ceiling_usd: 3
     workflows:
       - workflow: ci.yml
         events: "pull_request, merge_group, push"
@@ -527,6 +541,13 @@ repos:
         runs_a_month: 30
         owner: "Doman Digital"
         reason: "15 runs 1 to 15 November 2026 (30 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.13 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: merge-queue-keeper.yml
+        events: "merge_group, pull_request"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 264
+        owner: "DD Framework"
+        reason: "the merge queue keeper's caller (DOM-18597, DOM-18512): one job of a few seconds on ubuntu-latest, where the runner valve pins CI_RUNNER_QUEUE (dd-repo-registry ci-runner-valve.yaml), billed as one Linux minute, $0.006; it runs once for each merge queue group and once for each pull request that leaves the queue: 146 ci.yml merge_group runs and 118 merged pull requests 31 October to 30 November 2026 (264 in 30 days); pull requests the queue dropped are not counted; an estimate until its first month of runs is measured, the keeper had not run when this was written on 30 November 2026"
 
   meridian:
     github_actions_crons:
