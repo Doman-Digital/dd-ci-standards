@@ -4,7 +4,7 @@
     {
       "repo": "04e7a87ff0af0ab3cd8bfc19fc50636bc09a6c031b71167a6d76952f7b27a535",
       "worker": "480a1576a13c05c665612f7681928297bdf58cef51b4903ae25c560f1a834d28",
-      "path": "workers-builds"
+      "path": "actions"
     },
     {
       "repo": "04e7a87ff0af0ab3cd8bfc19fc50636bc09a6c031b71167a6d76952f7b27a535",
@@ -14,12 +14,12 @@
     {
       "repo": "0a4905d5426de29bfcd5588b3af27ed42fe89b001d64ed8a80c3f863d01a8704",
       "worker": "00b0feccf637bcf1d7f3af4bede3d6dcf5a902f3e35d31ad07665a0f492d35ad",
-      "path": "manual"
+      "path": "actions"
     },
     {
       "repo": "0a4905d5426de29bfcd5588b3af27ed42fe89b001d64ed8a80c3f863d01a8704",
-      "worker": "fd4cb81b8d7d31b8fc2df5abbc989527d56e15b0352ae81e087af96342e97c9e",
-      "path": "actions"
+      "worker": "00b0feccf637bcf1d7f3af4bede3d6dcf5a902f3e35d31ad07665a0f492d35ad",
+      "path": "manual"
     },
     {
       "repo": "0a4905d5426de29bfcd5588b3af27ed42fe89b001d64ed8a80c3f863d01a8704",
