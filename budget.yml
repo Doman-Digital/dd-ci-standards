@@ -1364,7 +1364,7 @@ repos:
         per_run_usd: 0.0045
         runs_a_month: 14
         owner: "DD Framework"
-        reason: "14 pull request runs in November 2026; the 8 push runs that month ended on 7 December 2026, when lint.yml became pull request only (CI-005: main requires its checks, so a push run re-tested what the pull request run had passed). Per-run cost unchanged from the 15 November 2026 seed: mean of 12 sampled November runs (range $0.000 to $0.006), from the jobs API at $0.006 a Linux minute (DOM-17682)"
+        reason: "14 pull request runs in November 2026; the 8 push runs that month end with dd-prompt-library pull request 26, which makes lint.yml pull request only (CI-005: main requires its checks, so a push run re-tested what the pull request run had passed). Per-run cost unchanged from the 15 November 2026 seed: mean of 12 sampled November runs (range $0.000 to $0.006), from the jobs API at $0.006 a Linux minute (DOM-17682)"
 
   dd-content-hq:
     github_actions_crons: []
