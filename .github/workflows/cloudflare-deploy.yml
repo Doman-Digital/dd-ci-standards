@@ -211,7 +211,7 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.tip.outputs.deploy == 'true'
         with:
           node-version: ${{ inputs.node-version }}
@@ -258,7 +258,7 @@ jobs:
       - name: Fetch the build environment from Doppler
         id: buildenv
         if: steps.tip.outputs.deploy == 'true' && inputs.build-env-names != ''
-        uses: dopplerhq/secrets-fetch-action@451892f16195f9ac360e1a5bcbf0b5fd0e957534 # v2.0.0
+        uses: dopplerhq/secrets-fetch-action@b2b4eeeab4991d60546bcba16f46a189eda9e764 # v2.0.1
         with:
           auth-method: oidc
           doppler-identity-id: ${{ vars.DOPPLER_IDENTITY_ID }}
@@ -297,7 +297,7 @@ jobs:
       - name: Fetch the Cloudflare deploy token from Doppler
         id: doppler
         if: steps.tip.outputs.deploy == 'true'
-        uses: dopplerhq/secrets-fetch-action@451892f16195f9ac360e1a5bcbf0b5fd0e957534 # v2.0.0
+        uses: dopplerhq/secrets-fetch-action@b2b4eeeab4991d60546bcba16f46a189eda9e764 # v2.0.1
         with:
           auth-method: oidc
           doppler-identity-id: ${{ vars.DOPPLER_IDENTITY_ID }}
