@@ -5,6 +5,6 @@
   "type": "module",
   "dependencies": {
     "@domandigital/craft": "0.25.0",
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.65.2"
   }
 }
