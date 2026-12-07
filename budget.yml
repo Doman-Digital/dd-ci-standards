@@ -806,6 +806,13 @@ repos:
         schedule: "0 8 * * *"
         reason: "daily marketing audience sync from the portal"
 
+  Harrison-james:
+    github_actions_crons:
+      - workflow: content-check.yml
+        cron: "17 6 * * *"
+        reason: "daily claims check of the published CMS copy, which changes without a commit or a build; client runner, 10min cap"
+    vercel_crons: []
+
   RMP-Electrical:
     github_actions_crons:
       - workflow: deploy-astro.yml
