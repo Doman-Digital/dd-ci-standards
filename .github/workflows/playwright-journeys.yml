@@ -92,6 +92,13 @@ on:
       working-directory:
         type: string
         default: "."
+      lockfile:
+        description: >-
+          The pnpm lockfile that keys the browser cache, relative to the repository root
+          (not working-directory). One exact path: a `**/` pattern walks node_modules on a
+          self-hosted runner and timed out hashFiles after 120 seconds (DOM-487).
+        type: string
+        default: pnpm-lock.yaml
       node-version:
         type: string
         default: "24"
@@ -146,7 +153,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          key: playwright-${{ runner.os }}-${{ hashFiles(inputs.lockfile) }}
           restore-keys: |
             playwright-${{ runner.os }}-
 

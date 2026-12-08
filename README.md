@@ -398,7 +398,10 @@ has to pass a policy check to merge, not get caught in the next audit.
   to that origin only, and write no secret, cookie, trace or video into the
   artefact. Other inputs: `artefact-path` (default `reports/journeys`),
   `results-json`, `retention-days` (14), `working-directory`, `node-version`
-  (24), `timeout-minutes` (30). Guard: `test/playwright-journeys.test.mjs`.
+  (24), `timeout-minutes` (30), `lockfile` (`pnpm-lock.yaml`, relative to the
+  repository root: the browser cache key hashes this one path, because a `**/`
+  pattern walks `node_modules` on a self-hosted runner and timed out, DOM-487).
+  Guards: `test/playwright-journeys.test.mjs`, `test/lockfile-hash.test.mjs`.
 - **`.github/workflows/phone-visual.yml`**: the phone screenshot check on a
   site's pull requests (synthetic standard O2.5 in Doman-Digital
   `services/checks/docs/synthetic-standard.md`). One run builds the pull
