@@ -671,8 +671,8 @@ repos:
         cron: "15 5 * * *"
         reason: "Daily capsule content guard (DOM-438), after the 02:45 backups job: lists the R2 bucket and the newest capsule-nightly snapshot and fails when the backup does not hold the bucket's content. Read only, about 5 minutes; admitted by CLIENT_BACKUPS_ENABLED."
       - workflow: client-jobs.yml
-        cron: "20 8 * * 1,4"
-        reason: "Twice-weekly search-rank check for one SEO client (DOM-17889, DOM-19531), 61 DataForSEO searches, about 2 minutes and $0.21 a run (about $1.70 a month, founder yes 12 December 2026). Monday and Thursday; GitHub starts schedules hours late, so every scheduled start is chosen by select-job.py and rank_check.py --scheduled buys once per Monday or Thursday slot, skipping a slot that already has a complete run. Runs only while CLIENT_RANK_CHECK_ENABLED is true."
+        cron: "20 8 * * *"
+        reason: "Daily search-rank check for one SEO client (DOM-17889, DOM-19531), 61 DataForSEO searches on the standard queue: about 2 to 17 minutes (it waits up to 15 for the queue) and $0.07 a run, about $2.20 a month (founder yes 12 December 2026). The cron is daily and never changes: client-metrics/rank-check settings.json holds the cadence and the queue, and rank_check.py --scheduled buys once per cadence day, skipping a day that already has a complete run. Runs only while CLIENT_RANK_CHECK_ENABLED is true."
       - workflow: client-jobs.yml
         cron: "11,41 8-17 * * 1-5"
         reason: "An SEO client approved Google review replies (DOM-17621): 20 starts a weekday for 14 batch days (about three weeks), at most one reply per run. select-job.py chooses no job unless it is 09:00 to 17:59 UK, CLIENT_REVIEW_REPLIES_ENABLED is true and today is within 35 days of CLIENT_REVIEW_REPLIES_START, so most starts cost seconds; a chosen run loads and saves the client state, about 3 to 5 minutes. Remove this row with the cron after day 14 (DOM-18268)."
@@ -696,9 +696,9 @@ repos:
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
         per_run_usd: 0.0026
-        runs_a_month: 130
+        runs_a_month: 152
         owner: "DD Framework"
-        reason: "4 runs a month added on 12 December 2026 for Thursday's rank check (DOM-19531); 30 runs a month added on 18 November 2026 for the daily capsule-guard schedule (DOM-438), priced like the other client jobs until measured; before that: 48 runs 1 to 15 November 2026 (96 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.090), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+        reason: "26 runs a month added on 12 December 2026 for the daily rank check (DOM-19531; was four more Mondays); 30 runs a month added on 18 November 2026 for the daily capsule-guard schedule (DOM-438), priced like the other client jobs until measured; before that: 48 runs 1 to 15 November 2026 (96 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.090), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
       - workflow: client-metrics-backfill.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
