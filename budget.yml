@@ -488,6 +488,10 @@ repos:
         runs_a_month: 526
         owner: "DD Framework"
         reason: "263 runs 1 to 15 November 2026 (526 a month at that rate), mean of 12 sampled November runs (range $0.006 to $0.018), scaled by 0.13 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+        pr_exempt_jobs: "test"
+        pr_exempt_reason: "test is the relay's whole suite (typecheck, Worker bundles, the migration round trip and every test), so it is the pull request check itself and must run on pull requests. Its cap is 15 because the merge-queue run goes to the 2 vCPU light pool through CI_RUNNER_QUEUE, where it was cut off at 10 three times on 12 December 2026 (03:58, 05:32, 06:11), dropping dd-relay #537 each time (DOM-487)"
+        job_minutes: "test=7.4"
+        job_minutes_basis: "Median minutes of the test job in its 7 successful pull-request, merge-queue and push runs from 10 to 12 December 2026 (3.7, 5.5, 7.0, 7.4, 7.6, 9.3, 9.5), from the jobs API. Added 12 December 2026 when CI-041 and CI-037 failed dd-relay #538, which raises the cap from 10 to 15 (DOM-487)"
       - workflow: deploy-alert-probe.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
