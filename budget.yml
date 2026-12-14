@@ -312,7 +312,7 @@ repos:
       - workflow: estate-refresh.yml
         cron: "20 6 * * 1"
         owner: "Doman Digital / Craft"
-        reason: "weekly; acts only once the newest capture is 21 days old, then recaptures the eight live homepages and opens a dd-bot pull request for review, so the 30-day check stays green (DOM-1571); 30-minute cap on the cloud scheduled lane"
+        reason: "weekly; acts only once the newest capture is 21 days old, then recaptures the eight live homepages and opens a dd-bot pull request for review, so the 30-day check stays green (DOM-1571); 30-minute cap on our dd-ci-ephemeral runner"
     vercel_crons: []
     ceiling_usd: 1
     workflows:
@@ -325,11 +325,11 @@ repos:
         reason: "14 runs 1 to 15 November 2026 (28 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.32 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
       - workflow: estate-refresh.yml
         events: "schedule, workflow_dispatch"
-        runner_class: hosted-linux
-        per_run_usd: 0.02
+        runner_class: box
+        per_run_usd: 0
         runs_a_month: 5
         owner: "Doman Digital"
-        reason: "estimate, 14 December 2026: about four Monday runs a month, most stopping after one minute ($0.006) because the captures are under 21 days old, and one refresh run every three weeks of about ten minutes ($0.06: building craft, installing Chromium, 16 captures); averaged to $0.02 a run, with a fifth run allowed for a manual dispatch (DOM-1571)"
+        reason: "on our dd-ci-ephemeral runner from 14 December 2026, under a dated dd: allow CI-047 exception in the workflow, because a client site's Cloudflare Bot Fight Mode challenges GitHub-hosted runners; about four Monday runs a month plus one manual dispatch, no GitHub minutes billed; the cloud move is DOM-19161 (DOM-1571)"
 
   dd-library:
     github_actions_crons:
