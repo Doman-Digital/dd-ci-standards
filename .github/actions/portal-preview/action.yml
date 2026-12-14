@@ -1,0 +1,22 @@
+name: DD portal preview report
+description: >-
+  Tell the Doman Digital portal where a client site's preview was just deployed, within the deploy job, so the
+  project's Previews box lists it and the founder pins it with one tap. It proves the repository and commit with
+  the job's GitHub OIDC token (the job needs id-token write); no key or secret is passed. Advisory: a refused or
+  unreachable portal is a warning and never fails the deploy.
+inputs:
+  url:
+    description: The https address the preview was deployed to.
+    required: true
+  worker:
+    description: Optional Worker name, recorded beside the address.
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Report the preview to the portal
+      shell: bash
+      env:
+        PREVIEW_URL: ${{ inputs.url }}
+        PREVIEW_WORKER: ${{ inputs.worker }}
+      run: bash "$GITHUB_ACTION_PATH/run.sh"
