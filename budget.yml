@@ -689,6 +689,9 @@ repos:
         cron: "20 8 * * *"
         reason: "Daily search-rank check for one SEO client (DOM-17889, DOM-19531), 61 DataForSEO searches on the standard queue: about 2 to 17 minutes (it waits up to 15 for the queue) and $0.07 a run, about $2.20 a month (founder yes 12 December 2026). The cron is daily and never changes: client-metrics/rank-check settings.json holds the cadence and the queue, and rank_check.py --scheduled buys once per cadence day, skipping a day that already has a complete run. Runs only while CLIENT_RANK_CHECK_ENABLED is true."
       - workflow: client-jobs.yml
+        cron: "50 8 * * *"
+        reason: "Daily search-rank check for every other client (DOM-19095), its own job rank-check-clients beside the one SEO client's 08:20 check: nine more clients' 6 to 20 DataForSEO searches each, three samples on the standard queue, one process per client side by side, about 15 minutes (at most an hour, RUN_BUDGET) and about $0.53 a run, $16.20 a month (founder yes 14 December 2026: \"ensure the everyday checks yes approve on costs\"). rank_check.py --client --scheduled buys once per day per client, skipping a day that already has a complete run. Runs only while CLIENT_RANK_CHECK_CLIENTS_ENABLED is true."
+      - workflow: client-jobs.yml
         cron: "11,41 8-17 * * 1-5"
         reason: "An SEO client approved Google review replies (DOM-17621): 20 starts a weekday for 14 batch days (about three weeks), at most one reply per run. select-job.py chooses no job unless it is 09:00 to 17:59 UK, CLIENT_REVIEW_REPLIES_ENABLED is true and today is within 35 days of CLIENT_REVIEW_REPLIES_START, so most starts cost seconds; a chosen run loads and saves the client state, about 3 to 5 minutes. Remove this row with the cron after day 14 (DOM-18268)."
       - workflow: client-jobs.yml
