@@ -752,6 +752,13 @@ repos:
         runs_a_month: 14
         owner: "DD Framework"
         reason: "7 runs 1 to 15 November 2026 (14 a month at that rate), mean of 7 sampled November runs (range $0.012 to $0.042), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: keyword-research.yml
+        events: "workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.0033
+        runs_a_month: 4
+        owner: "DD Framework"
+        reason: "estimate, not yet measured (DOM-19572): dispatched by hand when a content piece needs search volumes, about 5 minutes (tools, state load and save) at $0.006 a Linux minute, scaled by 0.11 to the repo's billed run-rate like the rows beside it; re-price from measured runs (CI-043)"
       - workflow: restore-client-state.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
