@@ -140,6 +140,14 @@ on:
           has looked; a failure fails the run, and the deploy it follows has happened.
         type: string
         default: ""
+      portal-preview-url:
+        description: >-
+          For a client site's preview: the https address this deploy serves. After the deploy, the portal-preview
+          action reports it to the DD portal, which lists it on the client's build project to be pinned with one tap.
+          It uses the job's OIDC token (the caller already grants id-token write). Advisory: never fails the run.
+          Empty reports nothing.
+        type: string
+        default: ""
       release-var:
         description: >-
           Optional name of a Worker variable set to the deployed commit on every deploy (`wrangler deploy --var
@@ -366,6 +374,14 @@ jobs:
           CMD: ${{ inputs.post-deploy }}
           DEPLOY_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: bash -euo pipefail -c "$CMD"
+
+      # A client preview tells the portal where it went (DOM-19537). The tip guard means the commit deployed is the
+      # tip, which is the commit in the job's OIDC token that the portal records.
+      - name: Report the preview to the portal
+        if: steps.tip.outputs.deploy == 'true' && inputs.portal-preview-url != ''
+        uses: Doman-Digital/dd-ci-standards/.github/actions/portal-preview@v1
+        with:
+          url: ${{ inputs.portal-preview-url }}
 
       - name: Request the public customer task after the release
         if: steps.tip.outputs.deploy == 'true' && inputs.public-accessibility-client != ''
