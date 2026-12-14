@@ -312,7 +312,7 @@ repos:
       - workflow: estate-refresh.yml
         cron: "20 6 * * 1"
         owner: "Doman Digital / Craft"
-        reason: "weekly; acts only once the newest capture is 21 days old, then recaptures the eight live homepages and opens a dd-bot pull request for review, so the 30-day check stays green (DOM-1571); 30-minute cap on our dd-ci-light runner"
+        reason: "weekly; acts only once the newest capture is 21 days old, then recaptures the eight live homepages and opens a dd-bot pull request for review, so the 30-day check stays green (DOM-1571); 30-minute cap on our dd-ci-ephemeral runner"
     vercel_crons: []
     ceiling_usd: 1
     workflows:
@@ -329,7 +329,7 @@ repos:
         per_run_usd: 0
         runs_a_month: 5
         owner: "Doman Digital"
-        reason: "on our dd-ci-light runner from 14 December 2026, because a client site's Cloudflare Bot Fight Mode challenges GitHub-hosted runners; about four Monday runs a month plus one manual dispatch, no GitHub minutes billed; the cloud move is DOM-19161 (DOM-1571)"
+        reason: "on our dd-ci-ephemeral runner from 14 December 2026, under a dated dd: allow CI-047 exception in the workflow, because a client site's Cloudflare Bot Fight Mode challenges GitHub-hosted runners; about four Monday runs a month plus one manual dispatch, no GitHub minutes billed; the cloud move is DOM-19161 (DOM-1571)"
 
   dd-library:
     github_actions_crons:
