@@ -59,3 +59,15 @@ test("a published public release requests only its scoped customer task", () => 
   assert.match(request, /check: \$\{\{ format\('\{0\}:public-accessibility', inputs\.public-accessibility-client\) \}\}/);
   assert.doesNotMatch(request, /secrets\.|outputs\.ADMIN_RUN_TOKEN/);
 });
+
+// DOM-19537: a client preview deployed through this workflow reports itself to the DD portal, after the deploy and
+// only on a deploying run, with no secret: the action uses the job OIDC token the caller already grants.
+test("portal-preview-url reports the preview after the deploy, on a deploying run only, with no secret", () => {
+  assert.match(WORKFLOW, /\n {6}portal-preview-url:\n/);
+  const start = WORKFLOW.indexOf("      - name: Report the preview to the portal\n");
+  assert.ok(start > WORKFLOW.indexOf("      - name: Deploy\n"), "after the deploy step");
+  const step = WORKFLOW.slice(start, WORKFLOW.indexOf("      - name: Request the public customer task", start));
+  assert.match(step, /steps\.tip\.outputs\.deploy == .true. && inputs\.portal-preview-url != ..\n/);
+  assert.match(step, /uses: Doman-Digital\/dd-ci-standards\/\.github\/actions\/portal-preview@v1/);
+  assert.doesNotMatch(step, /secrets\.|TOKEN/);
+});
