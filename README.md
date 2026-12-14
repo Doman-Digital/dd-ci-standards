@@ -340,6 +340,32 @@ has to pass a policy check to merge, not get caught in the next audit.
   goes to curl on stdin; raw response and error bodies aren't printed.
   Existing client sign-off rules still apply.
 
+- **`.github/actions/portal-preview`**: after a client site's preview deploy,
+  in the same job, this tells the DD portal where the preview went. The
+  project's Previews box lists it and the founder pins it with one tap, so
+  nobody types the address or the commit (Doman-Digital DOM-19537):
+
+  ```yaml
+  permissions:
+    contents: read
+    id-token: write # the portal checks GitHub's token; no key is passed
+  steps:
+    # ... wrangler deploy of the preview ...
+    - name: Report the preview to the portal
+      uses: Doman-Digital/dd-ci-standards/.github/actions/portal-preview@v1
+      with:
+        url: https://staging.example.com/
+        worker: example-preview
+  ```
+
+  The portal takes the repository and the commit from GitHub's OIDC token
+  (audience `dd-portal-preview-deploys`). It maps the repository to its
+  client through Doman-Digital `config/clients.registry.json`, and records
+  the deploy on that client's one open build project. The action takes no
+  secret. A missing `id-token: write`, a refusal or an unreachable portal
+  warns without failing the deploy. A refusal prints the portal's own reason
+  only.
+
 - **`.github/workflows/post-deploy-checks.yml`**: legacy reusable workflow (DD
   Checks C29). After a successful production deploy it calls `POST /run` on
   `checks.domandigital.co.uk`, so the client's `http`, `domain`, `form` and
