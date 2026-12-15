@@ -45,6 +45,9 @@ for (const path of pages) {
     };
     const res = await page.goto(path, { waitUntil: "domcontentloaded" });
     expect(res?.status(), `${path} answers`).toBeLessThan(400);
+    // Recorded at once, so a base that times out anywhere after this still counts as a page the base has.
+    const answered = `${out}/base/${name}.answered`;
+    if (phase === "base") { mkdirSync(`${out}/base`, { recursive: true }); writeFileSync(answered, String(res?.status())); }
     await settle();
     // Lazy images and fonts load before the capture: walk the page once, then back to the top. The waits are the
     // run's own, in real time, because the page's clock is stopped.
@@ -73,8 +76,6 @@ for (const path of pages) {
     await Promise.race([images, page.waitForTimeout(15_000)]);
     // A page the base does not have is new: nothing to compare it with, so it is reported and only measured. A page
     // the base answered but could not capture is not new: the head fails it rather than skip the comparison.
-    const answered = `${out}/base/${name}.answered`;
-    if (phase === "base") { mkdirSync(`${out}/base`, { recursive: true }); writeFileSync(answered, String(res?.status())); }
     if (phase === "head" && !existsSync(`${out}/base/${name}.png`)) {
       expect(existsSync(answered), `${path}: the base answered but its screenshot was not taken; see the base phase's log`).toBe(false);
       test.info().annotations.push({ type: "new page", description: `${path} is not on the base` });
