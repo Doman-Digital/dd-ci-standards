@@ -12,7 +12,8 @@ export default defineConfig({
   fullyParallel: true,
   workers: 2,
   retries: 0,
-  timeout: 60_000,
+  // Two full-page captures of up to 30 seconds each on the base side, after the page has loaded and settled.
+  timeout: 120_000,
   reporter: process.env.VISUAL_PHASE === "base" ? [["list"]] : [["list"], ["html", { open: "never", outputFolder: `${out}/report` }], ["json", { outputFile: `${out}/results.json` }]],
   use: {
     ...devices["Desktop Chrome"],
