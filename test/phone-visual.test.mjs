@@ -41,6 +41,32 @@ test("phone-visual captures a still page: the page clock is stopped and a reques
   assert.match(spec, /waitForLoadState\("networkidle", \{ timeout: \d/);
 });
 
+test("phone-visual takes the same picture of an unchanged page on every load: fonts, images and slow captures held", () => {
+  // A pull request that changed none of these pages failed on them (a beauty salon site's checkout pull request,
+  // DOM-456): font-display: optional drew the fallback on one load and the site's semibold on the next, a page was
+  // still loading images between two captures, and a long page took more than 5 seconds to capture once.
+  const hold = spec.match(/export const holdFonts = \(text\) => (.+);\n/);
+  assert.ok(hold, "holdFonts is defined");
+  const holdFonts = new Function("text", `return ${hold[1]}`);
+  assert.equal(holdFonts("@font-face{font-family:a;font-display:optional}"), "@font-face{font-family:a;font-display:block}");
+  assert.equal(holdFonts("font-display: swap;"), "font-display:block;");
+  assert.match(spec, /page\.route\(/);
+  assert.match(spec, /f\.load\(\)/);
+  assert.match(spec, /img\[loading=lazy\]/);
+  assert.match(spec, /img\.decode/);
+  assert.match(spec, /timeout: CAPTURE_MS/);
+  const config = readFileSync(new URL("../visual/playwright.config.mjs", import.meta.url), "utf8");
+  const ms = Number(spec.match(/const CAPTURE_MS = ([\d_]+);/)[1].replace(/_/g, ""));
+  const testMs = Number(config.match(/timeout: ([\d_]+),/)[1].replace(/_/g, ""));
+  assert.ok(testMs >= 2 * ms + 30_000, "a test has time for the base's two captures after the page settles");
+});
+
+test("phone-visual fails a page whose base answered but was not captured, rather than call it new", () => {
+  // The base side timed out on three pages and the head then passed them as new pages, comparing nothing.
+  assert.match(spec, /\.answered`/);
+  assert.match(spec, /expect\(existsSync\(answered\)/);
+});
+
 test("serve.mjs answers a page as its file, as <path>.html and as <path>/index.html, and nothing outside the site", async () => {
   const dir = mkdtempSync(join(tmpdir(), "visual-serve-"));
   writeFileSync(join(dir, "index.html"), "home");
