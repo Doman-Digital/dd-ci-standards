@@ -301,15 +301,15 @@ repos:
     # The queue that runs phone tests on the founder's Mac. Self-hosted, so no minutes are billed.
     github_actions_crons: []
     vercel_crons: []
-    ceiling_usd: 1
+    ceiling_usd: 0
     workflows:
       - workflow: device-test.yml
         events: "workflow_dispatch"
         runner_class: box
         per_run_usd: 0
-        runs_a_month: 600
+        runs_a_month: 38
         owner: "Doman Digital / Website QA"
-        reason: "one bounded phone or browser check per dispatch on the founder's Mac runner (dd-mac-device-lab), 10min cap; unregistered until a change to the queue met CI-035 (DOM-18103)"
+        reason: "one bounded phone or browser check per dispatch on the founder's Mac runner (dd-mac-device-lab), 10min cap; 38 runs 16 November to 16 December 2026 from the runs API; unregistered until a change to the queue met CI-035 (DOM-18103)"
 
   dd-claude-kit:
     # repo-metadata.yml was removed on 2026-10-03; the estate sweep in
