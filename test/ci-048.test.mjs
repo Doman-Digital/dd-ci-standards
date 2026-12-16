@@ -39,7 +39,8 @@ test("the exception list only shrinks, and every row ends by 31 December 2026 un
 
 test("a permanent row is a detector, nothing else", () => {
   for (const p of cfg.permanent) assert.match(p.reason, /^detector: /, p.path);
-  assert.ok(cfg.permanent.length <= 2, "a new permanent row needs a detector and a reason; a reader goes in exceptions with an end date");
+  // Three: the hook's probe in the kit, the cloud script that carries it, and the phone queue's copy of that script.
+  assert.ok(cfg.permanent.length <= 3, "a new permanent row needs a detector and a reason; a reader goes in exceptions with an end date");
 });
 
 test("what counts as a read: the API host and an environment name of the key, not a comment or a user agent", () => {
