@@ -297,6 +297,20 @@ repos:
         owner: "Doman Digital / Marketing Site"
         reason: "22 runs 1 to 15 November 2026 (44 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
 
+  dd-device-lab:
+    # The queue that runs phone tests on the founder's Mac. Self-hosted, so no minutes are billed.
+    github_actions_crons: []
+    vercel_crons: []
+    ceiling_usd: 0
+    workflows:
+      - workflow: device-test.yml
+        events: "workflow_dispatch"
+        runner_class: box
+        per_run_usd: 0
+        runs_a_month: 38
+        owner: "Doman Digital / Website QA"
+        reason: "one bounded phone or browser check per dispatch on the founder's Mac runner (dd-mac-device-lab), 10min cap; 38 runs 16 November to 16 December 2026 from the runs API; unregistered until a change to the queue met CI-035 (DOM-18103)"
+
   dd-claude-kit:
     # repo-metadata.yml was removed on 2026-10-03; the estate sweep in
     # dd-repo-registry replaced it.
