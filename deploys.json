@@ -162,7 +162,8 @@
     {
       "repo": "66688d9224307f64eb3ac95833bb03e34863edaffdb06199c22dc6db55fdcb9c",
       "worker": "53da462e81421cc0b7f252cdf1795e40e32af22e891a79cf338127483360e71b",
-      "path": "actions"
+      "path": "actions",
+      "workflow": ".github/workflows/deploy-sites.yml"
     },
     {
       "repo": "66688d9224307f64eb3ac95833bb03e34863edaffdb06199c22dc6db55fdcb9c",
