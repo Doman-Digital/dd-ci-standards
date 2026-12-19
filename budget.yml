@@ -86,10 +86,10 @@ repos:
         schedule: "15 2 * * *"
         reason: "nightly sweep for conversion dispatches claimed but never confirmed — without it a lead's outcome silently never reaches Google"
     ceiling_usd: 101
-    over_ceiling_until: "2026-12-15"
+    over_ceiling_until: "2027-01-29"
     over_ceiling_issue: DOM-18024
     over_ceiling_usd: 256.38
-    over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry), due 12 December. The founder agreed to declare the honest price on 18 November 2026. The merge queue keeper caller (DOM-18597, about $7.10 a month) was approved by the founder on 5 December 2026. Covers this repo at $256.38 a month and no more"
+    over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry). The founder agreed to declare the honest price on 18 November 2026. The merge queue keeper caller (DOM-18597, about $7.10 a month) was approved by the founder on 5 December 2026. On 16 December 2026 the founder extended this from 15 December to 29 January 2027, at the same figure, which has not been measured again. Covers this repo at $256.38 a month and no more"
     workflows:
       - workflow: access-probe-own.yml
         events: "schedule, workflow_dispatch"
@@ -297,6 +297,20 @@ repos:
         owner: "Doman Digital / Marketing Site"
         reason: "22 runs 1 to 15 November 2026 (44 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
 
+  dd-device-lab:
+    # The queue that runs phone tests on the founder's Mac. Self-hosted, so no minutes are billed.
+    github_actions_crons: []
+    vercel_crons: []
+    ceiling_usd: 0
+    workflows:
+      - workflow: device-test.yml
+        events: "workflow_dispatch"
+        runner_class: box
+        per_run_usd: 0
+        runs_a_month: 38
+        owner: "Doman Digital / Website QA"
+        reason: "one bounded phone or browser check per dispatch on the founder's Mac runner (dd-mac-device-lab), 10min cap; 38 runs 16 November to 16 December 2026 from the runs API; unregistered until a change to the queue met CI-035 (DOM-18103)"
+
   dd-claude-kit:
     # repo-metadata.yml was removed on 2026-10-03; the estate sweep in
     # dd-repo-registry replaced it.
@@ -485,12 +499,16 @@ repos:
         cron: "40 9 * * *"
         owner: "Doman Digital / Ops"
         reason: "nightly ops contract check: the cockpit's counts against direct Linear, GitHub, jobs.yaml and alert queries, and every feed's canary (DOM-1029); API reads and one SELECT, 10min cap"
+      - workflow: warehouse-daily.yml
+        cron: "17 4 * * *"
+        owner: "Doman Digital / Ops"
+        reason: "refresh the approved delivery pilot and verify the published count before the Monday scorecard (DOM-19457)"
       - workflow: suite-alert-probe.yml
         cron: "40 4 * * 1"
         owner: "Doman Digital / Ops"
         reason: "weekly self-test of relay.suiteWatch, the hourly watch on client nightly suites (DOM-18904): one step that passes, so its own alert: runs row stays inside its 8-day window; dispatched by hand with fail to prove the #alerts card; light runner, 2min cap"
     vercel_crons: []
-    ceiling_usd: 3
+    ceiling_usd: 3.5
     workflows:
       - workflow: ci.yml
         events: "pull_request, merge_group, push"
@@ -545,6 +563,13 @@ repos:
         runs_a_month: 30
         owner: "Doman Digital"
         reason: "15 runs 1 to 15 November 2026 (30 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.13 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: warehouse-daily.yml
+        events: "schedule, workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.018
+        runs_a_month: 32
+        owner: "Doman Digital / Ops"
+        reason: "estimate of three Linux minutes at $0.006 per minute, with 31 daily runs and one manual run per month. The founder approved the $3.50 relay ceiling on 18 December 2026 (DOM-19457)."
       - workflow: merge-queue-keeper.yml
         events: "merge_group, pull_request"
         runner_class: hosted-linux
@@ -1241,6 +1266,13 @@ repos:
         runs_a_month: 12
         owner: "Doman Digital"
         reason: "6 runs 1 to 15 November 2026 (12 a month at that rate), mean of 6 sampled November runs (range $0.000 to $0.096), scaled by 1.00 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: site-gates.yml
+        events: "pull_request, merge_group"
+        runner_class: hosted-linux
+        per_run_usd: 0.008
+        runs_a_month: 40
+        owner: "Doman Digital"
+        reason: "An estimate before the first run (DOM-19584, Stage 08 slice S1): a run that finds no change to the dmitridoman site finishes in under a minute (about $0.003), one that does builds and tests in about 3 minutes (about $0.018) at $0.006 a Linux minute; the mean assumes a third of the 40 pull request pushes a month touch the site. Replace it with the measured mean after the first month"
 
   Market-probability-engine:
     github_actions_crons: []

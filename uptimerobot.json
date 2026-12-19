@@ -26,6 +26,11 @@
       "repo": "327711cca27675cff148cc27325f12107153bfcea85a5977f17c72d5712768bf",
       "path": "tools/cloud/setup.sh",
       "reason": "detector: carries config/tools.json, and with it the same probe, for cloud sessions"
+    },
+    {
+      "repo": "4f405bad62b683e1cf89efc73f6ca7398382323f08d43fcc0f107daaffa78053",
+      "path": "cloud-setup.sh",
+      "reason": "detector: the phone queue's byte-identical copy of the kit's tools/cloud/setup.sh, with the same probe (DOM-18103)"
     }
   ],
   "exceptions": [
