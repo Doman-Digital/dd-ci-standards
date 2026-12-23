@@ -508,7 +508,8 @@ repos:
         owner: "Doman Digital / Ops"
         reason: "weekly self-test of relay.suiteWatch, the hourly watch on client nightly suites (DOM-18904): one step that passes, so its own alert: runs row stays inside its 8-day window; dispatched by hand with fail to prove the #alerts card; light runner, 2min cap"
     vercel_crons: []
-    ceiling_usd: 3.5
+    # $4 agreed by the founder on 23 December 2026 (was $3.50, 18 December): ops-contract runs twice a day (DOM-18103) and the deploy alert probe was re-priced.
+    ceiling_usd: 4
     workflows:
       - workflow: ci.yml
         events: "pull_request, merge_group, push"
