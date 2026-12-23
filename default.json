@@ -143,6 +143,29 @@
       "description": "Never update dd-ci-standards itself. Callers use @v1 (and #v1 for this preset), which moves with every release; Renovate rewrote it to fixed releases (v1.0.13, v1.0.22), and a pinned caller stops getting new rules (FW-003, 13 October 2026)",
       "matchPackageNames": ["Doman-Digital/dd-ci-standards"],
       "enabled": false
+    },
+    {
+      "description": "Nothing merges itself, security updates included, unless the repo is one of our own tools named here (DOM-17784). On a client's repo, or a product or site of ours, a merge to main can release what customers use, so a person merges it. Before this, the devDependencies, patch and house package rules above merged for every repo, and Renovate switched GitHub's auto-merge back on after someone had switched it off. The list is exceptions on purpose: a new client is covered from its first day, and this public file names no client. It matches every update type. Keep it last, so it wins. lib/renovate-automerge.mjs checks it on every pull request, and against the registry daily",
+      "matchRepositories": [
+        "!Doman-Digital/dd-agent-kit",
+        "!Doman-Digital/dd-ci-standards",
+        "!Doman-Digital/dd-content-hq",
+        "!Doman-Digital/dd-craft-corpus",
+        "!Doman-Digital/dd-device-lab",
+        "!Doman-Digital/dd-frame-ripper",
+        "!Doman-Digital/dd-legal-library",
+        "!Doman-Digital/dd-library",
+        "!Doman-Digital/dd-netcup-config",
+        "!Doman-Digital/dd-packages",
+        "!Doman-Digital/dd-photo-pack",
+        "!Doman-Digital/dd-postcard-campaign",
+        "!Doman-Digital/dd-prompt-library",
+        "!Doman-Digital/dd-repo-registry",
+        "!Doman-Digital/dd-trawl",
+        "!Doman-Digital/dd-whisperjack"
+      ],
+      "automerge": false,
+      "platformAutomerge": false
     }
   ]
 }
