@@ -13,7 +13,8 @@ test("dd new plans the starter, the adoption and the repo, in that order", () =>
   assert.equal(plan.error, undefined);
   assert.equal(plan.repo, "Doman-Digital/dd-scratch");
   assert.match(plan.steps[0].args.join(" "), /^--yes create-next-app@\d+ \/tmp\/dd-scratch .*--use-pnpm .*--disable-git/);
-  assert.deepEqual(plan.steps[1], { cmd: "pnpm", args: ["install"] });
+  // A lockfile made without the age rule can hold a release from today, which create-site's `pnpm add` then refuses.
+  assert.deepEqual(plan.steps[1], { cmd: "pnpm", args: ["install", "--config.minimumReleaseAge=1440"] });
   assert.ok(plan.steps[2].args.includes("--visibility") && plan.steps[2].args.includes("private"));
   // The tags make REG-002 pass: one kind, one status, the business tag.
   assert.deepEqual(plan.topics.slice(0, 3), ["dd-site", "in-development", "doman-digital"]);
