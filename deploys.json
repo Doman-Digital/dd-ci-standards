@@ -509,6 +509,11 @@
     },
     {
       "repo": "f0ce069c8a4f2d860e4428f1a0ee6b7a12d85b65768c0b5ce34b54f7e5a8e277",
+      "worker": "99bfbf5e4bcc1cbfe290bb38b8c25bfe5287f58731045f26c8e54c0741b6165c",
+      "path": "manual"
+    },
+    {
+      "repo": "f0ce069c8a4f2d860e4428f1a0ee6b7a12d85b65768c0b5ce34b54f7e5a8e277",
       "worker": "ca046f1692c3f11bffb3ab50b4c71f19fae8a3491ab67a0c302c202ca40651fa",
       "path": "workers-builds"
     },
