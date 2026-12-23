@@ -604,7 +604,8 @@ has to pass a policy check to merge, not get caught in the next audit.
   concurrency caps, majors grouped by manager (the fix for an 18-PR fan-out
   where individually-grouped minors still let every major land separately),
   automerge on devDependencies and patch bumps (and, on our own tooling, minor
-  bumps and lock file maintenance: see below). Vulnerability handling
+  bumps and lock file maintenance: see below), only on the repos the last rule
+  lets merge their own updates. Vulnerability handling
   is the deliberate exception to all of the above: `osvVulnerabilityAlerts`
   + `vulnerabilityAlerts` bypass the weekly schedule and concurrency cap
   entirely (`schedule: "at any time"`, `prConcurrentLimit: 0`): a real CVE
@@ -628,6 +629,16 @@ has to pass a policy check to merge, not get caught in the next audit.
   `ignoreTests: true`, merge without waiting. Renovate's own commit statuses
   are off (`statusCheckNames`), because the App that runs it can read statuses
   but not write them, and the 403 aborted every repo (DOM-1043).
+
+  Nothing merges itself, security updates included, unless the repo is one of
+  our own tools named in the last rule (DOM-17784). On a client repo, or a
+  product or site of ours, a merge to main can release what customers use, so
+  a person merges every update there, house packages too. The rule lists the
+  exceptions, so a new client is covered from its first day and this public
+  repo names no client. test/renovate-automerge.test.mjs refuses a rule that is
+  moved, narrowed or missing, and the tooling-list job in renovate.yml turns red
+  if the registry calls an exception anything but dd-tooling. A repo whose own
+  renovate.json does not extend this preset is not covered.
 
   Our own tooling also automerges minor bumps and lock file maintenance once
   every check is green (founder, 17 November 2026); client sites and apps never
