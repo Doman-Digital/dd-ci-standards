@@ -37,7 +37,7 @@ test("the image and both npm packages land in one group, for patch, minor and ma
 test("the group is matched by dependency name only, so no manager or datasource narrows it", () => {
   const r = rules.filter((x) => x.groupName === "playwright");
   assert.equal(r.length, 1);
-  assert.deepEqual([...r[0].matchDepNames].sort(), ["@playwright/test", IMAGE, "playwright"].sort());
+  assert.deepEqual([...r[0].matchDepNames].sort(), ["@playwright/test", IMAGE, "playwright", "playwright-core"].sort());
   for (const key of ["matchManagers", "matchDatasources", "matchPackageNames", "matchUpdateTypes", "matchFileNames"]) {
     assert.equal(r[0][key], undefined, `${key} would leave a place Renovate reads the image ungrouped`);
   }
@@ -45,7 +45,12 @@ test("the group is matched by dependency name only, so no manager or datasource 
 
 test("packages that only share the name are left in their usual groups", () => {
   assert.equal(settingsFor("@axe-core/playwright", "minor").groupName, "all non-major dependencies");
-  assert.equal(settingsFor("playwright-core", "minor").groupName, "all non-major dependencies");
+});
+
+// playwright depends on the playwright-core of its own version. Moved apart, one install holds two copies
+// whose types do not match (a barber site, December 2026).
+test("playwright-core moves with playwright", () => {
+  for (const type of ["patch", "minor", "major"]) assert.equal(settingsFor("playwright-core", type).groupName, "playwright");
 });
 
 test("only the image skips the release-age wait; the npm packages keep it", () => {
