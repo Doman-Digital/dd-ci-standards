@@ -197,7 +197,9 @@ jobs:
     # The deploy slot (DOM-834): the org variable CI_RUNNER_DEPLOY names dd-ci-deploy, a reserved runner that
     # never waits behind pull request CI. A caller's own runner input still wins (client repos pass dd-client).
     runs-on: ${{ inputs.runner || vars.CI_RUNNER_DEPLOY || vars.CI_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 15
+    # A cap for a stuck job. A content rebuild also runs manual-check, and on a slow runner set-up and install alone have
+    # taken over 9 minutes, so 15 stopped a real publish before its build (DOM-1644).
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write

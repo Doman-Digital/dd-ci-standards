@@ -71,3 +71,9 @@ test("portal-preview-url reports the preview after the deploy, on a deploying ru
   assert.match(step, /uses: Doman-Digital\/dd-ci-standards\/\.github\/actions\/portal-preview@v1/);
   assert.doesNotMatch(step, /secrets\.|TOKEN/);
 });
+
+// DOM-1644: on 7 December 2026 a content publish was stopped at 15 minutes while its checks ran, so it never deployed.
+test("the deploy job has 30 minutes, enough for a content rebuild on a slow runner", () => {
+  const job = WORKFLOW.slice(WORKFLOW.indexOf("\n  deploy:\n"), WORKFLOW.indexOf("\n    steps:\n"));
+  assert.deepEqual(job.match(/^ {4}timeout-minutes: .*$/gm), ["    timeout-minutes: 30"]);
+});
