@@ -46,6 +46,18 @@ test("CI-036 reports a row for a workflow, or an event, that is gone", () => {
   assert.match(found(called, ctxWith([row()]), "CI-036")[0].message, /caller's row/);
 });
 
+test("CI-036 lets a row land before its workflow until pending_until, at most 14 days ahead", () => {
+  const v = view(["ci.yml", wfText("  pull_request:", job("t", 5))]);
+  const level = (pending_until) => found(v, ctxWith([row(), row({ workflow: "new.yml", pending_until })]), "CI-036").map((f) => f.level);
+  assert.deepEqual(level("2027-01-20"), ["report"], "pending: a notice");
+  assert.deepEqual(level("2027-01-15"), ["report"], "its last day");
+  assert.deepEqual(level("2027-01-29"), ["report"], "14 days ahead");
+  assert.deepEqual(level("2027-01-14"), ["enforce"], "expired");
+  assert.deepEqual(level("2027-01-30"), ["enforce"], "too far ahead to be pending");
+  assert.deepEqual(level("soon"), ["enforce"], "not a date");
+  assert.deepEqual(level(undefined), ["enforce"], "a stale row still fails");
+});
+
 test("CI-037: a job over ten minutes may not run on every pull request push; the row records the exceptions, and only for CI-037", () => {
   const long = view(["ci.yml", wfText("  pull_request:", job("verify", 30), job("lint", 10))]);
   const f = found(long, ctxWith([row()]), "CI-037");
