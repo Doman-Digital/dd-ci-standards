@@ -54,7 +54,7 @@
     {
       "repo": "2085af09249015be7f992c3c5cc4581f383e5a19a348ef2ea41f5cb1efb8bd6d",
       "worker": "f6ca2975e7e1c43126bf1ed926df853435e55841506577510bed01e7aa86d2c3",
-      "path": "workers-builds"
+      "path": "actions"
     },
     {
       "repo": "28d72f3588304855920cc21f0e6657391db68a876ff792e5394c2a68c289e15c",
@@ -364,11 +364,6 @@
       "worker": "c94a36912c4582bcbdccfbc0f8de8929071fc61b7e917cf13c2f5bc0b62d6dee",
       "path": "actions",
       "workflow": ".github/workflows/deploy-portal.yml"
-    },
-    {
-      "repo": "9feaed38b23a1edc794b331a104019da839ae68aee933d297a28d8e565d49caf",
-      "worker": "c94a36912c4582bcbdccfbc0f8de8929071fc61b7e917cf13c2f5bc0b62d6dee",
-      "path": "manual"
     },
     {
       "repo": "abaec4de58184c559a5eae574fe464d5fe4a48d6c5062bb510d182d8152de012",
