@@ -17,6 +17,9 @@ test("each part of the stop is needed", () => {
   assert.equal(containerStopGaps(good.replace("this.ctx.storage.put", "this.remember")).length, 1);
   assert.equal(containerStopGaps(good.replace("await this.onActivityExpired()", "console.log('idle')")).length, 1);
   assert.equal(containerStopGaps(good.replace("await this.destroy()", "// await this.destroy()")).length, 1);
+  const inAlarm = good.replace("await this.onActivityExpired()", "await this.destroy()").replace(/ {2}override async onActivityExpired[\s\S]*?\n {2}\}\n/, "");
+  assert.ok(!inAlarm.includes("onActivityExpired"));
+  assert.deepEqual(containerStopGaps(inAlarm), [], "a forced stop in the alarm is enough: the normal stop may stay polite");
 });
 
 test("a checkout finds container classes, and leaves tests, build output and other classes alone", () => {

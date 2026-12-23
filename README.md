@@ -854,7 +854,8 @@ Files that already existed on 5 December 2026 are named in `one-home.json`, each
 
 Founder rule, 23 December 2026: a container never runs around the clock by accident. `sleepAfter` alone does not promise a stop:
 its clock restarts when the object reloads, an open request never counts as idle, and the stop itself is only a request. CI-049 fails a container class unless its `fetch()` saves the time of the last
-request, its `alarm()` reads that time and stops the container, and its `onActivityExpired()` calls `destroy()`. Copy the pattern
+request and its `alarm()` reads that time and calls `destroy()` once it is too old. The normal stop may stay polite, so a program
+that shuts down cleanly still can. Copy the pattern
 and its tests from meridian `deploy/cloudflare`. CI-044 still covers a container kept awake on purpose.
 
 ## Uptime and incidents come from DD Checks (CI-048, DOM-19435)
