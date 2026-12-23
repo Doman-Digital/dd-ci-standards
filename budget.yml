@@ -735,7 +735,7 @@ repos:
         cron: "43 5 * * *"
         reason: "daily dry run of install.sh's plan() against dd-repo-registry origin/main (DOM-17994): a register change made with no commit here still goes red, about 11 seconds a run"
     vercel_crons: []
-    ceiling_usd: 6
+    ceiling_usd: 6.5
     workflows:
       - workflow: ci.yml
         events: "pull_request, workflow_dispatch"
@@ -758,6 +758,13 @@ repos:
         runs_a_month: 3
         owner: "DD Framework"
         reason: "manual, resumable Search Console and GA4 backfill (DOM-18004), no schedule; its 3 runs to date were all on 18 November 2026, each one job on ubuntu-latest, of 1, 16 and 1 billed minutes ($0.006, $0.096 and $0.006 at $0.006 a Linux minute), mean $0.036; 3 a month is that month's count and a month with no backfill has none; registered 30 November 2026, the day after CI-035 became enforced and turned the repo's policy check red on every pull request"
+      - workflow: repair-client-state.yml
+        events: "workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.06
+        runs_a_month: 2
+        owner: "DD Framework"
+        reason: "estimate, not yet measured (DOM-280): by hand only, no schedule; about 10 minutes at $0.006 a Linux minute to load, check and save the client figures; a check run and a real run; re-price from measured runs (CI-043)"
       - workflow: import-briefing-configs.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
