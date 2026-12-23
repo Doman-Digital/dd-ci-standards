@@ -243,7 +243,7 @@
     {
       "id": "CI-036",
       "title": "A budget.yml row prices a workflow or an event that is gone",
-      "why": "15 November 2026 (DOM-17682): a priced row that outlives its workflow keeps counting against the monthly budget and hides real headroom, the same drift CI-026 catches for crons. The rule fails a workflows: row whose file no longer exists, whose workflow is now only called by another (workflow_call), or that lists an event the workflow no longer starts on.",
+      "why": "15 November 2026 (DOM-17682): a priced row that outlives its workflow keeps counting against the monthly budget and hides real headroom, the same drift CI-026 catches for crons. The rule fails a workflows: row whose file no longer exists, whose workflow is now only called by another (workflow_call), or that lists an event the workflow no longer starts on. A row that lands before its new workflow carries pending_until, at most 14 days ahead: it is a notice until that date and fails after it (22 December 2026, when one such row failed every pull request in its repo).",
       "applies": "all",
       "warn_from": "2026-11-15",
       "enforce_from": "2026-11-29"

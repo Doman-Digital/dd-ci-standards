@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { runDoctor } from "../lib/engine.mjs";
 import { excludesEvents, queueJobs } from "../lib/rules.mjs";
 import { starterBudgetRows } from "../lib/new.mjs";
+import { workflowRows } from "../lib/budget.mjs";
 
 const rulebook = JSON.parse(readFileSync(new URL("../rules.json", import.meta.url), "utf8"));
 const taxonomy = JSON.parse(readFileSync(new URL("../repo-topics.json", import.meta.url), "utf8"));
@@ -44,6 +45,21 @@ test("CI-036 reports a row for a workflow, or an event, that is gone", () => {
   assert.deepEqual(found(v, ctxWith([row()]), "CI-036"), []);
   const called = view(["ci.yml", wfText("  workflow_call:", job("t", 5))]);
   assert.match(found(called, ctxWith([row()]), "CI-036")[0].message, /caller's row/);
+});
+
+test("CI-036 lets a row land before its workflow until pending_until, at most 14 days ahead", () => {
+  const v = view(["ci.yml", wfText("  pull_request:", job("t", 5))]);
+  const level = (pending_until) => found(v, ctxWith([row(), row({ workflow: "new.yml", pending_until })]), "CI-036").map((f) => f.level);
+  assert.deepEqual(level("2027-01-20"), ["report"], "pending: a notice");
+  assert.deepEqual(level("2027-01-15"), ["report"], "its last day");
+  assert.deepEqual(level("2027-01-29"), ["report"], "14 days ahead");
+  assert.deepEqual(level("2027-01-14"), ["enforce"], "expired");
+  assert.deepEqual(level("2027-01-30"), ["enforce"], "too far ahead to be pending");
+  assert.deepEqual(level("soon"), ["enforce"], "not a date");
+  assert.deepEqual(level(undefined), ["enforce"], "a stale row still fails");
+  // The reader takes no comment after a value, so one would become part of the date and the row would fail.
+  const raw = readFileSync(new URL("../budget.yml", import.meta.url), "utf8");
+  for (const r of workflowRows(raw)) if ("pending_until" in r) assert.match(r.pending_until, /^\d{4}-\d{2}-\d{2}$/, `${r.repo} ${r.workflow}`);
 });
 
 test("CI-037: a job over ten minutes may not run on every pull request push; the row records the exceptions, and only for CI-037", () => {
