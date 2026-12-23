@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { runDoctor } from "../lib/engine.mjs";
 import { excludesEvents, queueJobs } from "../lib/rules.mjs";
 import { starterBudgetRows } from "../lib/new.mjs";
+import { workflowRows } from "../lib/budget.mjs";
 
 const rulebook = JSON.parse(readFileSync(new URL("../rules.json", import.meta.url), "utf8"));
 const taxonomy = JSON.parse(readFileSync(new URL("../repo-topics.json", import.meta.url), "utf8"));
@@ -56,6 +57,9 @@ test("CI-036 lets a row land before its workflow until pending_until, at most 14
   assert.deepEqual(level("2027-01-30"), ["enforce"], "too far ahead to be pending");
   assert.deepEqual(level("soon"), ["enforce"], "not a date");
   assert.deepEqual(level(undefined), ["enforce"], "a stale row still fails");
+  // The reader takes no comment after a value, so one would become part of the date and the row would fail.
+  const raw = readFileSync(new URL("../budget.yml", import.meta.url), "utf8");
+  for (const r of workflowRows(raw)) if ("pending_until" in r) assert.match(r.pending_until, /^\d{4}-\d{2}-\d{2}$/, `${r.repo} ${r.workflow}`);
 });
 
 test("CI-037: a job over ten minutes may not run on every pull request push; the row records the exceptions, and only for CI-037", () => {
