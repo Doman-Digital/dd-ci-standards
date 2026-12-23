@@ -5,7 +5,7 @@ import { readFileSync, mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runDoctor, levelOn } from "../lib/engine.mjs";
-import { labelProblems, checkCommand, runSiteCheck, siteStartContext, LABEL_PATH } from "../lib/site-start.mjs";
+import { labelProblems, checkCommand, runSiteCheck, siteStartContext, siteLabel, LABEL_PATH } from "../lib/site-start.mjs";
 import { LABEL } from "./fixtures.mjs";
 
 const rulebook = JSON.parse(readFileSync(new URL("../rules.json", import.meta.url), "utf8"));
@@ -150,4 +150,19 @@ test("end to end on a real folder with a fake create-site: the label and the che
     assert.equal(siteStart.check.ran, code !== 2);
     assert.equal(found(runDoctor(v, rulebook, { ...base, siteStart }))[0]?.level, level);
   }
+});
+
+test("PKG-003 reads a site's label in its own folder (astro/, apps/web/), and runs the check there", () => {
+  // A monorepo's site in astro/ had a valid label there, and the doctor called it missing (DOM-456).
+  assert.deepEqual(siteLabel({ files: { "astro/.dd/site-start.json": LABEL } }), { path: "astro/.dd/site-start.json", dir: "astro", text: LABEL });
+  assert.equal(siteLabel({ files: { "apps/web/.dd/site-start.json": LABEL } }).dir, "apps/web");
+  // The root's label wins; a dot-folder, node_modules or three folders down does not count.
+  assert.equal(siteLabel({ files: { [LABEL_PATH]: LABEL, "astro/.dd/site-start.json": "{bad" } }).path, LABEL_PATH);
+  for (const p of [".claude/x/.dd/site-start.json", "node_modules/x/.dd/site-start.json", "a/b/c/.dd/site-start.json"]) assert.equal(siteLabel({ files: { [p]: LABEL } }), null, p);
+  assert.equal(found(runDoctor({ workflows: [], vercel: [], files: { "astro/.dd/site-start.json": LABEL } }, rulebook, base)).length, 0);
+  const bad = found(runDoctor({ workflows: [], vercel: [], files: { "astro/.dd/site-start.json": "{bad" } }, rulebook, base));
+  assert.equal(bad[0]?.file, "astro/.dd/site-start.json");
+  let cwd;
+  siteStartContext("/r", { files: { "astro/.dd/site-start.json": LABEL } }, { env: {} }, (cmd, args, o) => ((cwd = o.cwd), { status: 0, stdout: "", stderr: "" }));
+  assert.equal(cwd, "/r/astro");
 });
