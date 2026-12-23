@@ -682,6 +682,9 @@ repos:
       - workflow: sanity-backup.yml
         cron: "40 4 * * *"
         reason: "nightly restic export of the nine Sanity projects into the B2 repository (DOM-280), 120min cap; no Sanity snapshot existed after 31 October 2026 until this ran; neon-backup-watch.yml is the check that a night was missed"
+      - workflow: cloudflare-backup.yml
+        cron: "55 4 * * *"
+        reason: "nightly copy of our own R2 files and the DD Checks database into the B2 repository (DOM-280, founder 23 December 2026), 60min cap; neon-backup-watch.yml is the check that a night was missed"
       - workflow: github-backup.yml
         cron: "10 5 * * *"
         reason: "nightly copy of every GitHub repo we look after into the B2 repository (DOM-280, founder 22 December 2026), 120min cap; three repos are restored and checked each night; neon-backup-watch.yml and Healthchecks.io dd-github-backup are the checks that a night was missed"
@@ -731,7 +734,7 @@ repos:
         cron: "43 5 * * *"
         reason: "daily dry run of install.sh's plan() against dd-repo-registry origin/main (DOM-17994): a register change made with no commit here still goes red, about 11 seconds a run"
     vercel_crons: []
-    ceiling_usd: 5
+    ceiling_usd: 6
     workflows:
       - workflow: ci.yml
         events: "pull_request, workflow_dispatch"
@@ -810,6 +813,13 @@ repos:
         runs_a_month: 24
         owner: "DD Framework"
         reason: "12 runs 1 to 15 November 2026 (24 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.072), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: cloudflare-backup.yml
+        events: "schedule, workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.05
+        runs_a_month: 31
+        owner: "DD Framework"
+        reason: "estimate on 23 December 2026, before the first run: about 8 minutes at $0.006 a Linux minute, one run a night (DOM-280)"
       - workflow: sanity-backup.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
