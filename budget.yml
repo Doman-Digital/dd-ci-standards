@@ -1250,9 +1250,9 @@ repos:
   client-previews:
     github_actions_crons:
       - workflow: dmitridoman-journey-count.yml
-        cron: "23 5 * * 1,4"
+        cron: "23 5 * * *"
         owner: "Doman Digital"
-        reason: "twice a week, inside the seven days Cloudflare keeps the entries: adds the counts dmitridoman.co.uk/privacy promises to monthly totals; one checkout and a few API calls, no install, 5min cap (DOM-19584)"
+        reason: "daily, so missed or late runs still fall inside the seven days Cloudflare keeps the entries (twice a week lost some when one run was missed): adds the counts dmitridoman.co.uk/privacy promises to monthly totals; one checkout and a few API calls, no install, 5min cap (DOM-19584)"
     vercel_crons: []
     ceiling_usd: 1
     workflows:
@@ -1274,9 +1274,9 @@ repos:
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
         per_run_usd: 0.006
-        runs_a_month: 10
+        runs_a_month: 33
         owner: "Doman Digital"
-        reason: "estimate before its first run: one billed minute twice a week plus a run by hand after a change, 5min cap (DOM-19584)"
+        reason: "one billed minute a day plus a run by hand after a change, 5min cap; the first runs took under a minute (DOM-19584)"
 
   Market-probability-engine:
     github_actions_crons: []
