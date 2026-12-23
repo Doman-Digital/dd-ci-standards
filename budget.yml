@@ -684,7 +684,7 @@ repos:
         reason: "nightly restic export of the nine Sanity projects into the B2 repository (DOM-280), 120min cap; no Sanity snapshot existed after 31 October 2026 until this ran; neon-backup-watch.yml is the check that a night was missed"
       - workflow: cloudflare-backup.yml
         cron: "55 4 * * *"
-        reason: "nightly copy of our own R2 files and the DD Checks database into the B2 repository (DOM-280, founder 23 December 2026), 60min cap; neon-backup-watch.yml is the check that a night was missed"
+        reason: "nightly copy of our own R2 files, two client portals' uploads and the DD Checks database into the B2 repository (DOM-280, founder 23 December 2026), 60min cap; neon-backup-watch.yml is the check that a night was missed"
       - workflow: github-backup.yml
         cron: "10 5 * * *"
         reason: "nightly copy of every GitHub repo we look after into the B2 repository (DOM-280, founder 22 December 2026), 120min cap; three repos are restored and checked each night; neon-backup-watch.yml and Healthchecks.io dd-github-backup are the checks that a night was missed"
@@ -816,10 +816,10 @@ repos:
       - workflow: cloudflare-backup.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
-        per_run_usd: 0.05
+        per_run_usd: 0.07
         runs_a_month: 31
         owner: "DD Framework"
-        reason: "estimate on 23 December 2026, before the first run: about 8 minutes at $0.006 a Linux minute, one run a night (DOM-280)"
+        reason: "measured on 23 December 2026: the first full run (51308917001) took 9m22s, billed as 10 minutes at $0.006 a Linux minute; one minute more for two client portals' uploads added the same day; one run a night (DOM-280)"
       - workflow: sanity-backup.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
