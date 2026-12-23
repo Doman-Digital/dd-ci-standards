@@ -1090,6 +1090,10 @@ repos:
 
   verqan-api:
     github_actions_crons:
+      - workflow: live-drift.yml
+        cron: "23 7 * * *"
+        owner: "Doman Digital"
+        reason: "daily read-only check that the live API Worker matches main (triggers, image, unshipped API changes): a pull request merged on 17 October 2026 and nothing noticed for two weeks that it was never deployed; one checkout and two API reads, no install, 5min cap (DOM-458)"
     vercel_crons: []
     ceiling_usd: 2
     workflows:
@@ -1125,6 +1129,20 @@ repos:
         runs_a_month: 46
         owner: "Doman Digital"
         reason: "23 runs 1 to 15 November 2026 (46 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.018), scaled by 0.32 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+      - workflow: deploy-api.yml
+        events: "workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.06
+        runs_a_month: 6
+        owner: "Doman Digital"
+        reason: "estimate before its first run: CI on the commit, then image build, migrations and deploy, about 10 Linux minutes at $0.006; six by-hand deploys a month. Replace with the measured figure after a month (DOM-458)"
+      - workflow: live-drift.yml
+        events: "schedule, workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 32
+        owner: "Doman Digital"
+        reason: "estimate before its first run: one billed minute a day plus a check by hand after a deploy, 5min cap (DOM-458)"
 
   dd-agent-kit:
     github_actions_crons: []
