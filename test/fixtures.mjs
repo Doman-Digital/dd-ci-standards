@@ -566,6 +566,12 @@ jobs:
     pass: wf("on:\n  workflow_dispatch:\njobs:\n  deploy:\n    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}\n    timeout-minutes: 10\n    steps:\n      - run: ./deploy.sh\n        env:\n          # founder-approved 2026-11-18 cost GBP 45/month: the demo API must answer in under a second\n          KEEP_WARM: \"1\"\n", ".github/workflows/deploy.yml"),
     passCtx: { alwaysOn: [approvalKey("demo", ".github/workflows/deploy.yml", "2026-11-18", 45)] },
   },
+  "CI-049": {
+    // Meridian as it was on 23 December 2026: sleepAfter alone, which only asks the container to stop.
+    fail: view({ containers: [{ path: "deploy/src/index.ts", text: 'export class Api extends Container<Env> {\n  sleepAfter = "20m";\n  // onActivityExpired() should call this.destroy()\n}\n' }] }),
+    // The time of the last request is saved, read by the alarm, and the stop is forced.
+    pass: view({ containers: [{ path: "deploy/src/index.ts", text: 'export class Api extends Container<Env> {\n  sleepAfter = "20m";\n  override async fetch(request: Request): Promise<Response> {\n    await this.ctx.storage.put("last", Date.now());\n    return super.fetch(request);\n  }\n  override async alarm(props?: AlarmInvocationInfo): Promise<void> {\n    const last = await this.ctx.storage.get<number>("last");\n    if (last !== undefined && Date.now() - last >= LIMIT) { await this.onActivityExpired(); }\n    return super.alarm(props);\n  }\n  override async onActivityExpired(): Promise<void> {\n    await this.destroy();\n  }\n}\n' }] }),
+  },
   "CI-038": {
     // A short job, so only the browser rule sees it.
     fail: wf("on:\n  pull_request:\njobs:\n  e2e:\n    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}\n    timeout-minutes: 8\n    steps:\n      - run: pnpm exec playwright install chromium\n      - run: pnpm exec playwright test\n"),

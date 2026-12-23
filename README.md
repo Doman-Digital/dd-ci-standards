@@ -850,6 +850,13 @@ DOC-005 fails a new client list or fact file (`client*.json`, `client*.yaml`, `c
 
 Files that already existed on 5 December 2026 are named in `one-home.json`, each with an end date of 5 March 2027 and the move that retires it (DOM-19406). Repo names are salted hashes, because this repo is public. The list only shrinks: `test/doc-005.test.mjs` holds the ceiling. A file that has gone is reported, so its row comes off the list. Warns from 5 December 2026 and fails from 12 December 2026.
 
+## A container always stops once idle (CI-049, DOM-17703)
+
+Founder rule, 23 December 2026: a container never runs around the clock by accident. `sleepAfter` alone does not stop one: the
+library asks once, and a program can ignore it. CI-049 fails a container class unless its `fetch()` saves the time of the last
+request, its `alarm()` reads that time and stops the container, and its `onActivityExpired()` calls `destroy()`. Copy the pattern
+and its tests from meridian `deploy/cloudflare`. CI-044 still covers a container kept awake on purpose.
+
 ## Uptime and incidents come from DD Checks (CI-048, DOM-19435)
 
 The founder said on 5 December 2026 that DD Checks is the authority for uptime and incidents, and that this is law. UptimeRobot was closed on 18 November 2026 (DOM-521, DOM-18532). DD Checks is `https://checks.domandigital.co.uk`: the incident feed is `GET /admin/feed/incidents` and one client's status is `GET /admin/client-status?client=<id>`. Each client's checks are in Doman-Digital `config/clients.registry.json`, recorded as dd-repo-registry `clients[].services.monitoring.checks`.
