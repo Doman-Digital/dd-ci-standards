@@ -866,6 +866,14 @@ CI-048 fails a tracked file when a line that is not only a comment calls UptimeR
 
 The eight readers that existed on 5 December 2026 are named in `uptimerobot.json`, each ending on 31 December 2026, the date DOM-521 switches them to DD Checks. Repo names are salted hashes, because this repo is public. The list only shrinks: `test/ci-048.test.mjs` holds the ceiling and the last day. A reader that has switched is reported, so its row comes off the list. The permanent list holds detectors only (the session hook's probe in dd-agent-kit). The session hook `dd-uptimerobot-guard` in dd-agent-kit refuses the same reads before they are written, and dd-repo-registry `bin/uptimerobot-frozen.mjs` refuses a new job, credential, secret or monitoring value. Warns from 5 December 2026 and fails from 12 December 2026.
 
+## Client sites do not depend on Upstash (CI-050, DOM-19622)
+
+The founder said on 23 December 2026 that every site's storage belongs on Cloudflare, in the account its Worker runs on.
+
+CI-050 fails a tracked file when a line that is not only a comment quotes an `@upstash` package or `@vercel/kv` (which wraps the same store), names an environment variable of its Redis store (`KV_REST_API_*`, `UPSTASH_REDIS_*`) or names its host. A plain `REDIS_URL` is not read, because it can point at any Redis, including the one a test starts. What counts as a use is in `upstash.json`. Prose, lockfiles, tests and fixtures are not read. In a checkout every tracked file is read; the estate sweep reads workflows and actions only. Use `@domandigital/guard-store` in a Durable Object instead, or D1, KV or R2.
+
+No repo has an exception, and no client is listed here in any form. A use of Upstash warns from 23 December 2026 and fails from 15 February 2027, by when the last site has moved. Bring the date forward when that happens sooner; never add a list of exceptions. `permanent` in `upstash.json` is for our own tools that must spell a name out to do their job.
+
 ## Merge queue keeper (DOM-18597, DOM-18512)
 
 A repo with a merge queue calls `.github/workflows/merge-queue-keeper.yml` from a small workflow of its own. The caller is in that file's header; copy it whole. One job does two things.
