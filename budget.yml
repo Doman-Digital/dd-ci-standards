@@ -797,10 +797,10 @@ repos:
       - workflow: github-backup.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
-        per_run_usd: 0.09
+        per_run_usd: 0.054
         runs_a_month: 31
         owner: "DD Framework"
-        reason: "estimate, not yet measured (DOM-280): nightly, about 15 minutes (the 47-repo run took under 7 minutes on a Mac on 23 December 2026, then three repos are restored and checked) at $0.006 a Linux minute, at full price and not scaled to the repo's billed rate because every run is a full one; re-price from measured runs after two weeks (CI-043)"
+        reason: "from three measured runs on 23 December 2026 (DOM-280): 6 min 10 s, 7 min 59 s and 8 min 10 s, the last one the scheduled run, so 9 minutes at $0.006 a Linux minute; at full price and not scaled to the billed rate of the repo, because every run is a real one"
       - workflow: keyword-research.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
@@ -825,10 +825,10 @@ repos:
       - workflow: backup-age-limit.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
-        per_run_usd: 0.03
+        per_run_usd: 0.07
         runs_a_month: 5
         owner: "DD Framework"
-        reason: "from one measured run (DOM-280): 4 min 53 s on 23 December 2026 with removals and the clean-up on, so 5 minutes at $0.006 a Linux minute, one run a week"
+        reason: "measured on 23 December 2026 (DOM-280): the client copies and old files took 4 min 38 s to 4 min 56 s. Checking the saved versions of the figures took 22 min for the first 687, so about 6 min for the 175 a week that come due from late January 2027 (an estimate). 11 minutes at $0.006 a Linux minute, one run a week"
       - workflow: cloudflare-backup.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
