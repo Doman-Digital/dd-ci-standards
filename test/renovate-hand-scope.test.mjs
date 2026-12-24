@@ -27,6 +27,12 @@ test("the matrix owner list is read from the workflow", () => {
   assert.ok(owners.includes("Doman-Digital"));
 });
 
+// A comment between two accounts ends the list for matrixOwners, so the ones after it could never be named in a hand run.
+test("every account in the matrix is read, whatever sits between them", () => {
+  const block = wf.slice(wf.indexOf("\n        owner:\n"), wf.indexOf("\n    steps:\n", wf.indexOf("\n        owner:\n")));
+  assert.deepEqual(owners, [...block.matchAll(/^ {10}- (\S+)/gm)].map((m) => m[1]));
+});
+
 test("the dispatch takes owner and repos inputs, blank by default", () => {
   assert.match(wf, /\n {6}owner:\n(?: {8}.+\n)*? {8}default: ""\n/);
   assert.match(wf, /\n {6}repos:\n(?: {8}.+\n)*? {8}default: ""\n/);
