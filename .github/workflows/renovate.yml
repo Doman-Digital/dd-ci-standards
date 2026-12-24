@@ -102,8 +102,6 @@ jobs:
           - sensphere
           - Megameehunnah
           - harrison-jamesltd
-          - BellerosePlumbing
-          - proteam-electrical
     steps:
       # Deliberately the App's full installation scope. Renovate needs write on
       # contents, pull requests, issues (the dashboard) and workflow files (the
