@@ -686,7 +686,7 @@ repos:
         reason: "nightly copy of our own R2 files, two client portals' uploads and the DD Checks database into the B2 repository (DOM-280, founder 23 December 2026), 60min cap; neon-backup-watch.yml is the check that a night was missed"
       - workflow: backup-age-limit.yml
         cron: "41 13 * * 0"
-        reason: "weekly age limit on client backups in the B2 repository (DOM-280, founder 23 December 2026), 120min cap; lists only until it is switched on; neon-backup-watch.yml is the check that a copy overstayed"
+        reason: "weekly age limit on client backups in the B2 repository (DOM-280, founder 23 December 2026), 120min cap; removes copies since 23 December 2026; neon-backup-watch.yml is the check that it ran and that no copy overstayed"
       - workflow: github-backup.yml
         cron: "10 5 * * *"
         reason: "nightly copy of every GitHub repo we look after into the B2 repository (DOM-280, founder 22 December 2026), 120min cap; three repos are restored and checked each night; neon-backup-watch.yml and Healthchecks.io dd-github-backup are the checks that a night was missed"
@@ -797,10 +797,10 @@ repos:
       - workflow: github-backup.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
-        per_run_usd: 0.09
+        per_run_usd: 0.054
         runs_a_month: 31
         owner: "DD Framework"
-        reason: "estimate, not yet measured (DOM-280): nightly, about 15 minutes (the 47-repo run took under 7 minutes on a Mac on 23 December 2026, then three repos are restored and checked) at $0.006 a Linux minute, at full price and not scaled to the repo's billed rate because every run is a full one; re-price from measured runs after two weeks (CI-043)"
+        reason: "from three measured runs on 23 December 2026 (DOM-280): 6 min 10 s, 7 min 59 s and 8 min 10 s, the last one the scheduled run, so 9 minutes at $0.006 a Linux minute; at full price and not scaled to the billed rate of the repo, because every run is a real one"
       - workflow: keyword-research.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
@@ -825,10 +825,10 @@ repos:
       - workflow: backup-age-limit.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
-        per_run_usd: 0.012
+        per_run_usd: 0.07
         runs_a_month: 5
         owner: "DD Framework"
-        reason: "estimate, not yet measured (DOM-280): listing takes about 2 minutes at $0.006 a Linux minute, one run a week; re-price from a real run when removals are switched on, because the clean-up after them takes longer"
+        reason: "measured on 23 December 2026 (DOM-280): the client copies and old files took 4 min 38 s to 4 min 56 s. Checking the saved versions of the figures took 22 min for the first 687, so about 6 min for the 175 a week that come due from late January 2027 (an estimate). 11 minutes at $0.006 a Linux minute, one run a week"
       - workflow: cloudflare-backup.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
