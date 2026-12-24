@@ -88,16 +88,16 @@ repos:
     ceiling_usd: 101
     over_ceiling_until: "2027-01-29"
     over_ceiling_issue: DOM-18024
-    over_ceiling_usd: 256.38
-    over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry). The founder agreed to declare the honest price on 18 November 2026. The merge queue keeper caller (DOM-18597, about $7.10 a month) was approved by the founder on 5 December 2026. On 16 December 2026 the founder extended this from 15 December to 29 January 2027, at the same figure, which has not been measured again. Covers this repo at $256.38 a month and no more"
+    over_ceiling_usd: 256.49
+    over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry). The founder agreed to declare the honest price on 18 November 2026. The merge queue keeper caller (DOM-18597, about $7.10 a month) was approved by the founder on 5 December 2026. On 16 December 2026 the founder extended this from 15 December to 29 January 2027, at the same figure, which has not been measured again. On 23 December 2026 the founder agreed $256.49, so that three late checks start on time (DOM-18103). Covers this repo at $256.49 a month and no more"
     workflows:
       - workflow: access-probe-own.yml
         events: "schedule, workflow_dispatch"
         runner_class: box
         per_run_usd: 0
-        runs_a_month: 31
+        runs_a_month: 62
         owner: "Doman Digital / Ops"
-        reason: "daily signed-out curl of our own Access-gated pages (DOM-18507); its 6 scheduled runs 23 to 28 November 2026 each ran one job of 8 to 17 seconds on the dd-ci-light box runner, so no billed minutes; registered 29 November 2026, the day CI-035 became enforced"
+        reason: "daily signed-out curl of our own Access-gated pages (DOM-18507); its 6 scheduled runs 23 to 28 November 2026 each ran one job of 8 to 17 seconds on the dd-ci-light box runner, so no billed minutes; registered 29 November 2026, the day CI-035 became enforced; 62 a month: two runs a day, the relay starts it on time from December 2026 and GitHub's own late run comes on top (DOM-18103)"
       - workflow: ci-setup-benchmark.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
@@ -193,9 +193,9 @@ repos:
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
         per_run_usd: 0.0005
-        runs_a_month: 118
+        runs_a_month: 300
         owner: "Doman Digital / Marketing Site"
-        reason: "59 runs 1 to 15 November 2026 (118 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+        reason: "59 runs 1 to 15 November 2026 (118 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682); 300 a month: 6 a day from the relay and about 4 from GitHub, the relay starts it on time from December 2026 and GitHub's own late run comes on top (DOM-18103)"
       - workflow: dd-site-live-scan.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
@@ -300,9 +300,9 @@ repos:
         events: "schedule, push, workflow_dispatch"
         runner_class: hosted-linux
         per_run_usd: 0.0006
-        runs_a_month: 44
+        runs_a_month: 75
         owner: "Doman Digital / Marketing Site"
-        reason: "22 runs 1 to 15 November 2026 (44 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+        reason: "22 runs 1 to 15 November 2026 (44 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682); 75 a month: one more a day, the relay starts it on time from December 2026 and GitHub's own late run comes on top (DOM-18103)"
 
   dd-device-lab:
     # The queue that runs phone tests on the founder's Mac. Self-hosted, so no minutes are billed.
@@ -397,7 +397,7 @@ repos:
       - workflow: creds-check.yml
         cron: "40 */3 * * *"
         owner: "DD Framework"
-        reason: "every third hour: the read-only credential probes in creds.yaml (bin/creds-check.mjs), keyless through GitHub OIDC to Google, AWS and Doppler; about two minutes a run on the CI_RUNNER pool, none of the hosted minutes while dd-ci-01 serves it; job window 12h, checked by JOB-005 (DOM-17685)"
+        reason: "every third hour: the read-only credential probes in creds.yaml (bin/creds-check.mjs), keyless through GitHub OIDC to Google, AWS and Doppler; about two minutes a run on the CI_RUNNER pool, none of the hosted minutes while dd-ci-01 serves it; job window 6h, checked by JOB-005 (DOM-17685)"
       - workflow: minutes-ledger.yml
         cron: "23 5 * * *"
         owner: "DD Framework"
@@ -438,9 +438,9 @@ repos:
         events: "schedule, workflow_dispatch, pull_request, merge_group"
         runner_class: hosted-linux
         per_run_usd: 0.0017
-        runs_a_month: 60
+        runs_a_month: 300
         owner: "DD Framework"
-        reason: "30 runs 1 to 15 November 2026 (60 a month at that rate), mean of 12 sampled November runs (range $0.006 to $0.006), scaled by 0.29 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+        reason: "30 runs 1 to 15 November 2026 (60 a month at that rate), mean of 12 sampled November runs (range $0.006 to $0.006), scaled by 0.29 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682); 300 a month: 8 a day from the relay and up to 2 from GitHub, the relay starts it on time from December 2026 and GitHub's own late run comes on top (DOM-18103)"
         pr_exempt_jobs: "creds-check"
         pr_exempt_reason: "ordinary pull request checks; timeout-minutes is a cap, not a run time (creds-check 15), and per_run_usd is the average billed cost of a whole run. A new job over 10 minutes needs its own entry here (DOM-17682)"
         job_minutes: "creds-check=0.6"
@@ -456,9 +456,9 @@ repos:
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
         per_run_usd: 0.012
-        runs_a_month: 31
+        runs_a_month: 62
         owner: "DD Framework"
-        reason: "daily, main only: the Workspace feed of the client work log (DOM-18258); about two minutes a run on the CI_RUNNER_LIGHT pool, priced as hosted at $0.006 a minute until a month of runs is measured"
+        reason: "daily, main only: the Workspace feed of the client work log (DOM-18258); about two minutes a run on the CI_RUNNER_LIGHT pool, priced as hosted at $0.006 a minute until a month of runs is measured; 62 a month: two runs a day, the relay starts it on time from December 2026 and GitHub's own late run comes on top (DOM-18103)"
       - workflow: repo-settings.yml
         events: "schedule, workflow_dispatch, push, pull_request"
         runner_class: hosted-linux
@@ -508,7 +508,8 @@ repos:
         owner: "Doman Digital / Ops"
         reason: "weekly self-test of relay.suiteWatch, the hourly watch on client nightly suites (DOM-18904): one step that passes, so its own alert: runs row stays inside its 8-day window; dispatched by hand with fail to prove the #alerts card; light runner, 2min cap"
     vercel_crons: []
-    ceiling_usd: 3.5
+    # $4 agreed by the founder on 23 December 2026 (was $3.50, 18 December): ops-contract runs twice a day (DOM-18103) and the deploy alert probe was re-priced.
+    ceiling_usd: 4
     workflows:
       - workflow: ci.yml
         events: "pull_request, merge_group, push"
@@ -560,9 +561,9 @@ repos:
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
         per_run_usd: 0.0007
-        runs_a_month: 30
+        runs_a_month: 60
         owner: "Doman Digital"
-        reason: "15 runs 1 to 15 November 2026 (30 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.13 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+        reason: "15 runs 1 to 15 November 2026 (30 a month at that rate), mean of 12 sampled November runs (range $0.000 to $0.006), scaled by 0.13 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682); 60 a month: two runs a day, the relay starts it on time from December 2026 and GitHub's own late run comes on top (DOM-18103)"
       - workflow: warehouse-daily.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
@@ -735,7 +736,7 @@ repos:
         cron: "43 5 * * *"
         reason: "daily dry run of install.sh's plan() against dd-repo-registry origin/main (DOM-17994): a register change made with no commit here still goes red, about 11 seconds a run"
     vercel_crons: []
-    ceiling_usd: 6
+    ceiling_usd: 6.5
     workflows:
       - workflow: ci.yml
         events: "pull_request, workflow_dispatch"
@@ -758,6 +759,13 @@ repos:
         runs_a_month: 3
         owner: "DD Framework"
         reason: "manual, resumable Search Console and GA4 backfill (DOM-18004), no schedule; its 3 runs to date were all on 18 November 2026, each one job on ubuntu-latest, of 1, 16 and 1 billed minutes ($0.006, $0.096 and $0.006 at $0.006 a Linux minute), mean $0.036; 3 a month is that month's count and a month with no backfill has none; registered 30 November 2026, the day after CI-035 became enforced and turned the repo's policy check red on every pull request"
+      - workflow: repair-client-state.yml
+        events: "workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.06
+        runs_a_month: 2
+        owner: "DD Framework"
+        reason: "estimate, not yet measured (DOM-280): by hand only, no schedule; about 10 minutes at $0.006 a Linux minute to load, check and save the client figures; a check run and a real run; re-price from measured runs (CI-043)"
       - workflow: import-briefing-configs.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
@@ -1158,9 +1166,9 @@ repos:
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
         per_run_usd: 0.006
-        runs_a_month: 32
+        runs_a_month: 62
         owner: "Doman Digital"
-        reason: "estimate before its first run: one billed minute a day plus a check by hand after a deploy, 5min cap (DOM-458)"
+        reason: "estimate before its first run: one billed minute a day plus a check by hand after a deploy, 5min cap (DOM-458); 62 a month: two runs a day, the relay starts it on time from December 2026 and GitHub's own late run comes on top (DOM-18103)"
 
   dd-agent-kit:
     github_actions_crons: []
@@ -1250,9 +1258,9 @@ repos:
   client-previews:
     github_actions_crons:
       - workflow: dmitridoman-journey-count.yml
-        cron: "23 5 * * 1,4"
+        cron: "23 5 * * *"
         owner: "Doman Digital"
-        reason: "twice a week, inside the seven days Cloudflare keeps the entries: adds the counts dmitridoman.co.uk/privacy promises to monthly totals; one checkout and a few API calls, no install, 5min cap (DOM-19584)"
+        reason: "daily, so missed or late runs still fall inside the seven days Cloudflare keeps the entries (twice a week lost some when one run was missed): adds the counts dmitridoman.co.uk/privacy promises to monthly totals; one checkout and a few API calls, no install, 5min cap (DOM-19584)"
     vercel_crons: []
     ceiling_usd: 1
     workflows:
@@ -1274,9 +1282,9 @@ repos:
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
         per_run_usd: 0.006
-        runs_a_month: 10
+        runs_a_month: 33
         owner: "Doman Digital"
-        reason: "estimate before its first run: one billed minute twice a week plus a run by hand after a change, 5min cap (DOM-19584)"
+        reason: "one billed minute a day plus a run by hand after a change, 5min cap; the first runs took under a minute (DOM-19584)"
 
   Market-probability-engine:
     github_actions_crons: []
