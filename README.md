@@ -858,6 +858,13 @@ request and its `alarm()` reads that time and calls `destroy()` once it is too o
 that shuts down cleanly still can. Copy the pattern
 and its tests from meridian `deploy/cloudflare`. CI-044 still covers a container kept awake on purpose.
 
+## Source maps stay off Cloudflare (CF-004, DOM-18260)
+
+Cloudflare refuses a release whose source maps are too big, and it says so only at the last step, after the merge. Wrangler sends them
+unless told not to, so CF-004 fails a Worker config that serves an OpenNext build (`.open-next`) without `"upload_source_maps": false` at
+the top level, one whose `env` block turns it back on, and a deploy that passes `--upload-source-maps`. It reads every `wrangler*` config,
+such as `wrangler.app.jsonc`. For readable errors, send the maps to Sentry in the build. Warns from 26 December 2026 and fails from 11 January 2027.
+
 ## Uptime and incidents come from DD Checks (CI-048, DOM-19435)
 
 The founder said on 5 December 2026 that DD Checks is the authority for uptime and incidents, and that this is law. UptimeRobot was closed on 18 November 2026 (DOM-521, DOM-18532). DD Checks is `https://checks.domandigital.co.uk`: the incident feed is `GET /admin/feed/incidents` and one client's status is `GET /admin/client-status?client=<id>`. Each client's checks are in Doman-Digital `config/clients.registry.json`, recorded as dd-repo-registry `clients[].services.monitoring.checks`.
