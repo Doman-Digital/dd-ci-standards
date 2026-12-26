@@ -352,6 +352,23 @@ repos:
         owner: "Doman Digital"
         reason: "on our dd-ci-ephemeral runner from 14 December 2026, under a dated dd: allow CI-047 exception in the workflow, because a client site's Cloudflare Bot Fight Mode challenges GitHub-hosted runners; about four Monday runs a month plus one manual dispatch, no GitHub minutes billed; the cloud move is DOM-19161 (DOM-1571)"
 
+  dd-legal-library:
+    github_actions_crons:
+      - workflow: library.yml
+        cron: "40 7 * * 1"
+        owner: "Doman Digital"
+        reason: "weekly; re-reads the law pages saved in the research library and lists entries overdue a check, so a changed law turns the run red (DOM-1039); read-only, no secret, five-minute cap on the light runner"
+    vercel_crons: []
+    ceiling_usd: 1
+    workflows:
+      - workflow: library.yml
+        events: "pull_request, schedule, workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 45
+        owner: "Doman Digital"
+        reason: "estimate, 26 December 2026: one Linux minute a run (the first took 6 seconds) at $0.006 a minute; about 5 Monday runs a month and 40 pull request runs, since each saved answer is a pull request (DOM-1039)"
+
   dd-library:
     github_actions_crons:
       - workflow: design-observations.yml
