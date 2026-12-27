@@ -862,8 +862,8 @@ and its tests from meridian `deploy/cloudflare`. CI-044 still covers a container
 
 Cloudflare refuses a release whose source maps are too big, and it says so only at the last step, after the merge. Wrangler sends them
 unless told not to, so CF-004 fails a Worker config that serves an OpenNext build (`.open-next`) without `"upload_source_maps": false` at
-the top level, one whose `env` block turns it back on, and a deploy that passes `--upload-source-maps`. It reads every `wrangler*` config,
-such as `wrangler.app.jsonc`. For readable errors, send the maps to Sentry in the build. Warns from 26 December 2026 and fails from 11 January 2027.
+the top level, one whose `env` block turns it back on, and a script or workflow that passes `--upload-source-maps` to a real deploy, because the flag beats the config. It reads every `wrangler*` config,
+such as `wrangler.app.jsonc`. For readable errors in Sentry, make the map with `wrangler deploy --dry-run --upload-source-maps --outdir`, upload that, then deploy without the flag. Warns from 26 December 2026 and fails from 11 January 2027.
 
 ## Uptime and incidents come from DD Checks (CI-048, DOM-19435)
 

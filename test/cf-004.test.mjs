@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
-import { CHECKS, parseJsonc, servesOpenNext, sourceMapGaps } from "../lib/rules.mjs";
+import { execFileSync } from "node:child_process";
+import { CHECKS, parseJsonc, servesOpenNext, sourceMapFlagLines, sourceMapGaps } from "../lib/rules.mjs";
 import { loadFsView } from "../lib/view.mjs";
 
 const config = (extra = "", env = "") => `{
@@ -45,24 +46,42 @@ test("a comment that names the build does not make a Worker an OpenNext app", ()
   assert.equal(servesOpenNext("wrangler.jsonc", config()), true);
 });
 
-test("a checkout: every wrangler* config of an OpenNext app is read, other Workers are left alone", () => {
+test("the flag counts on a real deploy, not in a dry run, a comment or when it is false", () => {
+  const sh = (s) => sourceMapFlagLines("scripts/deploy.sh", s);
+  assert.deepEqual(sh('pnpm exec wrangler deploy --outdir "$out" --upload-source-maps\n'), [1]);
+  assert.deepEqual(sh("wrangler deploy \\\n  --var A:b \\\n  --upload-source-maps\n"), [3]);
+  assert.deepEqual(sh("wrangler deploy --dry-run \\\n  --upload-source-maps\nwrangler deploy\n"), []);
+  assert.deepEqual(sh("wrangler deploy --dry-run\nwrangler deploy --upload-source-maps\n"), [2], "a dry run on another line does not excuse it");
+  assert.deepEqual(sh("# wrangler deploy --upload-source-maps\nwrangler deploy --upload-source-maps=false\n"), []);
+  assert.deepEqual(sourceMapFlagLines("cf.mjs", "// --upload-source-maps\nrun([\n  'deploy',\n  '--dry-run',\n  '--upload-source-maps',\n]);\n"), []);
+  assert.deepEqual(sourceMapFlagLines("cf.mjs", "run([\n  'deploy',\n  '--upload-source-maps',\n]);\n"), [3]);
+});
+
+test("a checkout: every wrangler* config, script and workflow of a repo with an OpenNext app is read", () => {
   const dir = mkdtempSync(join(tmpdir(), "cf-004-"));
-  for (const [path, text] of Object.entries({
+  execFileSync("git", ["init", "-q", dir]);
+  const files = {
     "apps/web/wrangler.app.jsonc": config(),
     "apps/portal/wrangler.jsonc": config('"upload_source_maps": false,'),
     "apps/portal/package.json": '{\n  "scripts": {\n    "deploy": "opennextjs-cloudflare deploy --upload-source-maps"\n  }\n}\n',
     "apps/cron/wrangler.jsonc": '{ "name": "cron", "main": "src/index.ts" }\n',
     "apps/web/.open-next/wrangler.jsonc": config(),
-    ".github/workflows/deploy.yml": "on:\n  push:\njobs:\n  d:\n    steps:\n      - run: pnpm exec opennextjs-cloudflare deploy --upload-source-maps\n      - run: pnpm exec opennextjs-cloudflare deploy --upload-source-maps=false\n      - run: pnpm exec wrangler deploy --upload-source-maps\n",
-  })) {
+    "scripts/cf-deploy.sh": "wrangler deploy --upload-source-maps\n",
+    "scripts/cf-deploy.test.mjs": "assert.match(s, /--upload-source-maps/);\n",
+    ".github/workflows/deploy.yml": "on:\n  push:\njobs:\n  d:\n    steps:\n      - run: pnpm exec wrangler deploy --upload-source-maps\n",
+  };
+  for (const [path, text] of Object.entries(files)) {
     mkdirSync(join(dir, dirname(path)), { recursive: true });
     writeFileSync(join(dir, path), text);
   }
+  execFileSync("git", ["-C", dir, "add", "-A", "-f"]);
   const view = loadFsView(dir);
   assert.deepEqual(view.wrangler.map((w) => w.path).sort(), ["apps/cron/wrangler.jsonc", "apps/portal/wrangler.jsonc"], "CF-001 to CF-003 still read the plain names only");
   assert.deepEqual(CHECKS["CF-004"](view).map((f) => [f.file, f.line]).sort(), [
     [".github/workflows/deploy.yml", 6],
     ["apps/portal/package.json", 3],
     ["apps/web/wrangler.app.jsonc", undefined],
+    ["scripts/cf-deploy.sh", 1],
   ]);
+  assert.deepEqual(CHECKS["CF-004"]({ ...view, openNext: [] }), [], "a repo with no OpenNext app may send its maps");
 });

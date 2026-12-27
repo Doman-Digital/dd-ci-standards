@@ -331,8 +331,8 @@ jobs:
   },
   "CF-004": {
     // The line is only in a comment, so Wrangler would send the maps.
-    fail: view({ openNext: [{ path: "apps/portal/wrangler.jsonc", pkg: null, text: '{\n  "name": "demo-portal",\n  "main": "worker.ts",\n  // "upload_source_maps": false,\n  "assets": { "directory": ".open-next/assets" },\n}\n' }] }),
-    pass: view({ openNext: [{ path: "apps/portal/wrangler.jsonc", pkg: null, text: '{\n  "name": "demo-portal",\n  "main": "worker.ts",\n  "upload_source_maps": false,\n  "assets": { "directory": ".open-next/assets" },\n}\n' }] }),
+    fail: view({ openNext: [{ path: "apps/portal/wrangler.jsonc", text: '{\n  "name": "demo-portal",\n  "main": "worker.ts",\n  // "upload_source_maps": false,\n  "assets": { "directory": ".open-next/assets" },\n}\n' }] }),
+    pass: view({ openNext: [{ path: "apps/portal/wrangler.jsonc", text: '{\n  "name": "demo-portal",\n  "main": "worker.ts",\n  "upload_source_maps": false,\n  "assets": { "directory": ".open-next/assets" },\n}\n' }] }),
   },
   "PKG-001": {
     // The catalogue comes in the context (lib/craft.mjs reads npm before the rules run).
