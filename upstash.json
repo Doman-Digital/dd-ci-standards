@@ -1,0 +1,42 @@
+{
+  "$comment": "CI-050 (DOM-19622): no client repo depends on Upstash; each site keeps its counters, caches and queues in the Cloudflare account its Worker runs on. reads are what CI-050 calls a use of Upstash: a quoted @upstash package (or @vercel/kv, which wraps the same store), an environment name of its Redis store, and its host. permanent names files that must spell one out to do their job. No client repo is listed here, in any form. The repos under permanent are our own, written as salted hashes (sha256 of salt:name, lower case), because this repo is public.",
+  "route": "Keep counters, short-lived keys and rate limits in a Durable Object with @domandigital/guard-store, larger data in D1, KV or R2 on the site's own Cloudflare account.",
+  "reads": [
+    {
+      "kind": "package",
+      "pattern": "[\"'`](?:@upstash/(?!cli\\b)[a-z0-9-]+|@vercel/kv\\b)",
+      "flags": "i",
+      "grep": "@upstash/|@vercel/kv"
+    },
+    {
+      "kind": "key",
+      "pattern": "\\b(?:KV_REST_API|UPSTASH_REDIS)_[A-Z0-9_]+",
+      "flags": "",
+      "grep": "(KV_REST_API|UPSTASH_REDIS)_"
+    },
+    {
+      "kind": "host",
+      "pattern": "\\bupstash\\.io\\b",
+      "flags": "i",
+      "grep": "upstash\\.io"
+    }
+  ],
+  "salt": "5c1f0f7e6f0b4b0e9d1c19622a7d3e42",
+  "permanent": [
+    {
+      "repo": "31e7c1e592e48fe5968d4df27b3832d2711831cc8cc4810c7be292e14c347a1d",
+      "path": "bin/stack.mjs",
+      "reason": "detector: recognises a data service by its key's name"
+    },
+    {
+      "repo": "af5fdec3647d770c1576747f6ec77c152416994e8a2b447621b1506aa18f307e",
+      "path": "scripts/migrations/046_secret_rotation_seed.sql",
+      "reason": "history: a database change that has already run"
+    },
+    {
+      "repo": "af5fdec3647d770c1576747f6ec77c152416994e8a2b447621b1506aa18f307e",
+      "path": "scripts/migrations/rollback/046_secret_rotation_seed.rollback.sql",
+      "reason": "history: the way back for that change"
+    }
+  ]
+}

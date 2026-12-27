@@ -695,6 +695,14 @@
       "applies": "all",
       "warn_from": "2026-12-05",
       "enforce_from": "2026-12-12"
+    },
+    {
+      "id": "CI-050",
+      "title": "A repo uses Upstash",
+      "why": "Founder, 23 December 2026 (DOM-19622): every site keeps its storage on Cloudflare, in the account its Worker runs on. A tracked file fails this rule when a line that is not only a comment quotes an @upstash package or @vercel/kv (which wraps the same store), names an environment variable of its Redis store (KV_REST_API_*, UPSTASH_REDIS_*) or names its host. Prose (md, mdx, rst, adoc, csv), lockfiles, tests and fixtures are not read. No repo is excepted: a use of Upstash warns until 15 February 2027, by when the last site has moved, and fails from then on.",
+      "applies": "all",
+      "warn_from": "2026-12-23",
+      "enforce_from": "2027-02-15"
     }
   ]
 }
