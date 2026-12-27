@@ -180,7 +180,8 @@ jobs:
           RENOVATE_REQUIRE_CONFIG: required
           RENOVATE_ONBOARDING: "false"
           RENOVATE_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dryRun) && 'full' || 'null' }}
-          LOG_LEVEL: debug
+          # info, never debug: this repository's run logs are public. test/renovate-log-level.test.mjs holds it.
+          LOG_LEVEL: info
         # The major is named so a new one is a reviewed change, not a surprise
         # on a Monday; minors and patches arrive by themselves.
         run: npx --yes renovate@44
