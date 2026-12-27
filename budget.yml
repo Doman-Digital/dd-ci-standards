@@ -424,7 +424,7 @@ repos:
         owner: "DD Framework"
         reason: "daily: reads the last 36 hours of admin Reports events for our own Workspace tenant and posts the key configuration changes to the relay's work log (DOM-18258, DOM-18247); keyless Google read and one Doppler sign-in, about two minutes a run on the CI_RUNNER_LIGHT pool, 5min cap, off the hour"
     vercel_crons: []
-    ceiling_usd: 9
+    ceiling_usd: 12
     workflows:
       - workflow: minutes-ledger.yml
         events: "schedule, workflow_dispatch, pull_request, merge_group"
@@ -501,6 +501,13 @@ repos:
         runs_a_month: 684
         owner: "DD Framework"
         reason: "the merge queue keeper's caller (DOM-18597, DOM-18512): one job of a few seconds on ubuntu-latest, where the runner valve pins CI_RUNNER_QUEUE (dd-repo-registry ci-runner-valve.yaml), billed as one Linux minute, $0.006; it runs once for each merge queue group and once for each pull request that leaves the queue: 344 sweep.yml merge_group runs and 340 merged pull requests 31 October to 30 November 2026 (684 in 30 days); pull requests the queue dropped are not counted; an estimate until its first month of runs is measured, the keeper had not run when this was written on 30 November 2026"
+      - workflow: renovate.yml
+        events: "workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.09
+        runs_a_month: 32
+        owner: "DD Framework"
+        reason: "Renovate for one account a run (DOM-847), started by hand: every matrix job starts and is billed a minute even when its account was not named, so a round of eight accounts is about 116 Linux minutes at $0.006, about 15 a run; four rounds a month. An estimate until a month is measured; a daily schedule is a new price"
 
   dd-relay:
     github_actions_crons:
