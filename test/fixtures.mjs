@@ -202,6 +202,24 @@ jobs:
       ],
     }),
   },
+  "CI-050": {
+    // A site that counts its limits in Upstash, in a repo with no exception row: the package, the wrapper and the key.
+    fail: view({
+      upstash: [
+        { path: "astro/package.json", text: '{ "dependencies": { "@upstash/ratelimit": "2.0.0" } }\n' },
+        { path: "app/api/verify/route.ts", text: 'import { kv } from "@vercel/kv";\n' },
+        { path: ".github/workflows/deploy.yml", text: "env:\n  KV_REST_API_URL: x\n" },
+      ],
+    }),
+    // The shared store on the site's own account; Upstash survives only in a comment, a document and a test.
+    pass: view({
+      upstash: [
+        { path: "src/limits.ts", text: '// was @upstash/ratelimit\nimport { guardStore } from "@domandigital/guard-store";\n' },
+        { path: "docs/limits.md", text: "KV_REST_API_URL is no longer used.\n" },
+        { path: "src/limits.test.ts", text: 'process.env.KV_REST_API_URL = "x";\n' },
+      ],
+    }),
+  },
   "CI-048": {
     // The box poller as it was on 5 December 2026, in a repo with no exception rows: the API host and the key in a workflow step.
     fail: view({
