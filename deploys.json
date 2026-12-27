@@ -329,6 +329,12 @@
     },
     {
       "repo": "977465ace64bf27cc6fa4a99332772b80b61d86149d90a5ae21ebba1aeb4e4dd",
+      "worker": "64242b6ba519b08f3c54ea87fb88ebb1a5627f5c0f9c66efdf7d13e2bd5443f3",
+      "path": "actions",
+      "workflow": ".github/workflows/deploy-retention.yml"
+    },
+    {
+      "repo": "977465ace64bf27cc6fa4a99332772b80b61d86149d90a5ae21ebba1aeb4e4dd",
       "worker": "70b7a3333fbad86428a4608c5a910bdc004525e4ab3fe87e7cdb3bf9f13b9d5a",
       "path": "actions"
     },
