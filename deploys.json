@@ -285,7 +285,7 @@
     {
       "repo": "723888ca4e13abadd4ca8d91858d870a34f408f1d8965399ab2f2f0f7736807b",
       "worker": "b645747249e2923b17d1b750596f53d968d436356cf73340f4deed04f2e2c431",
-      "path": "workers-builds"
+      "path": "actions"
     },
     {
       "repo": "723888ca4e13abadd4ca8d91858d870a34f408f1d8965399ab2f2f0f7736807b",
@@ -358,11 +358,6 @@
     {
       "repo": "9feaed38b23a1edc794b331a104019da839ae68aee933d297a28d8e565d49caf",
       "worker": "36d57f71619ac2a810bcc572e26c8906c4c30e6ebfdf9d325d1b05ad9b4ad903",
-      "path": "manual"
-    },
-    {
-      "repo": "9feaed38b23a1edc794b331a104019da839ae68aee933d297a28d8e565d49caf",
-      "worker": "c39b267aea31f9c2dcb006814ff4c90cc69d0192ee84c43907811ca5977b1e49",
       "path": "manual"
     },
     {
