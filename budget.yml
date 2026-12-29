@@ -423,6 +423,10 @@ repos:
         cron: "40 5 * * *"
         owner: "DD Framework"
         reason: "daily: reads the last 36 hours of admin Reports events for our own Workspace tenant and posts the key configuration changes to the relay's work log (DOM-18258, DOM-18247); keyless Google read and one Doppler sign-in, about two minutes a run on the CI_RUNNER_LIGHT pool, 5min cap, off the hour"
+      - workflow: measurement-guards.yml
+        cron: "23 4 1 * *"
+        owner: "DD Framework"
+        reason: "monthly: runs the tests behind the measurement-investigation guards in three repos and opens a pull request dating those that pass in full (dd-repo-registry bin/measurement-guards.mjs, DOM-19717); five jobs, so no job holding the App key runs another repo's code; caps 5, 10, 10, 30 and 10 minutes"
     vercel_crons: []
     ceiling_usd: 12
     workflows:
@@ -508,6 +512,14 @@ repos:
         runs_a_month: 32
         owner: "DD Framework"
         reason: "Renovate for one account a run (DOM-847), started by hand: every matrix job starts and is billed a minute even when its account was not named, so a round of eight accounts is about 116 Linux minutes at $0.006, about 15 a run; four rounds a month. An estimate until a month is measured; a daily schedule is a new price"
+      - workflow: measurement-guards.yml
+        events: "schedule, workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.096
+        runs_a_month: 2
+        pending_until: "2027-01-12"
+        owner: "DD Framework"
+        reason: "monthly guard exercise (DOM-19717): five jobs billed by the minute: source checkout 1, dd-netcup-config 2, dd-relay 2, the client portal install and Next.js build 10, pull request 1, about 16 Linux minutes at $0.006; 2 a month covers the scheduled run and a hand run; monthly and not weekly to stay inside the ceiling, and dates last 90 days; an estimate until its first month of runs is measured"
 
   dd-relay:
     github_actions_crons:
