@@ -193,7 +193,7 @@ jobs:
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.head_sha == github.sha)
-    # dd: allow CI-002 until=2027-03-31 reusable workflow: runs on the caller's runner, defaults to GitHub-hosted, caller repos pass their own runner
+    # A reusable workflow: runs on the caller's runner, defaults to GitHub-hosted, caller repos pass their own runner
     # The deploy slot (DOM-834): the org variable CI_RUNNER_DEPLOY names dd-ci-deploy, a reserved runner that
     # never waits behind pull request CI. A caller's own runner input still wins (client repos pass dd-client).
     runs-on: ${{ inputs.runner || vars.CI_RUNNER_DEPLOY || vars.CI_RUNNER || 'ubuntu-latest' }}
@@ -400,7 +400,7 @@ jobs:
   superseded:
     needs: deploy
     if: needs.deploy.outputs.deploy == 'false'
-    # dd: allow CI-002 until=2027-03-31 reusable workflow: runs on the caller's runner, defaults to GitHub-hosted, caller repos pass their own runner
+    # A reusable workflow: runs on the caller's runner, defaults to GitHub-hosted, caller repos pass their own runner
     runs-on: ${{ inputs.runner || vars.CI_RUNNER_DEPLOY || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 3
     # dd: inherit-permissions the caller's actions: write is all this job needs, and it checks out nothing and holds no secret
