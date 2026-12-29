@@ -388,6 +388,11 @@
     },
     {
       "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
+      "worker": "1a182540439c0320d5f0df20f73b6df1d81f4e3b701603c610609bb6eed3e02d",
+      "path": "manual"
+    },
+    {
+      "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
       "worker": "272c115fac4d9001a1408d3ef1697dda96991ad5995cc4a58d5e9f8fb0ac50b4",
       "path": "actions"
     },
@@ -526,6 +531,11 @@
     {
       "repo": "f0ce069c8a4f2d860e4428f1a0ee6b7a12d85b65768c0b5ce34b54f7e5a8e277",
       "worker": "eb43b9655fb3f62f77a221b25d51d91691bef897b5e281d0b27dc67a16670282",
+      "path": "manual"
+    },
+    {
+      "repo": "fae7020f5ca1b44c7d7d44bb4324ac9d69afea9d7d263c7337f0809c112e2ad9",
+      "worker": "9d8f4ae908d6e945dba982cb46a9ccc164fee453dfed8711baec65f54eea125c",
       "path": "manual"
     }
   ]
