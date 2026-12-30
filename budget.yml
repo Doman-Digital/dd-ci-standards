@@ -520,6 +520,14 @@ repos:
         pending_until: "2027-01-12"
         owner: "DD Framework"
         reason: "monthly guard exercise (DOM-19717): five jobs billed by the minute: source checkout 1, dd-netcup-config 2, dd-relay 2, the client portal install and Next.js build 10, pull request 1, about 16 Linux minutes at $0.006; 2 a month covers the scheduled run and a hand run; monthly and not weekly to stay inside the ceiling, and dates last 90 days; an estimate until its first month of runs is measured"
+      - workflow: measurement-evidence-archive.yml
+        events: "push, workflow_dispatch"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 4
+        pending_until: "2027-01-13"
+        owner: "DD Framework"
+        reason: "stores the measurement evidence a merge registers (DOM-19717, dd-repo-registry bin/measurement-archive.mjs); no schedule: it starts when measurement-investigation-evidence.json changes on main, five times from 23 November to 29 December 2026; one job of about a minute, 5min cap, priced at $0.006 a Linux minute; an estimate until its first month of runs is measured"
 
   dd-relay:
     github_actions_crons:
