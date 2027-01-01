@@ -189,6 +189,11 @@
     },
     {
       "repo": "66688d9224307f64eb3ac95833bb03e34863edaffdb06199c22dc6db55fdcb9c",
+      "worker": "771f7ee54661396e30b24834330cb15ad1a9c1e45eaf04119c2fedf1a1ce966c",
+      "path": "manual"
+    },
+    {
+      "repo": "66688d9224307f64eb3ac95833bb03e34863edaffdb06199c22dc6db55fdcb9c",
       "worker": "79cba601dcec9bb805931077acfcb4a0d971e3b95a8170e3b9310183f8530185",
       "path": "actions",
       "workflow": ".github/workflows/deploy-sites.yml"
@@ -362,6 +367,16 @@
     },
     {
       "repo": "9feaed38b23a1edc794b331a104019da839ae68aee933d297a28d8e565d49caf",
+      "worker": "ac80cee6b4cf768aa186cbfdaf9033d7a379b97b3ac9c4c1a912074ecda9f07c",
+      "path": "not-deployed"
+    },
+    {
+      "repo": "9feaed38b23a1edc794b331a104019da839ae68aee933d297a28d8e565d49caf",
+      "worker": "c39b267aea31f9c2dcb006814ff4c90cc69d0192ee84c43907811ca5977b1e49",
+      "path": "not-deployed"
+    },
+    {
+      "repo": "9feaed38b23a1edc794b331a104019da839ae68aee933d297a28d8e565d49caf",
       "worker": "c94a36912c4582bcbdccfbc0f8de8929071fc61b7e917cf13c2f5bc0b62d6dee",
       "path": "actions",
       "workflow": ".github/workflows/deploy-portal.yml"
@@ -370,6 +385,11 @@
       "repo": "abaec4de58184c559a5eae574fe464d5fe4a48d6c5062bb510d182d8152de012",
       "worker": "1bee0cd9125f90b1a67eba305d8f6773de9a1cb634e801dfe9f1b31e32d4a774",
       "path": "actions"
+    },
+    {
+      "repo": "abaec4de58184c559a5eae574fe464d5fe4a48d6c5062bb510d182d8152de012",
+      "worker": "1bee0cd9125f90b1a67eba305d8f6773de9a1cb634e801dfe9f1b31e32d4a774",
+      "path": "manual"
     },
     {
       "repo": "abaec4de58184c559a5eae574fe464d5fe4a48d6c5062bb510d182d8152de012",
@@ -429,6 +449,11 @@
     },
     {
       "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
+      "worker": "952db2865375ffdc2e578c3f8b08d7acb65b680c0aedbe1d466f9b7a50c42be7",
+      "path": "retired"
+    },
+    {
+      "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
       "worker": "982336c44ebb24dbcd581c17db6c9d5016da62ec606acc30754c0ac8604a2d41",
       "path": "manual"
     },
@@ -446,6 +471,11 @@
       "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
       "worker": "aad862050150943d582b1114a1df6d15b8be1b51de6469caad5675dfe06d108d",
       "path": "manual"
+    },
+    {
+      "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",
+      "worker": "b50b991f8da9912beb92fb3b227a034b47bf6e7e2fdefbc988a4d54ceaf8c6d2",
+      "path": "retired"
     },
     {
       "repo": "b1f98cde4317c663ef493cf8cc04b23d77769509c23513e46cdd6508030022da",

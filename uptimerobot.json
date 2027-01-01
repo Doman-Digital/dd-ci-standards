@@ -68,27 +68,6 @@
       "until": "2026-12-31",
       "issue": "DOM-521",
       "reason": "passes the key to the portal build; goes with the site-health card's switch"
-    },
-    {
-      "repo": "679acf1553cb1833bd092103c3f7a72bd5ba94a9d39b9236bf2b294d70d4002a",
-      "path": "alerts/uptime-poll.py",
-      "until": "2026-12-31",
-      "issue": "DOM-521",
-      "reason": "the box poller that posted state changes to #alerts; its host is deleted and DD Checks alerts directly"
-    },
-    {
-      "repo": "679acf1553cb1833bd092103c3f7a72bd5ba94a9d39b9236bf2b294d70d4002a",
-      "path": "client-metrics/collect.py",
-      "until": "2026-12-31",
-      "issue": "DOM-521",
-      "reason": "the metrics collector's old uptime source, a clean skip since the vendor was retired; ddchecks() is the source"
-    },
-    {
-      "repo": "679acf1553cb1833bd092103c3f7a72bd5ba94a9d39b9236bf2b294d70d4002a",
-      "path": "scripts/dd-work-01-guardrails/install.sh",
-      "until": "2026-12-31",
-      "issue": "DOM-521",
-      "reason": "installs the poller's timer with the key; goes with alerts/uptime-poll.py"
     }
   ]
 }

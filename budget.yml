@@ -88,8 +88,8 @@ repos:
     ceiling_usd: 101
     over_ceiling_until: "2027-01-29"
     over_ceiling_issue: DOM-18024
-    over_ceiling_usd: 256.49
-    over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry). The founder agreed to declare the honest price on 18 November 2026. The merge queue keeper caller (DOM-18597, about $7.10 a month) was approved by the founder on 5 December 2026. On 16 December 2026 the founder extended this from 15 December to 29 January 2027, at the same figure, which has not been measured again. On 23 December 2026 the founder agreed $256.49, so that three late checks start on time (DOM-18103). Covers this repo at $256.49 a month and no more"
+    over_ceiling_usd: 263.01
+    over_ceiling_reason: "ci.yml is priced at its measured $0.1586 a run (about $233.60 a month, DOM-17629) and the ceiling is left at $101; the queue runs are two thirds of it. DOM-18024 brings it to $84.91 a month or less (Doman-Digital#1813, DOM-17820 and fewer billed minutes per entry). The founder agreed to declare the honest price on 18 November 2026. The merge queue keeper caller (DOM-18597, about $7.10 a month) was approved by the founder on 5 December 2026. On 16 December 2026 the founder extended this from 15 December to 29 January 2027, at the same figure, which has not been measured again. On 23 December 2026 the founder agreed $256.49, so that three late checks start on time (DOM-18103). On 31 December 2026 the founder approved up to $263.01 a month through 29 January 2027 for the DD Checks and DD Visual deployment guards (DOM-776). The permanent ceiling remains $101."
     workflows:
       - workflow: access-probe-own.yml
         events: "schedule, workflow_dispatch"
@@ -150,10 +150,10 @@ repos:
       - workflow: dd-checks-deploy.yml
         events: "push, workflow_dispatch"
         runner_class: hosted-linux
-        per_run_usd: 0.0021
-        runs_a_month: 42
+        per_run_usd: 0.00983
+        runs_a_month: 440
         owner: "DD Framework"
-        reason: "21 runs 1 to 15 November 2026 (42 a month at that rate), mean of 12 sampled November runs (range $0.018 to $0.030), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
+        reason: "Doman-Digital#2878 checks every push to main so a superseding push can still ship owed changes (DOM-776). Projected at 440 runs per 30 days from 205 main pushes and no manual DD Checks runs from 17 to 30 December 2026. Historic path-filtered volume gives about 45 full deployments. 13 sampled full Linux jobs from 24 to 29 December used 94 job minutes after rounding up each job, or 7.23 per full deployment. The other 395 jobs are estimated at one billed minute for the tip and live revision checks. That mix at $0.006 a minute is about $4.33 per 30 days. Re-measure after a month on the new workflow."
       - workflow: dd-checks-drift.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
@@ -204,12 +204,12 @@ repos:
         owner: "DD Framework"
         reason: "2 runs 1 to 15 November 2026 (4 a month at that rate), mean of 2 sampled November runs (range $0.006 to $0.006), scaled by 0.11 to the repo's billed run-rate so cancelled and skipped runs count; seeded 15 November 2026 from the jobs API at $0.006 a Linux minute and $0.062 a macOS minute (DOM-17682)"
       - workflow: dd-visual-deploy.yml
-        events: "push, workflow_run, workflow_dispatch"
+        events: "workflow_run, workflow_dispatch"
         runner_class: hosted-linux
-        per_run_usd: 0.012
-        runs_a_month: 60
+        per_run_usd: 0.00682
+        runs_a_month: 440
         owner: "Doman Digital / DD Checks"
-        reason: "deploys the screenshot capture Worker on a push to main that touches it, and after each successful DD Checks deploy because the Worker binds to it (DOM-19154); one job of about two minutes on a hosted Linux runner at $0.006 a minute; estimate, not yet measured, from dd-checks-deploy.yml's 42 runs a month plus its own changes"
+        reason: "Doman-Digital#2878 follows a successful DD Checks workflow on main or runs by hand (DOM-776). Projected at 440 runs per 30 days from 205 main pushes and no manual DD Visual runs from 17 to 30 December 2026. The 21 previous DD Checks pushes and seven direct DD Visual pushes in that period imply up to 60 full deploys in 30 days before allowing for overlap. Five sampled old deploy jobs billed one minute each. Budget two minutes per full deploy for the added revision and credential checks, and one minute for each of the other 380 gate jobs. At $0.006 a hosted Linux minute this is about $3.00 per 30 days. Re-measure after a month on the new workflow."
       - workflow: dd-visual-test.yml
         events: "workflow_dispatch"
         runner_class: hosted-linux
@@ -428,7 +428,8 @@ repos:
         owner: "DD Framework"
         reason: "monthly: runs the tests behind the measurement-investigation guards in three repos and opens a pull request dating those that pass in full (dd-repo-registry bin/measurement-guards.mjs, DOM-19717); five jobs, so no job holding the App key runs another repo's code; caps 5, 10, 10, 30 and 10 minutes"
     vercel_crons: []
-    ceiling_usd: 12
+    # Was 12; the founder approved up to 13 on 1 January 2027 for workflow-watch.yml (DOM-19234). 12.5 keeps all ceilings within 180.
+    ceiling_usd: 12.5
     workflows:
       - workflow: minutes-ledger.yml
         events: "schedule, workflow_dispatch, pull_request, merge_group"
@@ -473,6 +474,13 @@ repos:
         runs_a_month: 4
         owner: "DD Framework"
         reason: "by hand only, main only: the keyless Google Workspace read and the vendor login group creation (DOM-18333, DOM-18549); about two minutes a run on the CI_RUNNER_LIGHT pool, priced as hosted at $0.006 a minute until a month of runs is measured"
+      - workflow: workflow-watch.yml
+        events: "push"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 30
+        owner: "DD Framework"
+        reason: "on a push to main that changes a workflow file: one short job that posts the change to Slack (DOM-19234, Google Cloud audit of 1 January 2027), priced as one hosted Linux minute; 24 commits changed a workflow in the 30 days to 1 January 2027"
       - workflow: workspace-log.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
@@ -752,7 +760,7 @@ repos:
         cron: "40 3 * * *"
         reason: "Daily client metrics, replacing the removed box; shared state lock, gated until verified recovery. Measure actual hosted minutes after activation."
       - workflow: client-jobs.yml
-        cron: "0 7 * * *"
+        cron: "7 7 * * *"
         reason: "Daily client briefing build using the existing script and restored R2 state."
       - workflow: client-jobs.yml
         cron: "15 7 * * 1"
@@ -767,7 +775,7 @@ repos:
         cron: "30 7,17 * * *"
         reason: "Twice-daily beauty-client Drive inbox intake, replacing the removed box."
       - workflow: client-jobs.yml
-        cron: "0 9,10 * * 4"
+        cron: "7 9,10 * * 4"
         reason: "Weekly Google Business Profile post for one client (DOM-17669); the UK-time guard lets only the 10:00 local run post, and the second entry covers the clock change. Posts only while CLIENT_GBP_POSTS_ENABLED is true. Four posts are queued (19 November to 10 December)."
       - workflow: client-jobs.yml
         cron: "15 5 * * *"
