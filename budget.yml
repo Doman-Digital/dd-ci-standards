@@ -428,7 +428,8 @@ repos:
         owner: "DD Framework"
         reason: "monthly: runs the tests behind the measurement-investigation guards in three repos and opens a pull request dating those that pass in full (dd-repo-registry bin/measurement-guards.mjs, DOM-19717); five jobs, so no job holding the App key runs another repo's code; caps 5, 10, 10, 30 and 10 minutes"
     vercel_crons: []
-    ceiling_usd: 12
+    # Was 12; the founder approved up to 13 on 1 January 2027 for workflow-watch.yml (DOM-19234). 12.5 keeps all ceilings within 180.
+    ceiling_usd: 12.5
     workflows:
       - workflow: minutes-ledger.yml
         events: "schedule, workflow_dispatch, pull_request, merge_group"
@@ -473,6 +474,13 @@ repos:
         runs_a_month: 4
         owner: "DD Framework"
         reason: "by hand only, main only: the keyless Google Workspace read and the vendor login group creation (DOM-18333, DOM-18549); about two minutes a run on the CI_RUNNER_LIGHT pool, priced as hosted at $0.006 a minute until a month of runs is measured"
+      - workflow: workflow-watch.yml
+        events: "push"
+        runner_class: hosted-linux
+        per_run_usd: 0.006
+        runs_a_month: 30
+        owner: "DD Framework"
+        reason: "on a push to main that changes a workflow file: one short job that posts the change to Slack (DOM-19234, Google Cloud audit of 1 January 2027), priced as one hosted Linux minute; 24 commits changed a workflow in the 30 days to 1 January 2027"
       - workflow: workspace-log.yml
         events: "schedule, workflow_dispatch"
         runner_class: hosted-linux
