@@ -428,8 +428,8 @@ repos:
         owner: "DD Framework"
         reason: "monthly: runs the tests behind the measurement-investigation guards in three repos and opens a pull request dating those that pass in full (dd-repo-registry bin/measurement-guards.mjs, DOM-19717); five jobs, so no job holding the App key runs another repo's code; caps 5, 10, 10, 30 and 10 minutes"
     vercel_crons: []
-    # Was 12; raised by the founder on 1 January 2027 for workflow-watch.yml (DOM-19234).
-    ceiling_usd: 13
+    # Was 12; the founder approved up to 13 on 1 January 2027 for workflow-watch.yml (DOM-19234). 12.5 keeps all ceilings within 180.
+    ceiling_usd: 12.5
     workflows:
       - workflow: minutes-ledger.yml
         events: "schedule, workflow_dispatch, pull_request, merge_group"
