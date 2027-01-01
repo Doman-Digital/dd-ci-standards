@@ -13,7 +13,7 @@ const cfg = JSON.parse(readFileSync(new URL("../uptimerobot.json", import.meta.u
 const rulebook = JSON.parse(readFileSync(new URL("../rules.json", import.meta.url), "utf8"));
 
 // The list only shrinks: lower this when a reader is switched to DD Checks, never raise it.
-const CEILING = 8;
+const CEILING = 5;
 // DOM-521 switches every reader by this date; an end date is never pushed back.
 const LAST_DAY = "2026-12-31";
 
