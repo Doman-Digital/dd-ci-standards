@@ -189,6 +189,11 @@
     },
     {
       "repo": "66688d9224307f64eb3ac95833bb03e34863edaffdb06199c22dc6db55fdcb9c",
+      "worker": "771f7ee54661396e30b24834330cb15ad1a9c1e45eaf04119c2fedf1a1ce966c",
+      "path": "manual"
+    },
+    {
+      "repo": "66688d9224307f64eb3ac95833bb03e34863edaffdb06199c22dc6db55fdcb9c",
       "worker": "79cba601dcec9bb805931077acfcb4a0d971e3b95a8170e3b9310183f8530185",
       "path": "actions",
       "workflow": ".github/workflows/deploy-sites.yml"
@@ -380,6 +385,11 @@
       "repo": "abaec4de58184c559a5eae574fe464d5fe4a48d6c5062bb510d182d8152de012",
       "worker": "1bee0cd9125f90b1a67eba305d8f6773de9a1cb634e801dfe9f1b31e32d4a774",
       "path": "actions"
+    },
+    {
+      "repo": "abaec4de58184c559a5eae574fe464d5fe4a48d6c5062bb510d182d8152de012",
+      "worker": "1bee0cd9125f90b1a67eba305d8f6773de9a1cb634e801dfe9f1b31e32d4a774",
+      "path": "manual"
     },
     {
       "repo": "abaec4de58184c559a5eae574fe464d5fe4a48d6c5062bb510d182d8152de012",
