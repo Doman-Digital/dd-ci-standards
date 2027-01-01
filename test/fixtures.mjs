@@ -347,6 +347,11 @@ jobs:
     pass: view({ wrangler: [{ path: "wrangler.jsonc", name: "demo-site", crons: ["*/2 * * * *"] }] }),
     passCtx: { cfJobs: [{ id: "cf.demo-queue", repo: "Doman-Digital/demo", path: "wrangler.jsonc", schedule: "*/2 * * * *", database: "fixture-neon-project", dbGate: "a due-time check in the Worker's own state before any query" }] },
   },
+  "CF-004": {
+    // The line is only in a comment, so Wrangler would send the maps.
+    fail: view({ openNext: [{ path: "apps/portal/wrangler.jsonc", text: '{\n  "name": "demo-portal",\n  "main": "worker.ts",\n  // "upload_source_maps": false,\n  "assets": { "directory": ".open-next/assets" },\n}\n' }] }),
+    pass: view({ openNext: [{ path: "apps/portal/wrangler.jsonc", text: '{\n  "name": "demo-portal",\n  "main": "worker.ts",\n  "upload_source_maps": false,\n  "assets": { "directory": ".open-next/assets" },\n}\n' }] }),
+  },
   "PKG-001": {
     // The catalogue comes in the context (lib/craft.mjs reads npm before the rules run).
     fail: view({}),
