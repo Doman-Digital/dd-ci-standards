@@ -752,7 +752,7 @@ repos:
         cron: "40 3 * * *"
         reason: "Daily client metrics, replacing the removed box; shared state lock, gated until verified recovery. Measure actual hosted minutes after activation."
       - workflow: client-jobs.yml
-        cron: "0 7 * * *"
+        cron: "7 7 * * *"
         reason: "Daily client briefing build using the existing script and restored R2 state."
       - workflow: client-jobs.yml
         cron: "15 7 * * 1"
@@ -767,7 +767,7 @@ repos:
         cron: "30 7,17 * * *"
         reason: "Twice-daily beauty-client Drive inbox intake, replacing the removed box."
       - workflow: client-jobs.yml
-        cron: "0 9,10 * * 4"
+        cron: "7 9,10 * * 4"
         reason: "Weekly Google Business Profile post for one client (DOM-17669); the UK-time guard lets only the 10:00 local run post, and the second entry covers the clock change. Posts only while CLIENT_GBP_POSTS_ENABLED is true. Four posts are queued (19 November to 10 December)."
       - workflow: client-jobs.yml
         cron: "15 5 * * *"
